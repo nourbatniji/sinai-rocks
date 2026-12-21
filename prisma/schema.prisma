@@ -1,11 +1,16 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
+// Database schema for the Sinai Rock website.
+//
 // The client is generated into lib/generated/prisma (git-ignored).
 // "npm install" runs `prisma generate` automatically (postinstall), but NOT when
 // this file changes: after editing the schema, run `npx prisma generate`.
+//
+// Conventions
+// - Translated fields are Json: {"en": "...", "ar": "...", "es": "..."}.
+//   English is required (checked by Zod in the app); other languages fall back to English.
+// - Fixed lists (stone type, colour, applications, request format, unit) are plain
+//   text checked against one file in code, so adding a value needs no migration.
+// - An image that is still in use cannot be deleted (onDelete: Restrict).
+
 generator client {
   provider = "prisma-client"
   output   = "../lib/generated/prisma"
@@ -13,4 +18,150 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum RequestStatus {
+  NEW
+  DONE
+}
+
+enum EmailStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+// One row per uploaded file. The file itself lives in Cloudflare R2.
+model Image {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique // object key in R2
+  mimeType  String // image/jpeg, image/png or image/webp
+  size      Int // bytes
+  width     Int
+  height    Int
+  createdAt DateTime @default(now())
+
+  stones        Stone[]
+  finishes      Finish[]
+  projectImages ProjectImage[]
+  contentBlocks ContentBlock[]
+}
+
+model Stone {
+  id           Int           @id @default(autoincrement())
+  slug         String        @unique // e.g. "galala-beige"
+  type         String // "marble" or "granite"
+  name         Json
+  description  Json?
+  finishNote   Json? // e.g. "Polished finish depends on thickness and size."
+  finishCombos Json? // named finish combinations, e.g. [{"en": "Acid + brushed", "ar": "..."}]
+  colour       String?
+  applications String[]
+  status       PublishStatus @default(DRAFT)
+  featuredRank Int? // 1, 2, 3... = order on the home page; null = not featured
+  position     Int           @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  imageId  Int?
+  image    Image?    @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  finishes Finish[] // many to many: Prisma keeps a hidden join table
+  projects Project[]
+
+  @@index([status, position])
+}
+
+model Finish {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique // e.g. "honed"
+  name        Json
+  description Json?
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  imageId Int?
+  image   Image?  @relation(fields: [imageId], references: [id], onDelete: Restrict)
+  stones  Stone[]
+}
+
+model Project {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique // e.g. "courtyard-house"
+  title       Json
+  location    Json?
+  sector      Json?
+  year        Int?
+  quantity    Json? // e.g. "680 m² of Galala Beige"
+  description Json?
+  status      PublishStatus @default(DRAFT)
+  position    Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  stoneId Int?
+  stone   Stone?         @relation(fields: [stoneId], references: [id], onDelete: SetNull)
+  gallery ProjectImage[]
+
+  @@index([status, position])
+}
+
+// A project's ordered gallery. The first image (lowest position) is the cover.
+model ProjectImage {
+  id       Int   @id @default(autoincrement())
+  position Int   @default(0)
+  caption  Json?
+
+  projectId Int
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  imageId   Int
+  image     Image   @relation(fields: [imageId], references: [id], onDelete: Restrict)
+
+  @@index([projectId, position])
+}
+
+// Editable site copy: home, about, the five process stages, contact details.
+// Example keys: "home.hero.title", "process.quarry.description".
+model ContentBlock {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  text      Json? // translated text; null for an image-only block
+  updatedAt DateTime @updatedAt
+
+  imageId Int?
+  image   Image? @relation(fields: [imageId], references: [id], onDelete: Restrict)
+}
+
+// Every quote or sample request from the website.
+// Nothing here points to other tables: the chosen stones are copied in as text,
+// so the request stays readable after a stone is renamed or deleted.
+model Request {
+  id              Int           @id @default(autoincrement()) // also the request number
+  status          RequestStatus @default(NEW)
+  locale          String // language of the page the visitor used
+  stones          Json // [{"slug": "galala-beige", "name": "Galala Beige"}]
+  samples         Boolean       @default(false) // "also send me 10 x 10 cm samples"
+  format          String? // slabs, tiles, blocks or cut
+  finish          String? // finish slug the visitor chose
+  quantity        Float?
+  unit            String? // m2, m3 or pcs
+  destination     String? // city or port, country
+  neededBy        String? // free text, e.g. "June 2027"
+  name            String
+  email           String
+  company         String?
+  country         String
+  notes           String?
+  shippingAddress String? // for sample requests; still an open question (BRD)
+  emailStatus     EmailStatus   @default(PENDING)
+  ipHash          String? // salted hash, only used to count recent requests
+  createdAt       DateTime      @default(now())
+
+  @@index([status, createdAt])
+  @@index([ipHash, createdAt])
 }
