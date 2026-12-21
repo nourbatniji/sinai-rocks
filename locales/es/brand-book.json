@@ -1,0 +1,504 @@
+{
+  "title": "Sinai Rock — Contenido del Libro de Marca (Español)",
+  "chapters": {
+    "introduction": {
+      "title": "1. Introducción a la marca",
+      "sections": {
+        "overview": {
+          "title": "Visión general de la marca",
+          "blocks": [
+            {
+              "text": "SINAI ROCK ES UNA CASA EGIPCIA DE MÁRMOL Y GRANITO CON EL ESPÍRITU DEL SINAÍ: 15 MÁRMOLES Y 12 GRANITOS, MOLDEADOS POR EL MAR, EL FUEGO Y EL TIEMPO, PARA QUIENES CONSTRUYEN EN EGIPTO Y EN EL MUNDO."
+            }
+          ]
+        },
+        "story": {
+          "title": "Historia de la marca",
+          "blocks": [
+            {
+              "text": "SINA ES COMO LLAMA SU GENTE AL SINAÍ: UNA TIERRA DE MONTAÑAS ROJAS, WADIS TRANQUILOS Y TRIBUS ANTIGUAS QUE LEEN LA ROCA COMO UN MAPA."
+            },
+            {
+              "text": "AQUÍ SE GRABARON EN LA PIEDRA ALGUNAS DE LAS PRIMERAS LETRAS, Y FAMILIAS BEDUINAS DEJARON SU WASM EN LA ROCA: UNA MARCA QUE DICE QUIÉNES SOMOS."
+            },
+            {
+              "text": "LLEVAMOS ESE ESPÍRITU. LA S Y LA R DE NUESTRO NOMBRE RECORREN NUESTRA MARCA COMO VETAS EN UN BLOQUE: UN NOMBRE GRABADO EN PIEDRA, Y UNA PALABRA QUE CUMPLIMOS."
+            }
+          ]
+        },
+        "visionMission": {
+          "title": "Visión y misión",
+          "blocks": [
+            {
+              "label": "VISIÓN",
+              "text": "LLEVAR EL ESPÍRITU DEL SINAÍ A HOGARES Y EDIFICIOS DE TODO EL MUNDO, EN PIEDRA EGIPCIA EN LA QUE LA GENTE CONFÍA Y CON LA QUE VIVE."
+            },
+            {
+              "label": "MISIÓN",
+              "text": "LLEVAR EL MÁRMOL Y EL GRANITO EGIPCIOS DE LA TIERRA A SU PROYECTO EXACTAMENTE COMO SE PROMETIÓ: EL COLOR, EL TAMAÑO, EL ACABADO Y LA FECHA. NUESTRA PALABRA, CUMPLIDA."
+            }
+          ]
+        },
+        "values": {
+          "title": "Valores de la marca",
+          "blocks": [
+            {
+              "table": {
+                "columns": [
+                  "Valor",
+                  "Línea"
+                ],
+                "rows": [
+                  [
+                    "01 LA PALABRA",
+                    "EN EL SINAÍ, LA PALABRA SE DA UNA SOLA VEZ. CUMPLIMOS LA NUESTRA: LA LOSA QUE ENVIAMOS COINCIDE CON LA LOSA QUE USTED APROBÓ."
+                  ],
+                  [
+                    "02 LA PRUEBA",
+                    "COMO HUELLAS EN LA ARENA, CADA AFIRMACIÓN DEJA EVIDENCIA: MUESTRAS, DATOS Y FOTOS."
+                  ],
+                  [
+                    "03 LA PACIENCIA",
+                    "LA NATURALEZA TARDÓ MILLONES DE AÑOS EN HACER ESTA PIEDRA. DAMOS A CADA CORTE Y ACABADO EL CUIDADO QUE MERECE."
+                  ],
+                  [
+                    "04 LA HOSPITALIDAD",
+                    "CADA CLIENTE ES NUESTRO HUÉSPED: PRESUPUESTOS CLAROS, FECHAS REALES, Y NOS QUEDAMOS HASTA TERMINAR EL TRABAJO."
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "goals": {
+          "title": "Objetivos de la marca",
+          "blocks": [
+            {
+              "table": {
+                "columns": [
+                  "Objetivo",
+                  "Línea"
+                ],
+                "rows": [
+                  [
+                    "01 EXPORTACIÓN",
+                    "LLEVAR EL NOMBRE DEL SINAÍ A DONDE SE COMPRE PIEDRA, Y QUE LA PIDAN POR SU NOMBRE, NO SOLO POR EL PRECIO."
+                  ],
+                  [
+                    "02 LOCAL",
+                    "LA CASA DE PIEDRA EN LA QUE LOS DISEÑADORES Y CONSTRUCTORES DE EGIPTO CONFÍAN PRIMERO."
+                  ],
+                  [
+                    "03 CONFIANZA",
+                    "COMO UN POZO CONOCIDO EN UN CAMINO DEL DESIERTO: UN NOMBRE CON EL QUE SE PUEDE CONTAR, PROYECTO TRAS PROYECTO."
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "strategy": {
+      "title": "2. Estrategia y personalidad de la marca",
+      "sections": {
+        "positioning": {
+          "title": "Posicionamiento de la marca",
+          "blocks": [
+            {
+              "text": "PARA QUIENES CONSTRUYEN CON PIEDRA Y NECESITAN QUE CUMPLA SU PROMESA, SINAI ROCK ES LA CASA EGIPCIA DE MÁRMOL Y GRANITO CON EL HONOR DEL SINAÍ: NUESTRA PALABRA ES UNA, Y LO QUE USTED APRUEBA ES LO QUE LLEGA."
+            }
+          ]
+        },
+        "audience": {
+          "title": "Público objetivo",
+          "blocks": [
+            {
+              "label": "EXPORTACIÓN",
+              "text": "IMPORTADORES, DISTRIBUIDORES, FABRICANTES Y ARQUITECTOS QUE NECESITAN LA MISMA PIEDRA, ENVÍO TRAS ENVÍO."
+            },
+            {
+              "label": "LOCAL",
+              "text": "CONSTRUCTORES, PROMOTORES, DISEÑADORES Y FAMILIAS QUE CONSTRUYEN UN HOGAR EN EL QUE VIVIRÁN DURANTE AÑOS."
+            },
+            {
+              "table": {
+                "columns": [
+                  "Segmento",
+                  "Quiénes",
+                  "Qué les importa"
+                ],
+                "rows": [
+                  [
+                    "Exportación",
+                    "Importadores, distribuidores, fabricantes, arquitectos",
+                    "Consistencia de color entre envíos, datos técnicos, embalaje, fechas de entrega"
+                  ],
+                  [
+                    "Local: constructores",
+                    "Contratistas y promotores",
+                    "Precio, disponibilidad, entrega"
+                  ],
+                  [
+                    "Local: diseñadores",
+                    "Diseñadores de interiores y arquitectos",
+                    "Variedad, muestras, especificaciones"
+                  ],
+                  [
+                    "Local: propietarios",
+                    "Familias propietarias de apartamentos y villas",
+                    "Confianza, recibir exactamente lo que eligieron, un hogar que se siente cercano a la naturaleza"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "persona": {
+          "title": "Persona de la marca",
+          "blocks": [
+            {
+              "text": "UN GUÍA DE LAS MONTAÑAS QUE CONOCE CADA CANTERA Y CADA WADI. HABLA POCO, SIRVE EL CAFÉ PRIMERO Y LE MUESTRA LA LOSA EN VEZ DE VENDÉRSELA."
+            }
+          ]
+        },
+        "archetype": {
+          "title": "Arquetipo de la marca",
+          "blocks": [
+            {
+              "text": "EL CREADOR, CON LA SABIDURÍA DEL SABIO DEL DESIERTO: DAMOS FORMA A LO QUE HIZO LA NATURALEZA, Y SABEMOS QUE LLEVÓ TIEMPO."
+            },
+            {
+              "table": {
+                "columns": [
+                  "",
+                  "Arquetipo",
+                  "Por qué"
+                ],
+                "rows": [
+                  [
+                    "Primario",
+                    "El Creador",
+                    "Dar forma a lo que hizo la tierra, del bloque a la losa y al acabado"
+                  ],
+                  [
+                    "Secundario",
+                    "El Sabio",
+                    "La sabiduría del desierto: paciencia, leer las señales, los hechos antes que las palabras"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "personality": {
+          "title": "Personalidad de la marca",
+          "blocks": [
+            {
+              "text": "EL DESIERTO NOS ENSEÑÓ NUESTROS MODALES."
+            },
+            {
+              "table": {
+                "columns": [
+                  "Somos",
+                  "No somos"
+                ],
+                "rows": [
+                  [
+                    "SERENOS",
+                    "RUIDOSOS"
+                  ],
+                  [
+                    "GENEROSOS",
+                    "LLAMATIVOS"
+                  ],
+                  [
+                    "ARRAIGADOS",
+                    "ANTICUADOS"
+                  ],
+                  [
+                    "PRECISOS",
+                    "FRÍOS"
+                  ],
+                  [
+                    "ORGULLOSOS",
+                    "ARROGANTES"
+                  ],
+                  [
+                    "DIRECTOS",
+                    "BRUSCOS"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "usp": {
+          "title": "Propuesta única de valor (PUV)",
+          "blocks": [
+            {
+              "text": "NUESTRA PIEDRA LLEVA LA NATURALEZA DEL SINAÍ, Y NUESTRA PALABRA SU HONOR: LA PIEDRA QUE USTED APRUEBA ES LA PIEDRA QUE LLEGA."
+            }
+          ]
+        }
+      }
+    },
+    "verbal": {
+      "title": "3. Identidad verbal",
+      "sections": {
+        "tone": {
+          "title": "Tono de voz",
+          "blocks": [
+            {
+              "text": "UNA VOZ, MUCHOS HUÉSPEDES. SOMOS IGUALES EN TODAS PARTES, PERO RECIBIMOS A CADA UNO DE LA FORMA QUE LE CONVIENE."
+            },
+            {
+              "table": {
+                "columns": [
+                  "Dónde",
+                  "Tono"
+                ],
+                "rows": [
+                  [
+                    "Catálogo de exportación y sitio web",
+                    "Formal, técnico, breve, con sentido de lugar"
+                  ],
+                  [
+                    "Ferias comerciales",
+                    "Seguro, muy breve"
+                  ],
+                  [
+                    "Cotizaciones",
+                    "Exacto, primero los números"
+                  ],
+                  [
+                    "Redes sociales locales",
+                    "Cálido como un anfitrión, aún sereno"
+                  ],
+                  [
+                    "Atención al cliente",
+                    "Responsable, paciente, específico"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "voice": {
+          "title": "Voz de la marca",
+          "blocks": [
+            {
+              "text": "NUESTRA VOZ ES COMO NUESTRA TIERRA: SERENA, CÁLIDA Y DURADERA. DECIMOS MENOS, CADA PALABRA LA DECIMOS EN SERIO, Y LA CUMPLIMOS."
+            }
+          ]
+        },
+        "messagingGuidelines": {
+          "title": "Pautas de mensajería",
+          "blocks": [
+            {
+              "table": {
+                "columns": [
+                  "Regla",
+                  "Escriba esto",
+                  "No esto"
+                ],
+                "rows": [
+                  [
+                    "PRUEBA ANTES QUE ELOGIO",
+                    "Ficha técnica adjunta.",
+                    "Calidad premium de clase mundial."
+                  ],
+                  [
+                    "NATURALEZA, NO DECORACIÓN",
+                    "Formada a lo largo de millones de años.",
+                    "Piedra de lujo mágica y atemporal."
+                  ],
+                  [
+                    "HONRAR EL ORIGEN",
+                    "Red Aswan, de Asuán.",
+                    "Llamar a cada piedra “del Sinaí”."
+                  ],
+                  [
+                    "BREVE Y EXACTO",
+                    "Pulido. Apomazado. Flameado.",
+                    "Ofrecemos una amplia gama de acabados para cada necesidad."
+                  ],
+                  [
+                    "LOS NOMBRES COMERCIALES SE QUEDAN COMO SON",
+                    "Red Aswan, Flameado",
+                    "Un nombre nuevo inventado"
+                  ],
+                  [
+                    "UN IDIOMA A LA VEZ",
+                    "Un idioma por línea",
+                    "Mezclar inglés y árabe en una misma frase"
+                  ],
+                  [
+                    "SIN SUPERLATIVOS SIN PRUEBA",
+                    "Usado en [nombre del proyecto].",
+                    "¡¡¡El mejor!!!"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "keyMessages": {
+          "title": "Mensajes clave",
+          "blocks": [
+            {
+              "table": {
+                "columns": [
+                  "",
+                  "Mensaje"
+                ],
+                "rows": [
+                  [
+                    "Principal",
+                    "LO QUE USTED APRUEBA ES LO QUE LLEGA."
+                  ],
+                  [
+                    "01",
+                    "CREADA POR LA NATURALEZA A LO LARGO DE MILLONES DE AÑOS. DEMOSTRADA CON MUESTRAS, DATOS Y FOTOS."
+                  ],
+                  [
+                    "02",
+                    "15 MÁRMOLES. 12 GRANITOS. LOS PAISAJES DE EGIPTO, CON LOS NOMBRES QUE LOS COMPRADORES YA CONOCEN."
+                  ],
+                  [
+                    "03",
+                    "DE LA MONTAÑA A SU ESPACIO. CADA CORTE Y ACABADO HECHO CON CUIDADO POR LA PIEDRA."
+                  ],
+                  [
+                    "04",
+                    "CADA CLIENTE ES NUESTRO HUÉSPED. PRIMERO ESCUCHAMOS, Y NOS QUEDAMOS HASTA TERMINAR EL TRABAJO."
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "tagline": {
+          "title": "Lema / Eslogan",
+          "blocks": [
+            {
+              "label": "LEMA",
+              "text": "LA TIERRA CUMPLE SU PALABRA."
+            },
+            {
+              "label": "POR QUÉ ESTA LÍNEA",
+              "text": "EN EL SINAÍ, LA PALABRA SE DA UNA SOLA VEZ. LA TIERRA HA CONSERVADO SU FORMA DURANTE MILLONES DE AÑOS, Y ALGUNAS DE LAS PRIMERAS LETRAS SE GRABARON EN SU PIEDRA. NOSOTROS CUMPLIMOS LA NUESTRA TAMBIÉN."
+            }
+          ]
+        },
+        "vocabulary": {
+          "title": "Vocabulario",
+          "blocks": [
+            {
+              "text": "HABLAMOS EL IDIOMA DE LA TIERRA Y LA CANTERA: MONTAÑA, WADI, BLOQUE, LOSA, VETA, GRANO, CORTE, ACABADO, PULIDO."
+            },
+            {
+              "table": {
+                "columns": [
+                  "Usar",
+                  "Evitar"
+                ],
+                "rows": [
+                  [
+                    "Tierra",
+                    "Lujo (como afirmación)"
+                  ],
+                  [
+                    "Montaña",
+                    "Clase mundial"
+                  ],
+                  [
+                    "Wadi",
+                    "El mejor, n.º 1"
+                  ],
+                  [
+                    "Cantera",
+                    "El más barato"
+                  ],
+                  [
+                    "Bloque",
+                    "Todos los tipos"
+                  ],
+                  [
+                    "Losa",
+                    "Único"
+                  ],
+                  [
+                    "Veta",
+                    "Mágico, místico"
+                  ],
+                  [
+                    "Grano",
+                    "Clichés faraónicos"
+                  ],
+                  [
+                    "Corte",
+                    "Exótico"
+                  ],
+                  [
+                    "Acabado",
+                    "!!!"
+                  ],
+                  [
+                    "Pulido",
+                    ""
+                  ],
+                  [
+                    "Muestra",
+                    ""
+                  ],
+                  [
+                    "Ficha técnica",
+                    ""
+                  ],
+                  [
+                    "Palabra (como promesa)",
+                    ""
+                  ],
+                  [
+                    "Huésped",
+                    ""
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "toConfirm": {
+      "title": "Por confirmar con el cliente",
+      "blocks": [
+        {
+          "label": "Nombre de la marca:",
+          "text": "esta versión usa SINAI ROCK, como lo dicen los habitantes del Sinaí. Confirmar que la ortografía coincide con el logotipo y el registro de la empresa."
+        },
+        {
+          "label": "Historia de la marca:",
+          "text": "el nombre y el espíritu vienen del Sinaí, no de todas las piedras. Enumerar qué piedras se extraen en el Sinaí antes de afirmarlo en cualquier lugar."
+        },
+        {
+          "label": "Wasm y las primeras letras:",
+          "text": "usarlos solo como inspiración. Las marcas wasm reales pertenecen a sus tribus, así que no copiar ninguna en el logotipo ni en los patrones."
+        },
+        {
+          "label": "LA PACIENCIA y el Mensaje clave 03:",
+          "text": "esto solo se sostiene si la empresa corta y termina la piedra por sí misma."
+        },
+        {
+          "label": "LA PRUEBA, la PUV y el Mensaje clave 01:",
+          "text": "esto solo se sostiene si la empresa puede proporcionar muestras, datos y fotos para cada pedido."
+        },
+        {
+          "label": "LA HOSPITALIDAD y el Mensaje clave 04:",
+          "text": "acordar una promesa de servicio real que el equipo pueda cumplir, por ejemplo un tiempo de respuesta."
+        }
+      ]
+    }
+  }
+}
