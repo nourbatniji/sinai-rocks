@@ -9,6 +9,8 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    // Direct (non-pooled) URL: Prisma Migrate must not go through the Neon pooler.
+    // The app itself uses the pooled DATABASE_URL (via the Neon adapter, later).
+    url: process.env["DATABASE_URL_UNPOOLED"],
   },
 });
