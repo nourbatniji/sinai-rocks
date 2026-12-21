@@ -1,0 +1,504 @@
+{
+  "title": "Sinai Rock — Brand Book Content (English)",
+  "chapters": {
+    "introduction": {
+      "title": "1. Brand Introduction",
+      "sections": {
+        "overview": {
+          "title": "Brand Overview",
+          "blocks": [
+            {
+              "text": "SINAI ROCK IS AN EGYPTIAN MARBLE AND GRANITE HOUSE WITH THE SPIRIT OF SINAI: 15 MARBLES AND 12 GRANITES, SHAPED BY SEA, FIRE AND TIME, FOR THOSE WHO BUILD IN EGYPT AND ACROSS THE WORLD."
+            }
+          ]
+        },
+        "story": {
+          "title": "Brand Story",
+          "blocks": [
+            {
+              "text": "SINA IS WHAT ITS PEOPLE CALL SINAI: A LAND OF RED MOUNTAINS, QUIET WADIS AND OLD TRIBES WHO READ THE ROCK LIKE A MAP."
+            },
+            {
+              "text": "HERE, SOME OF THE WORLD'S FIRST LETTERS WERE CUT INTO STONE, AND BEDOUIN FAMILIES LEFT THEIR WASM ON THE ROCK: A MARK THAT SAYS WHO WE ARE."
+            },
+            {
+              "text": "WE CARRY THAT SPIRIT. THE S AND R OF OUR NAME RUN THROUGH OUR MARK LIKE VEINS THROUGH A BLOCK: A NAME CUT INTO STONE, AND A WORD WE KEEP."
+            }
+          ]
+        },
+        "visionMission": {
+          "title": "Vision & Mission",
+          "blocks": [
+            {
+              "label": "VISION",
+              "text": "TO CARRY THE SPIRIT OF SINAI INTO HOMES AND BUILDINGS AROUND THE WORLD, IN EGYPTIAN STONE PEOPLE TRUST AND LIVE WITH."
+            },
+            {
+              "label": "MISSION",
+              "text": "TO BRING EGYPTIAN MARBLE AND GRANITE FROM THE LAND TO YOUR PROJECT EXACTLY AS PROMISED: THE COLOR, THE SIZE, THE FINISH AND THE DATE. OUR WORD, KEPT."
+            }
+          ]
+        },
+        "values": {
+          "title": "Brand Values",
+          "blocks": [
+            {
+              "table": {
+                "columns": [
+                  "Value",
+                  "Line"
+                ],
+                "rows": [
+                  [
+                    "01 THE WORD",
+                    "IN SINAI, A WORD IS GIVEN ONCE. WE KEEP OURS: THE SLAB WE SHIP MATCHES THE SLAB YOU APPROVED."
+                  ],
+                  [
+                    "02 PROOF",
+                    "LIKE TRACKS IN THE SAND, EVERY CLAIM LEAVES EVIDENCE: SAMPLES, DATA AND PHOTOS."
+                  ],
+                  [
+                    "03 PATIENCE",
+                    "NATURE TOOK MILLIONS OF YEARS TO MAKE THIS STONE. WE GIVE EVERY CUT AND FINISH THE CARE IT DESERVES."
+                  ],
+                  [
+                    "04 HOSPITALITY",
+                    "EVERY CLIENT IS OUR GUEST: CLEAR QUOTES, REAL DATES, AND WE STAY UNTIL THE JOB IS DONE."
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "goals": {
+          "title": "Brand Goals",
+          "blocks": [
+            {
+              "table": {
+                "columns": [
+                  "Goal",
+                  "Line"
+                ],
+                "rows": [
+                  [
+                    "01 EXPORT",
+                    "TO TAKE THE NAME OF SINAI WHEREVER STONE IS BOUGHT, ASKED FOR BY NAME, NOT ONLY BY PRICE."
+                  ],
+                  [
+                    "02 LOCAL",
+                    "THE STONE HOUSE EGYPT'S DESIGNERS AND BUILDERS TRUST FIRST."
+                  ],
+                  [
+                    "03 TRUST",
+                    "LIKE A KNOWN WELL ON A DESERT ROAD: A NAME PEOPLE CAN COUNT ON, PROJECT AFTER PROJECT."
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "strategy": {
+      "title": "2. Brand Strategy & Personality",
+      "sections": {
+        "positioning": {
+          "title": "Brand Positioning",
+          "blocks": [
+            {
+              "text": "FOR THOSE WHO BUILD WITH STONE AND NEED IT TO KEEP ITS PROMISE, SINAI ROCK IS THE EGYPTIAN MARBLE AND GRANITE HOUSE WITH THE HONOR OF SINAI: OUR WORD IS ONE, AND WHAT YOU APPROVE IS WHAT ARRIVES."
+            }
+          ]
+        },
+        "audience": {
+          "title": "Target Audience",
+          "blocks": [
+            {
+              "label": "EXPORT",
+              "text": "IMPORTERS, DISTRIBUTORS, FABRICATORS AND ARCHITECTS WHO NEED THE SAME STONE, SHIPMENT AFTER SHIPMENT."
+            },
+            {
+              "label": "LOCAL",
+              "text": "BUILDERS, DEVELOPERS, DESIGNERS AND FAMILIES BUILDING A HOME THEY WILL LIVE IN FOR YEARS."
+            },
+            {
+              "table": {
+                "columns": [
+                  "Segment",
+                  "Who",
+                  "What they care about"
+                ],
+                "rows": [
+                  [
+                    "Export",
+                    "Importers, distributors, fabricators, architects",
+                    "Color consistency between shipments, technical data, packing, delivery dates"
+                  ],
+                  [
+                    "Local: builders",
+                    "Contractors and developers",
+                    "Price, availability, delivery"
+                  ],
+                  [
+                    "Local: designers",
+                    "Interior designers and architects",
+                    "Variety, samples, specifications"
+                  ],
+                  [
+                    "Local: homeowners",
+                    "Families who own apartments and villas",
+                    "Trust, receiving exactly what they chose, a home that feels close to nature"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "persona": {
+          "title": "Brand Persona",
+          "blocks": [
+            {
+              "text": "A GUIDE FROM THE MOUNTAINS WHO KNOWS EVERY QUARRY AND WADI. SPEAKS LITTLE, POURS THE COFFEE FIRST, AND SHOWS YOU THE SLAB INSTEAD OF SELLING IT."
+            }
+          ]
+        },
+        "archetype": {
+          "title": "Brand Archetype",
+          "blocks": [
+            {
+              "text": "THE CREATOR, WITH THE WISDOM OF THE DESERT SAGE: WE SHAPE WHAT NATURE MADE, AND WE KNOW IT TOOK TIME."
+            },
+            {
+              "table": {
+                "columns": [
+                  "",
+                  "Archetype",
+                  "Why"
+                ],
+                "rows": [
+                  [
+                    "Primary",
+                    "The Creator",
+                    "Shaping what the land made, from block to slab to finish"
+                  ],
+                  [
+                    "Secondary",
+                    "The Sage",
+                    "The desert's wisdom: patience, reading the signs, facts before words"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "personality": {
+          "title": "Brand Personality",
+          "blocks": [
+            {
+              "text": "THE DESERT TAUGHT US OUR MANNERS."
+            },
+            {
+              "table": {
+                "columns": [
+                  "We are",
+                  "We are not"
+                ],
+                "rows": [
+                  [
+                    "CALM",
+                    "LOUD"
+                  ],
+                  [
+                    "GENEROUS",
+                    "SHOWY"
+                  ],
+                  [
+                    "ROOTED",
+                    "OLD-FASHIONED"
+                  ],
+                  [
+                    "PRECISE",
+                    "COLD"
+                  ],
+                  [
+                    "PROUD",
+                    "ARROGANT"
+                  ],
+                  [
+                    "DIRECT",
+                    "BLUNT"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "usp": {
+          "title": "Unique Selling Proposition (USP)",
+          "blocks": [
+            {
+              "text": "OUR STONE CARRIES THE NATURE OF SINAI, AND OUR WORD ITS HONOR: THE STONE YOU APPROVE IS THE STONE THAT ARRIVES."
+            }
+          ]
+        }
+      }
+    },
+    "verbal": {
+      "title": "3. Verbal Identity",
+      "sections": {
+        "tone": {
+          "title": "Tone of Voice",
+          "blocks": [
+            {
+              "text": "ONE VOICE, MANY GUESTS. WE STAY THE SAME EVERYWHERE, BUT WE WELCOME EACH ONE IN THE WAY THAT SUITS THEM."
+            },
+            {
+              "table": {
+                "columns": [
+                  "Where",
+                  "Tone"
+                ],
+                "rows": [
+                  [
+                    "Export catalogue and website",
+                    "Formal, technical, short, with a sense of place"
+                  ],
+                  [
+                    "Trade fairs",
+                    "Confident, very short"
+                  ],
+                  [
+                    "Quotations",
+                    "Exact, numbers first"
+                  ],
+                  [
+                    "Local social media",
+                    "Warm like a host, still calm"
+                  ],
+                  [
+                    "Customer service",
+                    "Accountable, patient, specific"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "voice": {
+          "title": "Brand Voice",
+          "blocks": [
+            {
+              "text": "OUR VOICE IS LIKE OUR LAND: CALM, WARM AND ENDURING. WE SAY LESS, WE MEAN EVERY WORD, AND WE KEEP IT."
+            }
+          ]
+        },
+        "messagingGuidelines": {
+          "title": "Messaging Guidelines",
+          "blocks": [
+            {
+              "table": {
+                "columns": [
+                  "Rule",
+                  "Write this",
+                  "Not this"
+                ],
+                "rows": [
+                  [
+                    "PROOF BEFORE PRAISE",
+                    "Technical data sheet attached.",
+                    "World-class premium quality."
+                  ],
+                  [
+                    "NATURE, NOT DECORATION",
+                    "Formed over millions of years.",
+                    "Magical, timeless luxury stone."
+                  ],
+                  [
+                    "HONOR THE SOURCE",
+                    "Red Aswan, from Aswan.",
+                    "Calling every stone “from Sinai”."
+                  ],
+                  [
+                    "SHORT AND EXACT",
+                    "Polished. Honed. Flamed.",
+                    "We offer a wide range of finishes to suit every need."
+                  ],
+                  [
+                    "TRADE NAMES STAY AS THEY ARE",
+                    "Red Aswan, Flamed",
+                    "A made-up new name"
+                  ],
+                  [
+                    "ONE LANGUAGE AT A TIME",
+                    "One language per line",
+                    "Mixing English and Arabic in one sentence"
+                  ],
+                  [
+                    "NO SUPERLATIVES WITHOUT PROOF",
+                    "Used in [project name].",
+                    "The best!!!"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "keyMessages": {
+          "title": "Key Messages",
+          "blocks": [
+            {
+              "table": {
+                "columns": [
+                  "",
+                  "Message"
+                ],
+                "rows": [
+                  [
+                    "Main",
+                    "WHAT YOU APPROVE IS WHAT ARRIVES."
+                  ],
+                  [
+                    "01",
+                    "MADE BY NATURE OVER MILLIONS OF YEARS. PROVEN WITH SAMPLES, DATA AND PHOTOS."
+                  ],
+                  [
+                    "02",
+                    "15 MARBLES. 12 GRANITES. THE LANDSCAPES OF EGYPT, UNDER THE NAMES BUYERS ALREADY KNOW."
+                  ],
+                  [
+                    "03",
+                    "FROM THE MOUNTAIN TO YOUR SPACE. EVERY CUT AND FINISH DONE WITH CARE FOR THE STONE."
+                  ],
+                  [
+                    "04",
+                    "EVERY CLIENT IS OUR GUEST. WE LISTEN FIRST, AND STAY UNTIL THE JOB IS DONE."
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        "tagline": {
+          "title": "Tagline / Slogan",
+          "blocks": [
+            {
+              "label": "TAGLINE",
+              "text": "THE LAND KEEPS ITS WORD."
+            },
+            {
+              "label": "WHY THIS LINE",
+              "text": "IN SINAI, A WORD IS GIVEN ONCE. THE LAND HAS KEPT ITS SHAPE FOR MILLIONS OF YEARS, AND SOME OF THE FIRST LETTERS WERE CUT INTO ITS STONE. WE KEEP OURS TOO."
+            }
+          ]
+        },
+        "vocabulary": {
+          "title": "Vocabulary",
+          "blocks": [
+            {
+              "text": "WE SPEAK THE LANGUAGE OF THE LAND AND THE QUARRY: MOUNTAIN, WADI, BLOCK, SLAB, VEIN, GRAIN, CUT, FINISH, POLISH."
+            },
+            {
+              "table": {
+                "columns": [
+                  "Use",
+                  "Avoid"
+                ],
+                "rows": [
+                  [
+                    "Land",
+                    "Luxury (as a claim)"
+                  ],
+                  [
+                    "Mountain",
+                    "World-class"
+                  ],
+                  [
+                    "Wadi",
+                    "Best, No. 1"
+                  ],
+                  [
+                    "Quarry",
+                    "Cheapest"
+                  ],
+                  [
+                    "Block",
+                    "All types"
+                  ],
+                  [
+                    "Slab",
+                    "Unique"
+                  ],
+                  [
+                    "Vein",
+                    "Magical, mystical"
+                  ],
+                  [
+                    "Grain",
+                    "Pharaonic clichés"
+                  ],
+                  [
+                    "Cut",
+                    "Exotic"
+                  ],
+                  [
+                    "Finish",
+                    "!!!"
+                  ],
+                  [
+                    "Polish",
+                    ""
+                  ],
+                  [
+                    "Sample",
+                    ""
+                  ],
+                  [
+                    "Data sheet",
+                    ""
+                  ],
+                  [
+                    "Word (as a promise)",
+                    ""
+                  ],
+                  [
+                    "Guest",
+                    ""
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "toConfirm": {
+      "title": "To confirm with the client",
+      "blocks": [
+        {
+          "label": "Brand name:",
+          "text": "this version uses SINAI ROCK, the way the people of Sinai say it. Confirm the spelling matches the logo and the company registration."
+        },
+        {
+          "label": "Brand Story:",
+          "text": "the name and the spirit come from Sinai, not every stone. List which stones are quarried in Sinai before saying so anywhere."
+        },
+        {
+          "label": "Wasm and the first letters:",
+          "text": "use them as inspiration only. Real wasm marks belong to their tribes, so do not copy one into the logo or patterns."
+        },
+        {
+          "label": "PATIENCE and Key Message 03:",
+          "text": "these only hold if the company cuts and finishes the stone itself."
+        },
+        {
+          "label": "PROOF, the USP and Key Message 01:",
+          "text": "these only hold if the company can supply samples, data and photos for every order."
+        },
+        {
+          "label": "HOSPITALITY and Key Message 04:",
+          "text": "agree on a real service promise the team can keep, for example a reply time."
+        }
+      ]
+    }
+  }
+}

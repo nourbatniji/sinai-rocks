@@ -1,7 +1,7 @@
 import { hasLocale } from "next-intl";
 import { getRequestConfig } from "next-intl/server";
 import { routing } from "./routing";
-import en from "../messages/en.json";
+import en from "../locales/en/messages.json";
 
 type Messages = { [key: string]: string | Messages };
 
@@ -30,7 +30,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       ? en
       : withEnglishFallback(
           en,
-          (await import(`../messages/${locale}.json`)).default,
+          (await import(`../locales/${locale}/messages.json`)).default,
         );
 
   return { locale, messages };
