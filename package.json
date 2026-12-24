@@ -9,7 +9,8 @@
     "postinstall": "prisma generate",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "import:prototype": "tsx scripts/import-prototype.ts"
   },
   "dependencies": {
     "@prisma/adapter-neon": "^7.10.1",
