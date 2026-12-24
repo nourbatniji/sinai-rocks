@@ -653,3 +653,8 @@ html[lang=ar] .soon{letter-spacing:0;font-size:11px}
   /* iPhones zoom the page in when a field's text is under 16px. */
   .search input,.sort select{font-size:16px}
 }
+
+/* ============ stone page ============ */
+/* When the thumbnails, counter and arrows do not fit on one row, the counter and arrows move below. */
+.sd .thumbs{flex-wrap:wrap}
+#gidx{white-space:nowrap}

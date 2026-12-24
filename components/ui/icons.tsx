@@ -144,3 +144,10 @@ export const ListIcon = () => (
     <path d="M1 3h14M1 8h14M1 13h14" />
   </Icon>
 );
+
+export const BoxIcon = () => (
+  <Icon viewBox="0 0 20 20">
+    <path d="M2.5 6.5 10 3l7.5 3.5v8L10 18l-7.5-3.5z" />
+    <path d="M2.5 6.5 10 10l7.5-3.5M10 10v8" />
+  </Icon>
+);

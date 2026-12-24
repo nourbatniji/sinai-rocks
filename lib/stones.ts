@@ -1,5 +1,7 @@
+import { cache } from "react";
 import type { CollectionStone } from "@/components/collection/filters";
 import { db } from "@/lib/db";
+import { getProjectCover, getProjectGallery } from "@/lib/project-images";
 import { getStoneImage, hasStonePhoto } from "@/lib/stone-images";
 import { pickText } from "@/lib/translations";
 
@@ -124,3 +126,88 @@ export async function getCollection(locale: string) {
     finishes: finishes.map(({ slug, name }) => ({ slug, name: pickText(name, locale) })),
   };
 }
+
+// TEMPORARY. The database keeps which finishes a stone has, but not their order.
+// These stones lead with another finish than the standard first one, as in the prototype.
+const FIRST_FINISH: Record<string, string> = {
+  "galala-beige": "honed",
+  "galala-extra": "honed",
+  khatmia: "honed",
+  katrina: "honed",
+  "melly-grey-fossils": "honed",
+  filetto: "honed",
+  "sunny-menia": "sawcut",
+};
+
+const RELATED_STONES = 3;
+
+// Everything the stone page shows, or null when there is no published stone with this slug.
+// "cache" lets the page and its metadata share one lookup.
+export const getStone = cache(async (slug: string, locale: string) => {
+  const row = await db.stone.findFirst({
+    where: { slug, status: "PUBLISHED" },
+    select: {
+      name: true,
+      type: true,
+      description: true,
+      finishNote: true,
+      finishCombos: true,
+      finishes: { orderBy: { position: "asc" }, select: { slug: true, name: true } },
+      projects: {
+        where: { status: "PUBLISHED" },
+        orderBy: { position: "asc" },
+        take: 1,
+        select: { slug: true, title: true, location: true, quantity: true },
+      },
+    },
+  });
+  if (!row) return null;
+
+  const others = await db.stone.findMany({
+    where: { status: "PUBLISHED", type: row.type, slug: { not: slug } },
+    orderBy: { position: "asc" },
+    select: { slug: true, name: true, type: true },
+  });
+  // Stones with a photo first; otherwise the collection's order.
+  const related: StoneCardData[] = others
+    .sort((a, b) => Number(hasStonePhoto(b.slug)) - Number(hasStonePhoto(a.slug)))
+    .slice(0, RELATED_STONES)
+    .map((other) => ({
+      slug: other.slug,
+      name: pickText(other.name, locale),
+      type: other.type,
+      image: getStoneImage(other.slug, other.type),
+      hasPhoto: hasStonePhoto(other.slug),
+      finishes: [],
+    }));
+
+  const first = FIRST_FINISH[slug];
+  const finishes = [...row.finishes]
+    .sort((a, b) => Number(b.slug === first) - Number(a.slug === first))
+    .map((finish) => ({ slug: finish.slug, name: pickText(finish.name, locale) }));
+
+  const project = row.projects[0];
+
+  return {
+    slug,
+    name: pickText(row.name, locale),
+    type: row.type === "granite" ? ("granite" as const) : ("marble" as const),
+    image: getStoneImage(slug, row.type),
+    hasPhoto: hasStonePhoto(slug),
+    description: pickText(row.description, locale),
+    finishNote: pickText(row.finishNote, locale),
+    combos: ((row.finishCombos ?? []) as unknown[]).map((combo) => pickText(combo, locale)),
+    finishes,
+    project: project
+      ? {
+          slug: project.slug,
+          title: pickText(project.title, locale),
+          location: pickText(project.location, locale),
+          quantity: pickText(project.quantity, locale),
+          cover: getProjectCover(project.slug),
+          photos: getProjectGallery(project.slug),
+        }
+      : null,
+    related,
+  };
+});

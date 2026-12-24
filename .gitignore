@@ -42,3 +42,6 @@ yarn-error.log*
 next-env.d.ts
 
 /lib/generated/prisma
+
+# Files saved by the Claude desktop app (screenshots and the like)
+Claude outputs/
