@@ -1,1 +1,384 @@
-{}
+{
+  "Home": {
+    "eyebrow": "Marbre et granit d’Égypte",
+    "title": "Sinai Rock",
+    "lead": "De nos carrières d’Égypte jusqu’à votre projet.",
+    "cta": {
+      "title": "Un projet en tête ?",
+      "text": "Envoyez-nous vos plans : nous vous proposerons des pierres, des prix et des délais.",
+      "action": "Demander un devis"
+    },
+    "story": {
+      "eyebrow": "Notre histoire",
+      "lead": "Nous extrayons, découpons et exportons le marbre et le granit d’Égypte pour les architectes, les designers et les constructeurs du monde entier.",
+      "link": "À propos de Sinai Rock"
+    },
+    "featured": {
+      "title": "Pierres à la une",
+      "link": "Voir la collection"
+    },
+    "process": {
+      "title": "Notre processus",
+      "hint": "Choisissez une étape",
+      "detail": "Détail",
+      "service": "Service"
+    },
+    "projects": {
+      "title": "Sélection de projets",
+      "link": "Tous les projets"
+    }
+  },
+  "Hero": {
+    "controls": {
+      "previous": "Précédent",
+      "next": "Suivant"
+    },
+    "cta": {
+      "explore": "Explorer la collection",
+      "quote": "Demander un devis"
+    },
+    "slides": {
+      "quarry": {
+        "eyebrow": "Marbre et granit d’Égypte",
+        "title": "Des montagnes du Sinaï",
+        "text": "Extraite, découpée et expédiée par une seule équipe, du bloc à votre chantier.",
+        "tagTitle": "Carrière de Galala",
+        "tagMeta": "29,3° N, 32,4° E"
+      },
+      "team": {
+        "eyebrow": "Sélection des blocs",
+        "title": "Choisie bloc après bloc",
+        "text": "Nous classons chaque bloc selon sa couleur et son grain avant qu’il ne quitte la carrière.",
+        "tagTitle": "Désert oriental",
+        "tagMeta": "Équipe de sélection"
+      },
+      "courtyard": {
+        "eyebrow": "Projet à la une",
+        "title": "Une pierre qui retient la lumière",
+        "text": "680 m² de Galala Beige pour une maison à patio à El Gouna.",
+        "tagTitle": "Courtyard House",
+        "tagMeta": "El Gouna, 2025"
+      }
+    }
+  },
+  "Header": {
+    "homeLabel": "Accueil Sinai Rock",
+    "logoAlt": "Sinai Rock — Marbre et granit",
+    "mainNav": "Principale",
+    "menu": "Menu",
+    "language": "Langue",
+    "contact": "Contact",
+    "requestQuote": "Demander un devis",
+    "nav": {
+      "collection": "Collection",
+      "process": "Notre processus",
+      "projects": "Projets",
+      "about": "À propos"
+    },
+    "mega": {
+      "marble": "Marbre",
+      "granite": "Granit",
+      "allStones": "Les {count} pierres",
+      "stoneOfTheSeason": "Pierre de la saison"
+    }
+  },
+  "Trust": {
+    "founded": "Création",
+    "countries": "Pays desservis",
+    "stones": "Pierres",
+    "finishes": "Finitions"
+  },
+  "Stone": {
+    "type": {
+      "marble": "Marbre",
+      "granite": "Granit"
+    },
+    "origin": "Égypte",
+    "photoSoon": "Photo bientôt disponible"
+  },
+  "Footer": {
+    "logoAlt": "Sinai Rock",
+    "tagline": "Depuis 2021, nous extrayons, découpons et expédions d’Égypte notre marbre et notre granit.",
+    "explore": "Explorer",
+    "links": {
+      "collection": "Collection de pierres",
+      "process": "Notre processus",
+      "projects": "Projets",
+      "about": "À propos"
+    },
+    "contact": "Nous contacter",
+    "factory": "Usine",
+    "requestQuote": "Demander un devis",
+    "call": "Appelez-nous",
+    "follow": "Suivez-nous",
+    "rights": "Tous droits réservés.",
+    "privacy": "Politique de confidentialité",
+    "toTop": "Retour en haut"
+  },
+  "Common": {
+    "home": "Accueil",
+    "breadcrumb": "Fil d’Ariane"
+  },
+  "Collection": {
+    "metaTitle": "Collection de pierres — Sinai Rock",
+    "breadcrumb": "Collection",
+    "title": "Collection de pierres",
+    "search": "Rechercher par nom de pierre",
+    "filters": "Filtres",
+    "reset": "Tout réinitialiser",
+    "count": "{count, plural, one {# pierre} other {# pierres}}",
+    "removeFilter": "Retirer le filtre : {name}",
+    "chipPhotos": "Avec photos",
+    "sortBy": "Trier par",
+    "sort": {
+      "featured": "À la une",
+      "az": "Nom A–Z",
+      "type": "Type de pierre"
+    },
+    "gridView": "Vue en grille",
+    "listView": "Vue en liste",
+    "stoneType": "Type de pierre",
+    "finishes": "Nos finitions",
+    "photos": "Photos",
+    "photosOnly": "Uniquement les pierres avec photos",
+    "emptyTitle": "Aucune pierre ne correspond",
+    "emptyText": "Retirez un filtre ou demandez-nous : nous proposons aussi des pierres hors de cette liste.",
+    "emptyAction": "Réinitialiser les filtres",
+    "cta": {
+      "title": "Vous hésitez sur la pierre ?",
+      "text": "Dites-nous où elle sera posée et nous vous proposerons trois options avec des échantillons.",
+      "action": "Parler à notre équipe"
+    }
+  },
+  "StonePage": {
+    "metaTitle": "{name} — Sinai Rock",
+    "eyebrow": {
+      "marble": "Marbre d’Égypte",
+      "granite": "Granit d’Égypte"
+    },
+    "fallbackDescription": "{name} fait partie de notre collection de {type, select, granite {granits} other {marbres}} d’Égypte, proposée en blocs, dalles, carreaux ou pièces sur mesure, avec la finition qu’exige votre projet.",
+    "photos": {
+      "previous": "Photo précédente",
+      "next": "Photo suivante",
+      "show": "Afficher la photo {number}"
+    },
+    "finish": "Finition",
+    "finishHint": "La photo suit la finition choisie",
+    "preview": "Aperçu : {finish}",
+    "thickness": "Épaisseur",
+    "thicknessCustom": "Sur mesure",
+    "format": "Format",
+    "formats": {
+      "slabs": "Dalles",
+      "tiles": "Carreaux",
+      "blocks": "Blocs",
+      "cut": "Sur mesure"
+    },
+    "quote": "Demander un devis",
+    "photosOnWay": "Les photos de cette pierre arrivent bientôt. Demandez-nous un échantillon ou des photos récentes de dalles.",
+    "freeSamples": "Échantillons de 10 × 10 cm offerts aux architectes et aux designers.",
+    "specs": {
+      "title": "Caractéristiques",
+      "text": "Les résultats des essais en laboratoire sont envoyés avec votre devis.",
+      "general": "Général",
+      "technical": "Technique",
+      "type": "Type de pierre",
+      "origin": "Origine",
+      "finishes": "Finitions",
+      "combos": "Finitions combinées",
+      "note": "Remarque",
+      "formats": "Formats",
+      "formatsValue": "Blocs, dalles, carreaux, sur mesure",
+      "listSeparator": ", ",
+      "density": "Masse volumique",
+      "absorption": "Absorption d’eau",
+      "compressive": "Résistance à la compression",
+      "flexural": "Résistance à la flexion",
+      "standard": "Norme d’essai",
+      "onRequest": "Sur demande"
+    },
+    "inUse": {
+      "eyebrow": "La pierre en situation",
+      "text": "{stone}, retenu pour {project} : {quantity}, avec une pose qui oriente les veines vers la lumière.",
+      "link": "Voir le projet"
+    },
+    "related": {
+      "title": "Pierres similaires",
+      "link": "Toutes les pierres"
+    }
+  },
+  "QuotePage": {
+    "metaTitle": "Demander un devis — Sinai Rock",
+    "breadcrumb": "Demander un devis",
+    "title": "Demander un devis",
+    "steps": {
+      "stones": "Pierres",
+      "project": "Projet",
+      "details": "Vos coordonnées"
+    },
+    "stones": {
+      "title": "Quelles pierres envisagez-vous ?",
+      "text": "Choisissez-en une ou plusieurs. Vous hésitez encore ? Passez cette étape et décrivez-nous l’espace.",
+      "samples": "Envoyez-moi aussi des échantillons de 10 × 10 cm de ces pierres"
+    },
+    "project": {
+      "title": "Parlez-nous de votre projet",
+      "text": "Des chiffres approximatifs suffisent : nous les vérifierons sur vos plans."
+    },
+    "details": {
+      "title": "Où devons-nous envoyer le devis ?",
+      "text": "Notre équipe export répond sous un jour ouvré."
+    },
+    "fields": {
+      "format": "Format",
+      "finish": "Finition",
+      "quantity": "Quantité estimée",
+      "quantityPlaceholder": "ex. 650",
+      "unit": "Unité",
+      "destination": "Destination de livraison",
+      "destinationPlaceholder": "Ville ou port, pays",
+      "neededBy": "Date souhaitée sur chantier",
+      "neededByPlaceholder": "ex. juin 2027",
+      "name": "Nom complet",
+      "namePlaceholder": "Votre nom",
+      "email": "E-mail professionnel",
+      "phone": "Numéro de téléphone",
+      "phoneCode": "Indicatif du pays",
+      "company": "Société",
+      "companyPlaceholder": "Nom de la société",
+      "country": "Pays",
+      "notes": "Informations complémentaires",
+      "notesPlaceholder": "Dimensions, finition souhaitée ou dates de livraison…",
+      "select": "Sélectionner"
+    },
+    "countries": {
+      "eg": "Égypte",
+      "sa": "Arabie saoudite",
+      "ae": "Émirats arabes unis",
+      "jo": "Jordanie",
+      "it": "Italie",
+      "fr": "France",
+      "es": "Espagne",
+      "ru": "Russie",
+      "kr": "Corée du Sud",
+      "us": "États-Unis",
+      "other": "Autre"
+    },
+    "errors": {
+      "required": "Obligatoire",
+      "quantity": "Saisissez un nombre, ex. 650",
+      "email": "Saisissez une adresse e-mail valide",
+      "phone": "Saisissez un numéro de téléphone valide",
+      "phoneOther": "Commencez par + et l’indicatif du pays"
+    },
+    "back": "Retour",
+    "step": "Étape {current} / {total}",
+    "continue": "Continuer",
+    "send": "Envoyer la demande de devis",
+    "sending": "Envoi…",
+    "failed": "Votre demande n’a pas pu être envoyée. Réessayez ou contactez-nous par WhatsApp ou par e-mail.",
+    "limit": "Vous avez déjà envoyé plusieurs demandes. Réessayez dans une heure ou contactez-nous par WhatsApp ou par e-mail.",
+    "summary": {
+      "title": "Votre demande",
+      "empty": "Aucune pierre sélectionnée pour l’instant.",
+      "sample": "+ échantillon",
+      "quantity": "Quantité",
+      "destination": "Destination",
+      "talk": "Vous préférez en discuter ?"
+    },
+    "done": {
+      "title": "Demande envoyée",
+      "text": "Merci, {name}. Notre équipe export vous répondra à {email} sous un jour ouvré, avec les prix et les délais.",
+      "back": "Retour à la collection"
+    }
+  },
+  "ProjectsPage": {
+    "metaTitle": "Projets — Sinai Rock",
+    "title": "Projets",
+    "text": "Maisons, hôtels et bâtiments publics habillés de pierre égyptienne.",
+    "cta": {
+      "title": "Un projet en tête ?",
+      "action": "Demander un devis"
+    }
+  },
+  "ProjectPage": {
+    "metaTitle": "{name} — Sinai Rock",
+    "fallbackDescription": "{name} : un projet Sinai Rock.",
+    "breadcrumb": "Projets",
+    "all": "Tous les projets",
+    "facts": {
+      "location": "Lieu",
+      "sector": "Secteur",
+      "year": "Achevé en",
+      "stone": "Pierre fournie"
+    },
+    "brief": "La demande",
+    "installation": "La pose",
+    "stone": {
+      "eyebrow": "La pierre du projet",
+      "view": "Voir la pierre",
+      "quote": "Demander un devis"
+    },
+    "next": "Projet suivant"
+  },
+  "AboutPage": {
+    "metaTitle": "À propos — Sinai Rock",
+    "breadcrumb": "À propos",
+    "title": "À propos",
+    "lead": "Sinai Rock extrait, découpe et exporte le marbre et le granit d’Égypte pour des projets partout dans le monde.",
+    "team": {
+      "eyebrow": "Notre équipe",
+      "title": "Les personnes derrière la pierre",
+      "text1": "Nos équipes de carrière, nos tailleurs de pierre et notre équipe export travaillent ensemble en Égypte. Nous suivons chaque commande, du choix du premier bloc à la liste de colisage.",
+      "text2": "Quand un designer nous apporte un échantillon, nous demandons où la pierre sera posée. Pour un mur d’accent, nous cherchons des veines qui se prolongent d’une dalle à l’autre. Pour un escalier, nous prévoyons la découpe de chaque marche.",
+      "link": "Explorer la collection"
+    },
+    "work": {
+      "title": "Ce que nous faisons",
+      "link": "Notre processus",
+      "items": {
+        "quarrying": {
+          "title": "Extraction",
+          "text": "Nous choisissons les blocs pour leur couleur, leur grain et leur taille, en pensant au calepinage final."
+        },
+        "cutting": {
+          "title": "Découpe et finition",
+          "text": "Nous découpons dalles, carreaux et pièces spéciales aux cotes de vos plans, puis appliquons la finition choisie."
+        },
+        "export": {
+          "title": "Export",
+          "text": "Nous regroupons les pièces par commande, les emballons pour le transport et coordonnons l’expédition jusqu’à votre port de destination."
+        }
+      }
+    },
+    "milestones": {
+      "title": "Étapes clés",
+      "founded": "Sinai Rock commence à façonner et à exporter la pierre égyptienne.",
+      "stones": "Types de marbre, de calcaire et de granit dans la collection.",
+      "finishes": "Finitions, du poli à l’éclaté.",
+      "countries": "Pays atteints par nos exportations."
+    },
+    "who": {
+      "eyebrow": "Avec qui nous travaillons",
+      "link": "Voir les projets",
+      "items": {
+        "architects": {
+          "title": "Architectes et designers",
+          "text": "Nous vous montrons la dalle entière à côté de votre échantillon, pour que vous voyiez comment les veines parcourront la pièce."
+        },
+        "contractors": {
+          "title": "Entreprises du bâtiment",
+          "text": "Nous partons de votre liste de débit et de votre planning de pose pour prévoir les quantités et les dates de livraison."
+        },
+        "importers": {
+          "title": "Importateurs et distributeurs",
+          "text": "Nous adaptons la taille des blocs et le nombre de dalles à votre commande, et organisons l’expédition jusqu’à votre port."
+        }
+      }
+    },
+    "cta": {
+      "title": "Un projet en tête ?",
+      "action": "Demander un devis"
+    }
+  }
+}

@@ -9,7 +9,7 @@ export function getProjectCover(slug: string): string | null {
   return COVERS[slug] ?? null;
 }
 
-type Figure = { src: string; caption: { en: string; ar: string } };
+type Figure = { src: string; caption: { en: string; ar: string; fr: string } };
 
 const GALLERIES: Record<string, Figure[]> = {
   "courtyard-house": [
@@ -18,6 +18,7 @@ const GALLERIES: Record<string, Figure[]> = {
       caption: {
         en: "Honed Galala Beige in the entrance hall",
         ar: "جلالة بيج مطفي في صالة المدخل",
+        fr: "Galala Beige adouci dans le hall d’entrée",
       },
     },
     {
@@ -25,6 +26,7 @@ const GALLERIES: Record<string, Figure[]> = {
       caption: {
         en: "Brushed stone treads and matching risers",
         ar: "درجات بتشطيب مُفرّش وقوائم مطابقة",
+        fr: "Marches en pierre brossée et contremarches assorties",
       },
     },
   ],
@@ -34,6 +36,7 @@ const GALLERIES: Record<string, Figure[]> = {
       caption: {
         en: "Selecting slabs for the curved wall",
         ar: "اختيار الألواح للجدار المنحني",
+        fr: "Sélection des dalles pour le mur courbe",
       },
     },
     {
@@ -41,6 +44,7 @@ const GALLERIES: Record<string, Figure[]> = {
       caption: {
         en: "Blocks reserved for the project",
         ar: "كتل محجوزة للمشروع",
+        fr: "Blocs réservés pour le projet",
       },
     },
   ],
