@@ -3,6 +3,116 @@
     "eyebrow": "Egyptian marble & granite",
     "title": "Sinai Rock",
     "lead": "From our quarries in Egypt to your project.",
-    "cta": "Request a quote"
+    "cta": {
+      "title": "Have a project in mind?",
+      "text": "Send us your drawings and we'll come back with stone options, pricing and lead times.",
+      "action": "Request a quote"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "lead": "We quarry, cut and export Egyptian marble and granite for architects, designers and builders worldwide.",
+      "link": "About Sinai Rock"
+    },
+    "featured": {
+      "title": "Featured stones",
+      "link": "View collection"
+    },
+    "process": {
+      "title": "Our process",
+      "hint": "Select a stage",
+      "detail": "Detail",
+      "service": "Service"
+    },
+    "projects": {
+      "title": "Selected projects",
+      "link": "All projects"
+    }
+  },
+  "Hero": {
+    "controls": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "cta": {
+      "explore": "Explore collection",
+      "quote": "Request a quote"
+    },
+    "slides": {
+      "quarry": {
+        "eyebrow": "Egyptian marble & granite",
+        "title": "From the mountains of Sinai",
+        "text": "Quarried, cut and shipped by one team, from the block to your site.",
+        "tagTitle": "Galala quarry",
+        "tagMeta": "29.3° N, 32.4° E"
+      },
+      "team": {
+        "eyebrow": "Block selection",
+        "title": "Chosen block by block",
+        "text": "We grade every block for colour and grain before it leaves the quarry.",
+        "tagTitle": "Eastern Desert",
+        "tagMeta": "Grading team"
+      },
+      "courtyard": {
+        "eyebrow": "Selected project",
+        "title": "Stone that holds the light",
+        "text": "680 m² of Galala Beige for a courtyard house in El Gouna.",
+        "tagTitle": "Courtyard House",
+        "tagMeta": "El Gouna, 2025"
+      }
+    }
+  },
+  "Header": {
+    "homeLabel": "Sinai Rock home",
+    "logoAlt": "Sinai Rock — Marble & Granite",
+    "mainNav": "Main",
+    "menu": "Menu",
+    "language": "Language",
+    "contact": "Contact",
+    "requestQuote": "Request a quote",
+    "nav": {
+      "collection": "Collection",
+      "process": "Our process",
+      "projects": "Projects",
+      "about": "About us"
+    },
+    "mega": {
+      "marble": "Marble",
+      "granite": "Granite",
+      "allStones": "All {count} stones",
+      "stoneOfTheSeason": "Stone of the season"
+    }
+  },
+  "Trust": {
+    "founded": "Founded",
+    "countries": "Countries served",
+    "stones": "Stones",
+    "finishes": "Finishes"
+  },
+  "Stone": {
+    "type": {
+      "marble": "Marble",
+      "granite": "Granite"
+    },
+    "origin": "Egypt",
+    "photoSoon": "Photo coming soon"
+  },
+  "Footer": {
+    "logoAlt": "Sinai Rock",
+    "tagline": "Egyptian marble and granite, quarried, cut and shipped from Egypt since 2021.",
+    "explore": "Explore",
+    "links": {
+      "collection": "Stone collection",
+      "process": "Our process",
+      "projects": "Projects",
+      "about": "About us"
+    },
+    "contact": "Get in touch",
+    "factory": "Factory",
+    "requestQuote": "Request a quote",
+    "call": "Call us",
+    "follow": "Follow us",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy policy",
+    "toTop": "Back to top"
   }
 }
