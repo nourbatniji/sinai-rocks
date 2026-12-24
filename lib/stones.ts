@@ -127,6 +127,31 @@ export async function getCollection(locale: string) {
   };
 }
 
+// The stones and finishes a visitor can choose from on the quote page.
+export async function getQuoteOptions(locale: string) {
+  const [stones, finishes] = await Promise.all([
+    db.stone.findMany({
+      where: { status: "PUBLISHED" },
+      orderBy: { position: "asc" },
+      select: { slug: true, name: true, type: true },
+    }),
+    db.finish.findMany({
+      orderBy: { position: "asc" },
+      select: { slug: true, name: true },
+    }),
+  ]);
+
+  return {
+    stones: stones.map(({ slug, name, type }) => ({
+      slug,
+      name: pickText(name, locale),
+      type: type === "granite" ? ("granite" as const) : ("marble" as const),
+      image: getStoneImage(slug, type),
+    })),
+    finishes: finishes.map(({ slug, name }) => ({ slug, name: pickText(name, locale) })),
+  };
+}
+
 // TEMPORARY. The database keeps which finishes a stone has, but not their order.
 // These stones lead with another finish than the standard first one, as in the prototype.
 const FIRST_FINISH: Record<string, string> = {
