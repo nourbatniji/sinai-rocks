@@ -371,7 +371,7 @@ html[lang=ar] .facts h6{letter-spacing:0;font-size:12px}
 .wwd .card .ph{aspect-ratio:416/306}
 .wwd .card p{font-size:14px;margin-top:6px;max-width:340px}
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong)}
-.timeline div{padding:28px 24px 0 0;position:relative}
+.timeline div{padding-block:28px 0;padding-inline:0 24px;position:relative}
 .timeline div::before{content:"";position:absolute;top:-5px;inset-inline-start:0;width:9px;height:9px;background:var(--basalt)}
 .timeline div:last-child::before{background:var(--aswan)}
 .timeline b{font:500 32px/1 var(--f-body);letter-spacing:-.02em;display:block;margin-bottom:12px}
@@ -696,3 +696,40 @@ html[dir=rtl] .facts p{text-align:right}
 .facts+.pair{margin-top:88px}
 .facts~.pair:last-child{margin-bottom:88px}
 @media (max-width:820px){.proj-page{padding-bottom:72px}.facts+.pair{margin-top:56px}.facts~.pair:last-child{margin-bottom:56px}}
+
+/* About page */
+.ab-hero{position:relative}
+.about .wwd .step{display:none}
+html[dir=rtl] .timeline b{text-align:right}
+@media (max-width:820px){
+  .about .sec{padding:56px 0}
+  /* Cover: the title sits on the photo. */
+  .ab-top{display:grid;grid-template-columns:minmax(0,1fr)}
+  .ab-top>*{grid-area:1/1}
+  .ab-head{align-self:end;position:relative;z-index:2;color:var(--marble)}
+  .ab-head .phead{gap:12px;padding:0 0 28px}
+  .about .ab-hero{height:clamp(420px,66svh,560px)}
+  .about .ab-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(21,20,19,0) 34%,rgba(21,20,19,.62) 66%,rgba(21,20,19,.86))}
+  /* Keeps the two people in the frame when the wide photo is cropped to a tall one. */
+  .about .ab-hero img{object-position:14% 50%}
+  /* Photos run edge to edge. */
+  .about .ab-photo{margin-inline:calc(var(--pad) * -1)}
+  .about .ab-photo img{aspect-ratio:4/3}
+  .about .ab-team{padding-bottom:0}
+  .about .ab-who{padding-top:0}
+  .about .who{gap:36px}
+  /* What we do: swipe sideways, with the next card showing. */
+  .about .wwd-row{overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .about .wwd-row::-webkit-scrollbar{display:none}
+  .about .wwd{width:max-content;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76vw,360px);gap:14px}
+  .about .wwd .card{scroll-snap-align:start}
+  .about .wwd .step{display:block;font:500 12px/1 var(--f-body);color:var(--aswan);margin-bottom:10px;direction:ltr;unicode-bidi:isolate}
+  html[dir=rtl] .about .wwd .step{text-align:right}
+  /* Milestones: one vertical line. */
+  .about .timeline{display:block;border-top:0;border-inline-start:1px solid var(--line-strong);margin-inline-start:4px}
+  .about .timeline div{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:baseline;padding-block:0 30px;padding-inline:22px 0}
+  .about .timeline div:last-child{padding-bottom:0}
+  .about .timeline div::before{top:9px;inset-inline-start:-5px}
+  .about .timeline b{font-size:28px;margin:0}
+  .about .timeline p{max-width:none}
+}

@@ -316,5 +316,65 @@
       "quote": "Request a quote"
     },
     "next": "Next project"
+  },
+  "AboutPage": {
+    "metaTitle": "About us — Sinai Rock",
+    "breadcrumb": "About us",
+    "title": "About us",
+    "lead": "Sinai Rock quarries, cuts and exports Egyptian marble and granite for projects around the world.",
+    "team": {
+      "eyebrow": "Our team",
+      "title": "The people behind the stone",
+      "text1": "Our quarry crews, stonecutters and export team work together in Egypt. We follow each order from the first block selection to the packing list.",
+      "text2": "When a designer brings us a sample, we ask where the stone will go. For a feature wall, we look for veins that flow across adjoining slabs. For stairs, we plan the cut for each tread.",
+      "link": "Explore collection"
+    },
+    "work": {
+      "title": "What we do",
+      "link": "Our process",
+      "items": {
+        "quarrying": {
+          "title": "Quarrying",
+          "text": "We select blocks for their colour, grain and size, with the final layout in mind."
+        },
+        "cutting": {
+          "title": "Cutting & finishing",
+          "text": "We cut slabs, tiles and custom pieces to the dimensions on your drawings, then apply the finish you've chosen."
+        },
+        "export": {
+          "title": "Export",
+          "text": "We group pieces by order, pack them for transit and coordinate shipping to your destination port."
+        }
+      }
+    },
+    "milestones": {
+      "title": "Milestones",
+      "founded": "Sinai Rock starts manufacturing and exporting Egyptian stone.",
+      "stones": "Marble, limestone and granite types in the collection.",
+      "finishes": "Finishes, from polished to split face.",
+      "countries": "Countries reached by our exports."
+    },
+    "who": {
+      "eyebrow": "Who we work with",
+      "link": "View projects",
+      "items": {
+        "architects": {
+          "title": "Architects & designers",
+          "text": "We show you the full slab alongside your sample so you can see how the veins will run across a room."
+        },
+        "contractors": {
+          "title": "Contractors",
+          "text": "We use your cutting list and installation schedule to plan quantities and delivery dates."
+        },
+        "importers": {
+          "title": "Importers & distributors",
+          "text": "We match block sizes and slab quantities to your order and arrange shipping to your port."
+        }
+      }
+    },
+    "cta": {
+      "title": "Have a project in mind?",
+      "action": "Request a quote"
+    }
   }
 }
