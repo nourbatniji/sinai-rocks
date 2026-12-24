@@ -2,7 +2,8 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getStoneMenu, type MenuStone } from "@/lib/stones";
-import { ArrowIcon, ChevronDownIcon } from "@/components/ui/icons";
+import { ArrowIcon, ChevronDownIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { getContactInfo } from "@/lib/content";
 import { LanguageMenu } from "./LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { NavLink } from "./NavLink";
@@ -30,9 +31,10 @@ function StoneMenuItem({ stone }: { stone: MenuStone }) {
 
 export async function Header() {
   const locale = await getLocale();
-  const [t, stoneMenu] = await Promise.all([
+  const [t, stoneMenu, contact] = await Promise.all([
     getTranslations("Header"),
     getStoneMenu(locale),
+    getContactInfo(locale),
   ]);
 
   const [collection, ...otherLinks] = NAV_LINKS;
@@ -112,9 +114,20 @@ export async function Header() {
                 <ArrowIcon />
               </Link>
             ))}
-            <Link className="btn btn-primary" href="/quote">
-              {t("requestQuote")} <ArrowIcon />
+            <Link className="big" href="/quote">
+              {t("requestQuote")}
+              <ArrowIcon />
             </Link>
+            <div className="foot">
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={contact.whatsappHref} target="_blank" rel="noopener" dir="ltr">
+                <WhatsAppIcon /> {contact.whatsapp}
+              </a>
+              <a href={contact.phoneHref} dir="ltr">
+                <PhoneIcon /> {contact.phone}
+              </a>
+              <span>{contact.address}</span>
+            </div>
           </MobileMenu>
         </div>
       </div>

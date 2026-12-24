@@ -2,9 +2,8 @@
 
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
 
-// The burger button and the dropdown menu on phones and tablets.
+// The burger button and the full-screen menu on phones and tablets.
 // The menu content is passed in as children, so it stays server-rendered.
-// Below the panel the page stays visible: tapping there closes the menu.
 export function MobileMenu({
   label,
   children,
@@ -30,10 +29,9 @@ export function MobileMenu({
     };
   }, [open]);
 
-  // Tapping a link (going to another page) or the empty area below the panel closes the menu.
-  const closeOnOutsideOrLinkClick = (event: MouseEvent<HTMLDivElement>) => {
-    const target = event.target as HTMLElement;
-    if (target === event.currentTarget || target.closest("a")) setOpen(false);
+  // Tapping a link closes the menu.
+  const closeOnLinkClick = (event: MouseEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("a")) setOpen(false);
   };
 
   return (
@@ -52,9 +50,9 @@ export function MobileMenu({
       <div
         id="mobile-menu"
         className={open ? "mnav open" : "mnav"}
-        onClick={closeOnOutsideOrLinkClick}
+        onClick={closeOnLinkClick}
       >
-        <div className="mpanel">{children}</div>
+        {children}
       </div>
     </>
   );
