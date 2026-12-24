@@ -206,5 +206,86 @@
       "title": "Related stones",
       "link": "All stones"
     }
+  },
+  "QuotePage": {
+    "metaTitle": "Request a quote — Sinai Rock",
+    "breadcrumb": "Request a quote",
+    "title": "Request a quote",
+    "steps": {
+      "stones": "Stones",
+      "project": "Project",
+      "details": "Your details"
+    },
+    "stones": {
+      "title": "Which stones are you considering?",
+      "text": "Pick one or more. Not sure yet? Skip this and tell us about the space.",
+      "samples": "Also send me 10 × 10 cm samples of these stones"
+    },
+    "project": {
+      "title": "Tell us about the project",
+      "text": "Rough numbers are fine — we'll confirm against your drawings."
+    },
+    "details": {
+      "title": "Where should we send the quote?",
+      "text": "Our export team replies within one working day."
+    },
+    "fields": {
+      "format": "Format",
+      "finish": "Finish",
+      "quantity": "Estimated quantity",
+      "quantityPlaceholder": "e.g. 650",
+      "unit": "Unit",
+      "destination": "Delivery destination",
+      "destinationPlaceholder": "City or port, country",
+      "neededBy": "Needed on site by",
+      "neededByPlaceholder": "e.g. June 2027",
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "email": "Work email",
+      "phone": "Phone number",
+      "phoneCode": "Country code",
+      "company": "Company",
+      "companyPlaceholder": "Company name",
+      "country": "Country",
+      "notes": "Additional details",
+      "notesPlaceholder": "Dimensions, preferred finish or delivery dates…",
+      "select": "Select"
+    },
+    "countries": {
+      "eg": "Egypt",
+      "sa": "Saudi Arabia",
+      "ae": "United Arab Emirates",
+      "jo": "Jordan",
+      "it": "Italy",
+      "us": "United States",
+      "other": "Other"
+    },
+    "errors": {
+      "required": "Required",
+      "quantity": "Enter a number, e.g. 650",
+      "email": "Enter a valid email address",
+      "phone": "Enter a valid phone number",
+      "phoneOther": "Start with + and the country code"
+    },
+    "back": "Back",
+    "step": "Step {current} / {total}",
+    "continue": "Continue",
+    "send": "Send quote request",
+    "sending": "Sending…",
+    "failed": "We couldn't send your request. Please try again, or reach us on WhatsApp or email.",
+    "limit": "You've sent several requests already. Please try again in an hour, or reach us on WhatsApp or email.",
+    "summary": {
+      "title": "Your request",
+      "empty": "No stones selected yet.",
+      "sample": "+ sample",
+      "quantity": "Quantity",
+      "destination": "Destination",
+      "talk": "Prefer to talk?"
+    },
+    "done": {
+      "title": "Request sent",
+      "text": "Thank you, {name}. Our export team will reply to {email} within one working day with pricing and lead times.",
+      "back": "Back to collection"
+    }
   }
 }

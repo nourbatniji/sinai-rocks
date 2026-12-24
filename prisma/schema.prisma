@@ -154,6 +154,7 @@ model Request {
   neededBy        String? // free text, e.g. "June 2027"
   name            String
   email           String
+  phone           String?
   company         String?
   country         String
   notes           String?
