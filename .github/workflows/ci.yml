@@ -19,3 +19,5 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+        env:
+          DATABASE_URL: postgresql://ci:ci@dummy.invalid/ci

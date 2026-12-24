@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import "../fonts.css";
 import "../globals.css";
 
@@ -15,9 +17,10 @@ export const viewport: Viewport = {
   themeColor: "#F4F1EC",
 };
 
-// Build one page per language ahead of time.
+// Nothing is built ahead of time: each page is built on its first visit, then cached.
+// (The build does not need the database this way.)
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return [];
 }
 
 export default async function LocaleLayout({
@@ -34,7 +37,11 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
