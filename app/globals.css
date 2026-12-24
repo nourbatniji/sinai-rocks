@@ -103,13 +103,16 @@ html[lang=ar] .contact-a{letter-spacing:0;font-size:13px}
 .burger i:first-child{top:4px}.burger i:last-child{bottom:4px}
 .burger.open i:first-child{top:9px;transform:rotate(45deg)}
 .burger.open i:last-child{bottom:9px;transform:rotate(-45deg)}
-.mnav{position:fixed;inset:var(--hdr) 0 0;z-index:49;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s}
-.mnav.open{opacity:1;visibility:visible}
-.mpanel{max-height:100%;overflow:auto;background:var(--marble);border-bottom:1px solid var(--line);padding:8px max(20px,calc((100vw - 560px)/2)) 24px;transform:translateY(-8px);transition:transform .3s var(--ease)}
-.mnav.open .mpanel{transform:none}
-.mnav a.big{font:800 20px/1.2 var(--f-head);text-transform:uppercase;padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-html[lang=ar] .mnav a.big{font-size:20px;line-height:1.5}
-.mnav .btn{min-height:52px;margin-top:24px}
+.mnav{position:fixed;inset:var(--hdr) 0 0;z-index:49;background:var(--marble);padding:24px 20px 40px;display:flex;flex-direction:column;overflow:auto;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+.mnav.open{opacity:1;visibility:visible;transform:none}
+.mnav a.big{font:800 18px/1.2 var(--f-head);text-transform:uppercase;padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+html[lang=ar] .mnav a.big{font-size:17px;line-height:1.6}
+.mnav .foot{margin-top:auto;padding-top:32px;display:grid;gap:10px;font-size:14px}
+.mnav .foot>*{justify-self:start}
+.mnav .foot a{display:inline-flex;gap:8px;align-items:center}
+.mnav .foot a .ico{width:16px;height:16px}
+/* A smaller X than the closed two-line icon. */
+.burger.open i{inset-inline:7px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:min(760px,calc(100vh - var(--hdr)));min-height:560px;background:var(--basalt);color:var(--marble);overflow:hidden}
@@ -495,6 +498,7 @@ html[dir=rtl] .drawer{transform:translateX(-100%)}
   :root{--pad:20px;--hdr:72px}
   body{font-size:15px}
   body:has(.mcta){padding-bottom:72px}
+  .mnav{padding-bottom:96px}
   .logo img{height:36px}
   .tools{gap:16px}
   .boxbtn span.l{display:none}
@@ -653,3 +657,8 @@ html[lang=ar] .soon{letter-spacing:0;font-size:11px}
   /* iPhones zoom the page in when a field's text is under 16px. */
   .search input,.sort select{font-size:16px}
 }
+
+/* ============ stone page ============ */
+/* When the thumbnails, counter and arrows do not fit on one row, the counter and arrows move below. */
+.sd .thumbs{flex-wrap:wrap}
+#gidx{white-space:nowrap}

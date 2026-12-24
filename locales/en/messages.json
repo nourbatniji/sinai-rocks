@@ -149,5 +149,62 @@
       "text": "Tell us where it's going and we'll suggest three options with samples.",
       "action": "Talk to our team"
     }
+  },
+  "StonePage": {
+    "metaTitle": "{name} — Sinai Rock",
+    "eyebrow": {
+      "marble": "Egyptian marble",
+      "granite": "Egyptian granite"
+    },
+    "fallbackDescription": "{name} is part of our Egyptian {type, select, granite {granite} other {marble}} collection, supplied as blocks, slabs, tiles or cut-to-size pieces in the finish your project needs.",
+    "photos": {
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "show": "Show photo {number}"
+    },
+    "finish": "Finish",
+    "finishHint": "Preview updates the photo",
+    "preview": "Preview: {finish}",
+    "thickness": "Thickness",
+    "thicknessCustom": "Custom",
+    "format": "Format",
+    "formats": {
+      "slabs": "Slabs",
+      "tiles": "Tiles",
+      "blocks": "Blocks",
+      "cut": "Cut-to-size"
+    },
+    "quote": "Request a quote",
+    "photosOnWay": "Photos of this stone are on the way. Ask us for a sample or recent slab photos.",
+    "freeSamples": "Free 10 × 10 cm samples for architects and designers.",
+    "specs": {
+      "title": "Specifications",
+      "text": "Lab test values are sent with your quote.",
+      "general": "General",
+      "technical": "Technical",
+      "type": "Stone type",
+      "origin": "Origin",
+      "finishes": "Finishes",
+      "combos": "Combined finishes",
+      "note": "Note",
+      "formats": "Formats",
+      "formatsValue": "Blocks, slabs, tiles, cut-to-size",
+      "listSeparator": ", ",
+      "density": "Density",
+      "absorption": "Water absorption",
+      "compressive": "Compressive strength",
+      "flexural": "Flexural strength",
+      "standard": "Test standard",
+      "onRequest": "On request"
+    },
+    "inUse": {
+      "eyebrow": "Stone in use",
+      "text": "{stone} chosen for {project}: {quantity}, laid with the veins running towards the light.",
+      "link": "View project"
+    },
+    "related": {
+      "title": "Related stones",
+      "link": "All stones"
+    }
   }
 }
