@@ -638,3 +638,18 @@ html[lang=ar] .soon{letter-spacing:0;font-size:11px}
 .infonote{margin-top:18px;padding:12px 16px;background:var(--sky-haze);font-size:13px;border-inline-start:3px solid var(--basalt)}
 .sum .help{background:var(--sky-haze);margin:28px -32px -32px;padding:20px 32px 24px;border-top:0}
 @media (max-width:820px){.sum .help{margin:24px -24px -24px;padding:18px 24px}}
+
+/* ---------- collection page ---------- */
+.search:focus-within{border-color:var(--aswan)}
+/* "Filters" is a plain label on wide screens, where the filters are always open, and a button on phones. */
+.toolbar .fl .ftoggle{display:none;margin:0;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:none}
+.cgrid.list .soon{inset-inline-start:6px;top:6px;inset-inline-end:6px;padding:5px;font-size:8px;letter-spacing:.04em;text-align:center}
+@media (max-width:820px){
+  .toolbar .fl .flabel{display:none}
+  .toolbar .fl .ftoggle{display:inline}
+  .cgrid .soon{inset-inline-start:8px;top:8px;padding:5px 7px;font-size:8px;letter-spacing:.08em}
+  /* Two columns keep the open filters short, so the stones stay close. */
+  .coll .finlist{grid-template-columns:1fr 1fr}
+  /* iPhones zoom the page in when a field's text is under 16px. */
+  .search input,.sort select{font-size:16px}
+}

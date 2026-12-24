@@ -114,5 +114,40 @@
     "rights": "All rights reserved.",
     "privacy": "Privacy policy",
     "toTop": "Back to top"
+  },
+  "Common": {
+    "home": "Home",
+    "breadcrumb": "Breadcrumb"
+  },
+  "Collection": {
+    "metaTitle": "Stone collection — Sinai Rock",
+    "breadcrumb": "Collection",
+    "title": "Stone collection",
+    "search": "Search by stone name",
+    "filters": "Filters",
+    "reset": "Reset all",
+    "count": "{count, plural, =1 {# stone} other {# stones}}",
+    "removeFilter": "Remove filter: {name}",
+    "chipPhotos": "With photos",
+    "sortBy": "Sort by",
+    "sort": {
+      "featured": "Featured",
+      "az": "Name A–Z",
+      "type": "Stone type"
+    },
+    "gridView": "Grid view",
+    "listView": "List view",
+    "stoneType": "Stone type",
+    "finishes": "Finishes we offer",
+    "photos": "Photos",
+    "photosOnly": "Only stones with photos",
+    "emptyTitle": "No stones match",
+    "emptyText": "Try removing a filter, or ask us — we source beyond this list.",
+    "emptyAction": "Reset filters",
+    "cta": {
+      "title": "Choosing a stone?",
+      "text": "Tell us where it's going and we'll suggest three options with samples.",
+      "action": "Talk to our team"
+    }
   }
 }
