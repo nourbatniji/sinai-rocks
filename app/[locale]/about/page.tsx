@@ -109,8 +109,8 @@ export default async function AboutPage({ params }: Props) {
               </Link>
             }
           />
-          {/* A swipeable row on phones, so it can be focused and scrolled with the keyboard. */}
-          <div className="wwd-row" role="region" aria-label={t("work.title")} tabIndex={0}>
+          {/* On phones this becomes a row you swipe. */}
+          <div className="wwd-row">
             <Reveal className="grid3 wwd">
               {WORK.map((key, i) => (
                 <article className="card" key={key}>
@@ -156,7 +156,7 @@ export default async function AboutPage({ params }: Props) {
         <hr className="rule" />
       </div>
 
-      <section className="sec sky ab-who">
+      <section className="sec sand-light ab-who">
         <div className="wrap who">
           <Reveal className="ab-photo">
             <Image
