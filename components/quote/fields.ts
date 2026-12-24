@@ -4,7 +4,18 @@
 export const FORMATS = ["slabs", "tiles", "blocks", "cut"] as const;
 export const UNITS = ["m2", "m3", "pcs"] as const;
 export const UNIT_LABELS = { m2: "m²", m3: "m³", pcs: "pcs" } as const;
-export const COUNTRIES = ["eg", "sa", "ae", "jo", "it", "us", "other"] as const;
+export const COUNTRIES = ["eg", "sa", "ae", "jo", "it", "fr", "es", "ru", "kr", "us", "other"] as const;
+
+// The phone code a visitor starts with, chosen by the language of the page.
+export const LANGUAGE_PHONE_CODES: Record<string, (typeof COUNTRIES)[number]> = {
+  en: "us",
+  ar: "eg",
+  es: "es",
+  it: "it",
+  fr: "fr",
+  ko: "kr",
+  ru: "ru",
+};
 
 export type QuoteData = {
   stones: string[]; // stone slugs
@@ -18,7 +29,7 @@ export type QuoteData = {
   name: string;
   email: string;
   phone: string; // optional
-  phoneCode: string; // a key of COUNTRIES; "" follows the chosen country
+  phoneCode: string; // a key of COUNTRIES; "" follows the chosen country, then the language
   company: string;
   country: string;
   notes: string;
@@ -74,12 +85,18 @@ export const PHONE_CODES: Record<
   ae: { dial: "971", trunk: "0", valid: /^(5\d{8}|[2-46-9]\d{7})$/, example: "50 123 4567" },
   jo: { dial: "962", trunk: "0", valid: /^(7\d{8}|[2-6]\d{7})$/, example: "7 9012 3456" },
   it: { dial: "39", trunk: "", valid: /^(0\d{5,10}|3\d{8,9})$/, example: "312 345 6789" },
+  fr: { dial: "33", trunk: "0", valid: /^[1-9]\d{8}$/, example: "6 12 34 56 78" },
+  es: { dial: "34", trunk: "", valid: /^[6-9]\d{8}$/, example: "612 34 56 78" },
+  // +7 is shared with Kazakhstan, whose numbers start with 6 or 7.
+  ru: { dial: "7", trunk: "8", valid: /^[3-9]\d{9}$/, example: "912 345 6789" },
+  kr: { dial: "82", trunk: "0", valid: /^(1\d{8,9}|[2-6]\d{7,9})$/, example: "10 1234 5678" },
   us: { dial: "1", trunk: "1", valid: /^[2-9]\d{9}$/, example: "201 555 0123" },
 };
 
-// The code in use: the one picked in the list, or else the chosen country's.
-export const phoneCodeOf = (data: { phoneCode: string; country: string }) =>
-  data.phoneCode || data.country || "eg";
+// The code in use: the one picked in the list, or else the chosen country's,
+// or else the one that goes with the page's language.
+export const phoneCodeOf = (data: { phoneCode: string; country: string }, locale: string) =>
+  data.phoneCode || data.country || LANGUAGE_PHONE_CODES[locale] || "eg";
 
 // The number with its country code, such as "+966501234567", or null if it does not look right.
 // A number typed with "+" or "00" keeps its own code, whatever the list says.
@@ -87,8 +104,9 @@ export function toPhone(text: string, code: string): string | null {
   let number = latinDigits(text).replace(/[\s().-]/g, "").replace(/^00/, "+");
   if (!/^\+?\d+$/.test(number)) return null;
 
-  const local = (digits: string, { trunk }: { trunk: string }) =>
-    trunk && digits.startsWith(trunk) ? digits.slice(trunk.length) : digits;
+  // A number that is already complete keeps its first digit (Russian area codes can start with 8).
+  const local = (digits: string, { trunk, valid }: { trunk: string; valid: RegExp }) =>
+    !valid.test(digits) && trunk && digits.startsWith(trunk) ? digits.slice(trunk.length) : digits;
 
   if (!number.startsWith("+")) {
     const chosen = PHONE_CODES[code];
@@ -114,13 +132,13 @@ export function toQuantity(text: string): number {
   return /^\d+(\.\d+)?$/.test(plain) ? Number(plain) : NaN;
 }
 
-function isValid(field: QuoteField, data: QuoteData) {
+function isValid(field: QuoteField, data: QuoteData, locale: string) {
   const value = data[field].trim();
   if (field === "quantity") return toQuantity(value) > 0;
   if (field === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-  if (field === "phone") return value === "" || toPhone(value, phoneCodeOf(data)) !== null;
+  if (field === "phone") return value === "" || toPhone(value, phoneCodeOf(data, locale)) !== null;
   return value !== "";
 }
 
-export const invalidFields = (data: QuoteData, step: number): QuoteField[] =>
-  CHECKED_FIELDS[step].filter((field) => !isValid(field, data));
+export const invalidFields = (data: QuoteData, step: number, locale: string): QuoteField[] =>
+  CHECKED_FIELDS[step].filter((field) => !isValid(field, data, locale));

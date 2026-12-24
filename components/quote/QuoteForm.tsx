@@ -168,7 +168,7 @@ export function QuoteForm({
   // Moves to a step, stopping at the first one before it that is not filled in.
   function goTo(target: number) {
     for (let at = step; at < target; at++) {
-      const invalid = invalidFields(data, at);
+      const invalid = invalidFields(data, at, locale);
       if (invalid.length) return showErrors(at, invalid);
     }
     show(target);
@@ -180,13 +180,13 @@ export function QuoteForm({
     if (step < STEPS.length - 1) return goTo(step + 1);
 
     for (let at = 0; at < STEPS.length; at++) {
-      const invalid = invalidFields(data, at);
+      const invalid = invalidFields(data, at, locale);
       if (invalid.length) return showErrors(at, invalid);
     }
 
     startSending(async () => {
       try {
-        const result = await sendQuoteRequest({ ...data, phoneCode: phoneCodeOf(data), locale });
+        const result = await sendQuoteRequest({ ...data, phoneCode: phoneCodeOf(data, locale), locale });
         if (result.status === "sent") {
           scrollTarget.current = 0;
           setSent(true);
@@ -220,7 +220,7 @@ export function QuoteForm({
     );
   }
 
-  const phoneCode = phoneCodeOf(data);
+  const phoneCode = phoneCodeOf(data, locale);
 
   const errorFor = (field: QuoteField) => {
     if (!errors.includes(field)) return undefined;
