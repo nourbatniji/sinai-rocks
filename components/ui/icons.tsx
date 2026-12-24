@@ -105,3 +105,42 @@ export const UpIcon = () => (
     <path d="M8 14V2M3 7l5-5 5 5" />
   </Icon>
 );
+
+export const ChevronRightIcon = () => (
+  <Icon viewBox="0 0 8 8" flip>
+    <path d="M2 1l3 3-3 3" />
+  </Icon>
+);
+
+export const CloseIcon = () => (
+  <Icon viewBox="0 0 12 12">
+    <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" />
+  </Icon>
+);
+
+export const SearchIcon = () => (
+  <Icon viewBox="0 0 16 16" style={{ width: 16, height: 16 }}>
+    <circle cx="7" cy="7" r="5" />
+    <path d="m11 11 3.5 3.5" />
+  </Icon>
+);
+
+export const FilterIcon = () => (
+  <Icon viewBox="0 0 16 16">
+    <path d="M1 4h14M1 12h14" />
+    <circle cx="5" cy="4" r="1.8" fill="var(--marble)" />
+    <circle cx="11" cy="12" r="1.8" fill="var(--marble)" />
+  </Icon>
+);
+
+export const GridIcon = () => (
+  <Icon viewBox="0 0 16 16">
+    <path d="M1.5 1.5h5v5h-5zM9.5 1.5h5v5h-5zM1.5 9.5h5v5h-5zM9.5 9.5h5v5h-5z" />
+  </Icon>
+);
+
+export const ListIcon = () => (
+  <Icon viewBox="0 0 16 16">
+    <path d="M1 3h14M1 8h14M1 13h14" />
+  </Icon>
+);

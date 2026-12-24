@@ -8,9 +8,11 @@ import type { StoneCardData } from "@/lib/stones";
 export async function StoneCard({
   stone,
   showFinishes = false,
+  sizes = "(max-width: 820px) 100vw, 33vw",
 }: {
   stone: StoneCardData;
   showFinishes?: boolean;
+  sizes?: string;
 }) {
   const t = await getTranslations("Stone");
   const href = `/stone/${stone.slug}`;
@@ -23,7 +25,7 @@ export async function StoneCard({
             src={stone.image}
             alt={stone.name}
             fill
-            sizes="(max-width: 820px) 100vw, 33vw"
+            sizes={sizes}
           />
           {!stone.hasPhoto && <span className="soon">{t("photoSoon")}</span>}
           {showFinishes && (

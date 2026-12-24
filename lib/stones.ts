@@ -1,3 +1,4 @@
+import type { CollectionStone } from "@/components/collection/filters";
 import { db } from "@/lib/db";
 import { getStoneImage, hasStonePhoto } from "@/lib/stone-images";
 import { pickText } from "@/lib/translations";
@@ -82,4 +83,44 @@ export async function getFeaturedStones(locale: string): Promise<StoneCardData[]
     hasPhoto: hasStonePhoto(slug),
     finishes: finishes.map((finish) => pickText(finish.name, locale)),
   }));
+}
+
+// Every published stone, in the collection's order, and the list of finishes we offer.
+export async function getCollection(locale: string) {
+  const [rows, finishes] = await Promise.all([
+    db.stone.findMany({
+      where: { status: "PUBLISHED" },
+      orderBy: { position: "asc" },
+      select: { slug: true, name: true, type: true, featuredRank: true },
+    }),
+    db.finish.findMany({
+      orderBy: { position: "asc" },
+      select: { slug: true, name: true },
+    }),
+  ]);
+
+  const stones = rows.map(({ slug, name, type, featuredRank }) => {
+    const card: StoneCardData = {
+      slug,
+      name: pickText(name, locale),
+      type,
+      image: getStoneImage(slug, type),
+      hasPhoto: hasStonePhoto(slug),
+      finishes: [],
+    };
+    const filterData: CollectionStone = {
+      slug,
+      name: card.name,
+      searchText: Object.values(name as Record<string, string>).join(" ").toLowerCase(),
+      type: type === "granite" ? "granite" : "marble",
+      hasPhoto: card.hasPhoto,
+      featuredRank,
+    };
+    return { card, filterData };
+  });
+
+  return {
+    stones,
+    finishes: finishes.map(({ slug, name }) => ({ slug, name: pickText(name, locale) })),
+  };
 }
