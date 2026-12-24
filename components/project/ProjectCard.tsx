@@ -4,7 +4,13 @@ import { ArrowIcon } from "@/components/ui/icons";
 import type { ProjectCardData } from "@/lib/projects";
 
 // One project in a grid: cover photo with its stone as a tag, then title, place and sector.
-export function ProjectCard({ project }: { project: ProjectCardData }) {
+export function ProjectCard({
+  project,
+  showYear = false,
+}: {
+  project: ProjectCardData;
+  showYear?: boolean;
+}) {
   const href = `/project/${project.slug}`;
 
   return (
@@ -22,6 +28,12 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
             {project.location}
             <i>•</i>
             {project.sector}
+            {showYear && project.year && (
+              <>
+                <i>•</i>
+                {project.year}
+              </>
+            )}
           </p>
         </div>
         <ArrowIcon />

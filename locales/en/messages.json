@@ -287,5 +287,34 @@
       "text": "Thank you, {name}. Our export team will reply to {email} within one working day with pricing and lead times.",
       "back": "Back to collection"
     }
+  },
+  "ProjectsPage": {
+    "metaTitle": "Projects — Sinai Rock",
+    "title": "Projects",
+    "text": "Homes, hotels and public buildings finished in Egyptian stone.",
+    "cta": {
+      "title": "Have a project in mind?",
+      "action": "Request a quote"
+    }
+  },
+  "ProjectPage": {
+    "metaTitle": "{name} — Sinai Rock",
+    "fallbackDescription": "{name}: a Sinai Rock project.",
+    "breadcrumb": "Projects",
+    "all": "All projects",
+    "facts": {
+      "location": "Location",
+      "sector": "Sector",
+      "year": "Completed",
+      "stone": "Stone supplied"
+    },
+    "brief": "The brief",
+    "installation": "Installation",
+    "stone": {
+      "eyebrow": "Project stone",
+      "view": "View stone",
+      "quote": "Request a quote"
+    },
+    "next": "Next project"
   }
 }

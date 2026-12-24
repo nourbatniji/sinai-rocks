@@ -35,8 +35,10 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
+  // data-scroll-behavior lets Next jump to the top on a page change,
+  // while links inside a page still scroll smoothly (see globals.css).
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider>
           <Header />

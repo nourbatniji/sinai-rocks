@@ -287,5 +287,34 @@
       "text": "شكراً {name}. سيرد فريق التصدير على {email} خلال يوم عمل واحد بالأسعار ومدة التوريد.",
       "back": "العودة إلى المجموعة"
     }
+  },
+  "ProjectsPage": {
+    "metaTitle": "المشاريع — Sinai Rock",
+    "title": "المشاريع",
+    "text": "منازل وفنادق ومبانٍ عامة مكسوّة بالحجر المصري.",
+    "cta": {
+      "title": "عندك مشروع؟",
+      "action": "اطلب عرض سعر"
+    }
+  },
+  "ProjectPage": {
+    "metaTitle": "{name} — Sinai Rock",
+    "fallbackDescription": "{name}: من مشاريع Sinai Rock.",
+    "breadcrumb": "المشاريع",
+    "all": "كل المشاريع",
+    "facts": {
+      "location": "الموقع",
+      "sector": "القطاع",
+      "year": "سنة الإنجاز",
+      "stone": "الحجر المورّد"
+    },
+    "brief": "المطلوب",
+    "installation": "التركيب",
+    "stone": {
+      "eyebrow": "حجر المشروع",
+      "view": "عرض الحجر",
+      "quote": "اطلب عرض سعر"
+    },
+    "next": "المشروع التالي"
   }
 }
