@@ -62,7 +62,7 @@ export default async function AboutPage({ params }: Props) {
             src="/img/hero-team.webp"
             alt=""
             fill
-            sizes="(max-width: 820px) 300vw, 100vw"
+            sizes="(max-width: 820px) 1280px, max(100vw, 1440px)"
             loading="eager"
             fetchPriority="high"
           />

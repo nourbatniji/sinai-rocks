@@ -26,7 +26,7 @@ export default async function CollectionPage({ params }: Props) {
   const cards = Object.fromEntries(
     stones.map(({ card }) => [
       card.slug,
-      <StoneCard key={card.slug} stone={card} sizes="(max-width: 820px) 50vw, 25vw" />,
+      <StoneCard key={card.slug} stone={card} sizes="(max-width: 820px) 64vw, 35vw" />,
     ]),
   );
 

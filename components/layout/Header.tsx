@@ -86,7 +86,7 @@ export async function Header() {
                     alt=""
                     width={180}
                     height={180}
-                    sizes="180px"
+                    sizes="240px"
                   />
                   <h6>{t("mega.stoneOfTheSeason")}</h6>
                   <p>{stoneMenu.featured.name}</p>

@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: Props) {
             src={project.cover}
             alt={project.title}
             fill
-            sizes="100vw"
+            sizes="(max-width: 820px) 640px, max(100vw, 1440px)"
             loading="eager"
             fetchPriority="high"
           />
@@ -149,7 +149,14 @@ export default async function ProjectPage({ params }: Props) {
 
       {next && (
         <Link className="next-pj" href={`/project/${next.slug}`}>
-          {next.cover && <Image src={next.cover} alt="" fill sizes="100vw" />}
+          {next.cover && (
+            <Image
+              src={next.cover}
+              alt=""
+              fill
+              sizes="(max-width: 820px) 640px, 100vw"
+            />
+          )}
           <div className="ov">
             <span className="eyebrow ruled">{t("next")}</span>
             <h2 className="h1">{next.title}</h2>
