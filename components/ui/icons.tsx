@@ -145,6 +145,18 @@ export const ListIcon = () => (
   </Icon>
 );
 
+export const PlusIcon = () => (
+  <Icon viewBox="0 0 12 12">
+    <path d="M6 1v10M1 6h10" />
+  </Icon>
+);
+
+export const CheckIcon = () => (
+  <Icon viewBox="0 0 16 16">
+    <path d="M2.5 8.5 6 12l7.5-8" />
+  </Icon>
+);
+
 export const BoxIcon = () => (
   <Icon viewBox="0 0 20 20">
     <path d="M2.5 6.5 10 3l7.5 3.5v8L10 18l-7.5-3.5z" />

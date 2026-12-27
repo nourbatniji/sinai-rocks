@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useSampleBox } from "@/components/samples/SampleBoxProvider";
 
 // The burger button and the full-screen menu on phones and tablets.
 // The menu content is passed in as children, so it stays server-rendered.
@@ -12,6 +13,10 @@ export function MobileMenu({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const { open: boxOpen } = useSampleBox();
+
+  // The sample box takes over the screen, so the menu gives way to it.
+  if (boxOpen && open) setOpen(false);
 
   // While the menu is open: keep the page behind it still, and let Escape close it.
   // The scroll lock goes on <html>, not <body>: locking <body> makes the sticky header

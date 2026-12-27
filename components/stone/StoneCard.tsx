@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { CardSampleButton } from "@/components/samples/buttons";
 import { ArrowIcon } from "@/components/ui/icons";
 import type { StoneCardData } from "@/lib/stones";
 
@@ -32,6 +33,7 @@ export async function StoneCard({
             <span className="fin">{stone.finishes.join(" · ")}</span>
           )}
         </Link>
+        <CardSampleButton slug={stone.slug} name={stone.name} />
       </div>
       <Link href={href} className="cap">
         <div>

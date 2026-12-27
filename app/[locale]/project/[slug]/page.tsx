@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { SampleButton } from "@/components/samples/buttons";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ArrowIcon, ChevronRightIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -137,6 +138,7 @@ export default async function ProjectPage({ params }: Props) {
               <Link className="btn btn-ghost" href={`/stone/${stone.slug}`}>
                 {t("stone.view")} <ArrowIcon />
               </Link>
+              <SampleButton slug={stone.slug} />
               <Link className="btn btn-primary" href={`/quote?stone=${stone.slug}`}>
                 {t("stone.quote")} <ArrowIcon />
               </Link>

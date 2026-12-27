@@ -1,9 +1,10 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { BarBoxButton } from "@/components/samples/buttons";
 import { ArrowIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import { getContactInfo } from "@/lib/content";
 
-// The bar fixed to the bottom of the screen on phones: quote, call and WhatsApp.
+// The bar fixed to the bottom of the screen on phones: quote, call, WhatsApp and the sample box.
 export async function MobileCtaBar() {
   const locale = await getLocale();
   const [t, contact] = await Promise.all([getTranslations("Footer"), getContactInfo(locale)]);
@@ -25,6 +26,7 @@ export async function MobileCtaBar() {
       >
         <WhatsAppIcon />
       </a>
+      <BarBoxButton />
     </div>
   );
 }
