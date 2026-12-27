@@ -1,5 +1,5 @@
-// The quote form's fields and the checks that run in the browser.
-// The server checks everything again (app/[locale]/quote/actions.ts).
+// The quote form's fields and their checks, shared by the form (components/quote)
+// and the server, which checks everything again (app/[locale]/quote/actions.ts).
 
 export const FORMATS = ["slabs", "tiles", "blocks", "cut"] as const;
 export const UNITS = ["m2", "m3", "pcs"] as const;

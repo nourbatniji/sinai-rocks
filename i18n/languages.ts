@@ -1,9 +1,7 @@
-import { routing } from "./routing";
-
-type Locale = (typeof routing.locales)[number];
+import type { Translated } from "@/lib/domain";
 
 // Each language is written in its own name, so visitors can always find theirs.
-export const languageNames: Record<Locale, string> = {
+export const languageNames: Translated = {
   en: "English",
   ar: "العربية",
   es: "Español",

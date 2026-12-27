@@ -6,14 +6,17 @@ const digitsOf = (value: string) => value.replace(/\D/g, "");
 
 // All editable texts (the ContentBlock table is small). cache() makes it one database
 // query per page render, however many sections ask for their texts.
-export const getContentBlocks = cache(() => db.contentBlock.findMany());
+const getContentBlocks = cache(() => db.contentBlock.findMany());
+
+// A function that gives an editable text by its key, such as "contact.email".
+export async function getTexts(locale: string) {
+  const blocks = await getContentBlocks();
+  return (key: string) => pickText(blocks.find((block) => block.key === key)?.text, locale);
+}
 
 // Company contact details, kept in the ContentBlock table so they can be edited later.
 export async function getContactInfo(locale: string) {
-  const blocks = await getContentBlocks();
-  const text = (key: string) =>
-    pickText(blocks.find((block) => block.key === key)?.text, locale);
-
+  const text = await getTexts(locale);
   const phone = text("contact.phone");
   const whatsapp = text("contact.whatsapp");
 

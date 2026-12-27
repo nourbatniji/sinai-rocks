@@ -7,14 +7,14 @@ import { CloseIcon, FilterIcon, GridIcon, ListIcon, SearchIcon } from "@/compone
 import {
   DEFAULT_FILTERS,
   SORTS,
-  STONE_TYPES,
   filterStones,
   readFilters,
   toQuery,
   type CollectionStone,
   type Filters,
   type Sort,
-} from "./filters";
+} from "@/lib/collection/filters";
+import { STONE_TYPES } from "@/lib/domain";
 
 // Reads the filters from the address. It draws nothing, so the Suspense around it
 // (needed by useSearchParams) does not keep the stones out of the server's HTML.

@@ -1,13 +1,13 @@
+import type { Translated } from "@/lib/domain";
+
 // TEMPORARY. The long texts of a project page are not in the database yet.
 // Only a project with its own text gets these sections: the prototype shows the
 // Courtyard House text on every project, which would be wrong for the others.
 
-type Text = Record<"en" | "ar" | "es" | "it" | "fr" | "ko" | "ru", string>;
-
 type Story = {
-  finishes: Text;
-  brief: { lead: Text; text: Text };
-  installation: { lead: Text; text: Text };
+  finishes: Translated;
+  brief: { lead: Translated; text: Translated };
+  installation: { lead: Translated; text: Translated };
 };
 
 const STORIES: Record<string, Story> = {

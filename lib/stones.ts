@@ -1,9 +1,45 @@
 import { cache } from "react";
-import type { CollectionStone } from "@/components/collection/filters";
+import type { CollectionStone } from "@/lib/collection/filters";
 import { db } from "@/lib/db";
+import { toStoneType, type StoneType } from "@/lib/domain";
 import { getProjectCover, getProjectGallery } from "@/lib/project-images";
 import { getStoneImage, hasStonePhoto } from "@/lib/stone-images";
 import { pickText } from "@/lib/translations";
+
+// What every list of stones shows: the name in the page's language, the type and the picture.
+export type SampleStone = {
+  slug: string;
+  name: string;
+  type: StoneType;
+  image: string;
+};
+
+export type StoneCardData = SampleStone & {
+  hasPhoto: boolean;
+  finishes: string[];
+};
+
+type StoneRow = { slug: string; name: unknown; type: string };
+
+export function toStone({ slug, name, type: savedType }: StoneRow, locale: string): SampleStone {
+  const type = toStoneType(savedType);
+  return { slug, name: pickText(name, locale), type, image: getStoneImage(slug, type) };
+}
+
+const toStoneCard = (row: StoneRow, locale: string, finishes: string[] = []): StoneCardData => ({
+  ...toStone(row, locale),
+  hasPhoto: hasStonePhoto(row.slug),
+  finishes,
+});
+
+// Every finish we offer, in order.
+async function getFinishes(locale: string) {
+  const rows = await db.finish.findMany({
+    orderBy: { position: "asc" },
+    select: { slug: true, name: true },
+  });
+  return rows.map(({ slug, name }) => ({ slug, name: pickText(name, locale) }));
+}
 
 const MENU_STONES_PER_TYPE = 8;
 
@@ -24,39 +60,18 @@ export async function getStoneMenu(locale: string): Promise<StoneMenu> {
     select: { slug: true, name: true, type: true, featuredRank: true },
   });
 
-  const items = rows.map(({ slug, name, type, featuredRank }) => ({
-    type,
-    featuredRank,
-    stone: {
-      slug,
-      name: pickText(name, locale),
-      image: getStoneImage(slug, type),
-    },
-  }));
-
-  const firstOfType = (type: string) =>
-    items
-      .filter((item) => item.type === type)
-      .slice(0, MENU_STONES_PER_TYPE)
-      .map((item) => item.stone);
+  const stones = rows.map((row) => toStone(row, locale));
+  const firstOfType = (type: StoneType) =>
+    stones.filter((stone) => stone.type === type).slice(0, MENU_STONES_PER_TYPE);
 
   return {
     marble: firstOfType("marble"),
     granite: firstOfType("granite"),
     // "Stone of the season" is the stone with featured rank 1.
-    featured: items.find((item) => item.featuredRank === 1)?.stone ?? null,
-    total: items.length,
+    featured: stones[rows.findIndex((row) => row.featuredRank === 1)] ?? null,
+    total: stones.length,
   };
 }
-
-export type StoneCardData = {
-  slug: string;
-  name: string;
-  type: string;
-  image: string;
-  hasPhoto: boolean;
-  finishes: string[];
-};
 
 const CARD_FINISHES = 3;
 
@@ -77,14 +92,13 @@ export async function getFeaturedStones(locale: string): Promise<StoneCardData[]
     },
   });
 
-  return rows.map(({ slug, name, type, finishes }) => ({
-    slug,
-    name: pickText(name, locale),
-    type,
-    image: getStoneImage(slug, type),
-    hasPhoto: hasStonePhoto(slug),
-    finishes: finishes.map((finish) => pickText(finish.name, locale)),
-  }));
+  return rows.map((row) =>
+    toStoneCard(
+      row,
+      locale,
+      row.finishes.map((finish) => pickText(finish.name, locale)),
+    ),
+  );
 }
 
 // Every published stone, in the collection's order, and the list of finishes we offer.
@@ -95,44 +109,24 @@ export async function getCollection(locale: string) {
       orderBy: { position: "asc" },
       select: { slug: true, name: true, type: true, featuredRank: true },
     }),
-    db.finish.findMany({
-      orderBy: { position: "asc" },
-      select: { slug: true, name: true },
-    }),
+    getFinishes(locale),
   ]);
 
-  const stones = rows.map(({ slug, name, type, featuredRank }) => {
-    const card: StoneCardData = {
-      slug,
-      name: pickText(name, locale),
-      type,
-      image: getStoneImage(slug, type),
-      hasPhoto: hasStonePhoto(slug),
-      finishes: [],
-    };
+  const stones = rows.map((row) => {
+    const card = toStoneCard(row, locale);
     const filterData: CollectionStone = {
-      slug,
+      slug: card.slug,
       name: card.name,
-      searchText: Object.values(name as Record<string, string>).join(" ").toLowerCase(),
-      type: type === "granite" ? "granite" : "marble",
+      searchText: Object.values(row.name as Record<string, string>).join(" ").toLowerCase(),
+      type: card.type,
       hasPhoto: card.hasPhoto,
-      featuredRank,
+      featuredRank: row.featuredRank,
     };
     return { card, filterData };
   });
 
-  return {
-    stones,
-    finishes: finishes.map(({ slug, name }) => ({ slug, name: pickText(name, locale) })),
-  };
+  return { stones, finishes };
 }
-
-export type SampleStone = {
-  slug: string;
-  name: string;
-  type: "marble" | "granite";
-  image: string;
-};
 
 // Every published stone with its name and picture, in the collection's order.
 // Used by the quote form and the sample box.
@@ -143,28 +137,17 @@ export const getSampleStones = cache(async (locale: string): Promise<SampleStone
     select: { slug: true, name: true, type: true },
   });
 
-  return rows.map(({ slug, name, type }) => ({
-    slug,
-    name: pickText(name, locale),
-    type: type === "granite" ? ("granite" as const) : ("marble" as const),
-    image: getStoneImage(slug, type),
-  }));
+  return rows.map((row) => toStone(row, locale));
 });
 
 // Every published stone and the list of finishes we offer, for the quote form.
 export async function getQuoteOptions(locale: string) {
   const [stones, finishes] = await Promise.all([
     getSampleStones(locale),
-    db.finish.findMany({
-      orderBy: { position: "asc" },
-      select: { slug: true, name: true },
-    }),
+    getFinishes(locale),
   ]);
 
-  return {
-    stones,
-    finishes: finishes.map(({ slug, name }) => ({ slug, name: pickText(name, locale) })),
-  };
+  return { stones, finishes };
 }
 
 // TEMPORARY. The database keeps which finishes a stone has, but not their order.
@@ -212,14 +195,7 @@ export const getStone = cache(async (slug: string, locale: string) => {
   const related: StoneCardData[] = others
     .sort((a, b) => Number(hasStonePhoto(b.slug)) - Number(hasStonePhoto(a.slug)))
     .slice(0, RELATED_STONES)
-    .map((other) => ({
-      slug: other.slug,
-      name: pickText(other.name, locale),
-      type: other.type,
-      image: getStoneImage(other.slug, other.type),
-      hasPhoto: hasStonePhoto(other.slug),
-      finishes: [],
-    }));
+    .map((other) => toStoneCard(other, locale));
 
   const first = FIRST_FINISH[slug];
   const finishes = [...row.finishes]
@@ -229,10 +205,7 @@ export const getStone = cache(async (slug: string, locale: string) => {
   const project = row.projects[0];
 
   return {
-    slug,
-    name: pickText(row.name, locale),
-    type: row.type === "granite" ? ("granite" as const) : ("marble" as const),
-    image: getStoneImage(slug, row.type),
+    ...toStone({ slug, name: row.name, type: row.type }, locale),
     hasPhoto: hasStonePhoto(slug),
     description: pickText(row.description, locale),
     finishNote: pickText(row.finishNote, locale),

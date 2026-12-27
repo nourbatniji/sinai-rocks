@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { SampleButton } from "@/components/samples/buttons";
 import { ArrowIcon, ArrowLeftIcon, ArrowRightIcon, BoxIcon } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
+import type { StoneType } from "@/lib/domain";
 
 // An on-screen impression of each finish, applied to the stone photo. Not a real sample.
 const FINISH_PREVIEWS: Record<string, string> = {
@@ -27,7 +28,7 @@ type Props = {
   stone: {
     slug: string;
     name: string;
-    type: "marble" | "granite";
+    type: StoneType;
     image: string;
     hasPhoto: boolean;
     description: string;

@@ -2,7 +2,7 @@ import { cache } from "react";
 import { db } from "@/lib/db";
 import { getProjectCover, getProjectFigures } from "@/lib/project-images";
 import { getProjectStory } from "@/lib/project-stories";
-import { getStoneImage } from "@/lib/stone-images";
+import { toStone } from "@/lib/stones";
 import { pickText } from "@/lib/translations";
 
 export type ProjectCardData = {
@@ -92,12 +92,7 @@ export const getProject = cache(async (slug: string, locale: string) => {
         text: pickText(story.installation.text, locale),
       },
     },
-    stone: stone && {
-      slug: stone.slug,
-      name: pickText(stone.name, locale),
-      type: stone.type === "granite" ? ("granite" as const) : ("marble" as const),
-      image: getStoneImage(stone.slug, stone.type),
-    },
+    stone: stone && toStone(stone, locale),
     next: next && {
       slug: next.slug,
       title: pickText(next.title, locale),
