@@ -1,5 +1,4 @@
-import { getContentBlocks } from "@/lib/content";
-import { pickText } from "@/lib/translations";
+import { getTexts } from "@/lib/content";
 
 // The five production stages, in order. The pictures are temporary (public/img)
 // until the real ones are uploaded to R2. The texts come from the ContentBlock table.
@@ -21,9 +20,7 @@ export type ProcessStage = {
 };
 
 export async function getProcessStages(locale: string): Promise<ProcessStage[]> {
-  const blocks = await getContentBlocks();
-  const text = (key: string) =>
-    pickText(blocks.find((block) => block.key === key)?.text, locale);
+  const text = await getTexts(locale);
 
   return STAGES.map(({ key, image }) => ({
     key,

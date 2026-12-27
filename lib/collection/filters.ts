@@ -1,7 +1,6 @@
-// The collection page's filtering, sorting and address (URL) format.
+import { STONE_TYPES, type StoneType } from "@/lib/domain";
 
-export type StoneType = "marble" | "granite";
-export const STONE_TYPES: StoneType[] = ["marble", "granite"];
+// The collection page's filtering, sorting and address (URL) format.
 
 export const SORTS = ["featured", "az", "type"] as const;
 export type Sort = (typeof SORTS)[number];

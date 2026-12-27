@@ -39,7 +39,7 @@ export async function StoneCard({
         <div>
           <h3 className="h3">{stone.name}</h3>
           <p className="meta">
-            {t(`type.${stone.type === "granite" ? "granite" : "marble"}`)}
+            {t(`type.${stone.type}`)}
             <i>•</i>
             {t("origin")}
           </p>

@@ -1,3 +1,5 @@
+import type { Translated } from "@/lib/domain";
+
 // TEMPORARY. Project photos live in public/img until they are uploaded to R2
 // and linked in the database (ProjectImage). Then this file is replaced by that link.
 const COVERS: Record<string, string> = {
@@ -9,8 +11,7 @@ export function getProjectCover(slug: string): string | null {
   return COVERS[slug] ?? null;
 }
 
-type Caption = Record<"en" | "ar" | "es" | "it" | "fr" | "ko" | "ru", string>;
-type Figure = { src: string; caption: Caption };
+type Figure = { src: string; caption: Translated };
 
 const GALLERIES: Record<string, Figure[]> = {
   "courtyard-house": [

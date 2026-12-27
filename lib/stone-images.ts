@@ -1,3 +1,5 @@
+import type { StoneType } from "@/lib/domain";
+
 // TEMPORARY. Stone photos live in public/img/stones until they are uploaded to R2
 // and linked in the database (Stone.imageId). Then this file is replaced by that link.
 // Stones without a photo use the placeholder of their type (marble or granite).
@@ -10,7 +12,7 @@ const PHOTOS: Record<string, string> = {
   "verdi-ghazal": "verde-ghazal",
 };
 
-export function getStoneImage(slug: string, type: string): string {
+export function getStoneImage(slug: string, type: StoneType): string {
   return `/img/stones/${PHOTOS[slug] ?? `placeholder-${type}`}.webp`;
 }
 

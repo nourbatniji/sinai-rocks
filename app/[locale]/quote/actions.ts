@@ -3,6 +3,8 @@
 import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
+import { routing } from "@/i18n/routing";
+import { db } from "@/lib/db";
 import {
   CHECKED_FIELDS,
   COUNTRIES,
@@ -11,9 +13,7 @@ import {
   toPhone,
   toQuantity,
   type QuoteField,
-} from "@/components/quote/fields";
-import { routing } from "@/i18n/routing";
-import { db } from "@/lib/db";
+} from "@/lib/quote/fields";
 import { pickText } from "@/lib/translations";
 
 export type QuoteResult =
