@@ -380,5 +380,25 @@
       "title": "¿Tiene un proyecto en mente?",
       "action": "Solicitar presupuesto"
     }
+  },
+  "SampleBox": {
+    "title": "Su caja de muestras",
+    "short": "Muestras",
+    "open": "Caja de muestras ({count})",
+    "close": "Cerrar",
+    "intro": "Elija hasta cinco piedras. Cortamos muestras de 10 × 10 cm con el acabado que elija y las enviamos gratis a arquitectos y diseñadores.",
+    "size": "10 × 10 cm",
+    "remove": "Quitar",
+    "removeStone": "Quitar {name}",
+    "empty": "Su caja está vacía. Añada hasta {max} piedras de la colección.",
+    "request": "Solicitar estas muestras",
+    "note": "Las muestras suelen enviarse en un plazo de 5 días laborables.",
+    "add": "Añadir",
+    "addOne": "Añadir una muestra",
+    "inBox": "En la caja",
+    "added": "{name} se ha añadido a su caja de muestras",
+    "removed": "Eliminada de su caja de muestras",
+    "full": "En su caja de muestras caben {max} piedras",
+    "view": "Ver la caja"
   }
 }

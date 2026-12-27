@@ -127,14 +127,34 @@ export async function getCollection(locale: string) {
   };
 }
 
-// The stones and finishes a visitor can choose from on the quote page.
+export type SampleStone = {
+  slug: string;
+  name: string;
+  type: "marble" | "granite";
+  image: string;
+};
+
+// Every published stone with its name and picture, in the collection's order.
+// Used by the quote form and the sample box.
+export const getSampleStones = cache(async (locale: string): Promise<SampleStone[]> => {
+  const rows = await db.stone.findMany({
+    where: { status: "PUBLISHED" },
+    orderBy: { position: "asc" },
+    select: { slug: true, name: true, type: true },
+  });
+
+  return rows.map(({ slug, name, type }) => ({
+    slug,
+    name: pickText(name, locale),
+    type: type === "granite" ? ("granite" as const) : ("marble" as const),
+    image: getStoneImage(slug, type),
+  }));
+});
+
+// Every published stone and the list of finishes we offer, for the quote form.
 export async function getQuoteOptions(locale: string) {
   const [stones, finishes] = await Promise.all([
-    db.stone.findMany({
-      where: { status: "PUBLISHED" },
-      orderBy: { position: "asc" },
-      select: { slug: true, name: true, type: true },
-    }),
+    getSampleStones(locale),
     db.finish.findMany({
       orderBy: { position: "asc" },
       select: { slug: true, name: true },
@@ -142,12 +162,7 @@ export async function getQuoteOptions(locale: string) {
   ]);
 
   return {
-    stones: stones.map(({ slug, name, type }) => ({
-      slug,
-      name: pickText(name, locale),
-      type: type === "granite" ? ("granite" as const) : ("marble" as const),
-      image: getStoneImage(slug, type),
-    })),
+    stones,
     finishes: finishes.map(({ slug, name }) => ({ slug, name: pickText(name, locale) })),
   };
 }

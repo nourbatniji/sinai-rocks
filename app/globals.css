@@ -321,7 +321,7 @@ html[lang=ar] .opt h6{letter-spacing:0;font-size:12px}
 .seg button{height:40px;padding:0 18px;border:1px solid var(--line-strong);font-size:13px;transition:.2s}
 .seg button:hover{border-color:var(--basalt)}
 .seg button.on{border-color:var(--aswan);color:var(--aswan);font-weight:600;background:rgba(140,58,43,.04)}
-.sd .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.sd .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:32px}
 .sd .note{margin-top:16px;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
 .specs{display:grid;grid-template-columns:1fr 1.2fr;gap:72px}
 .specs table{width:100%;border-collapse:collapse;border-top:1px solid var(--line-strong)}
@@ -469,6 +469,12 @@ html[dir=rtl] .drawer{transform:translateX(-100%)}
 /* toast */
 .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,20px);z-index:90;background:var(--basalt);color:var(--marble);padding:14px 20px;font-size:14px;display:flex;gap:16px;align-items:center;opacity:0;visibility:hidden;transition:.35s var(--ease)}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* Without a set width, a box starting at the middle of the screen can only be half as wide. */
+.toast{width:max-content;max-width:calc(100% - 28px)}
+.toast button{white-space:nowrap}
+.slots i{position:relative;overflow:hidden}
+.slots i img{object-fit:cover}
+@media (max-width:820px){.toast{bottom:84px}}
 .toast button{color:var(--sand);text-decoration:underline;font-size:13px}
 
 /* sticky mobile CTA */
@@ -612,6 +618,10 @@ html[lang=ar] .soon{letter-spacing:0;font-size:11px}
 .sum .help a{margin-top:8px}
 @media (max-width:820px){.mcta .btn.sq .ico{width:18px;height:18px}}
 @media (max-width:820px){.mcta{gap:8px;padding:10px 14px}.mcta .btn{letter-spacing:.06em;gap:10px;padding:0 14px;white-space:nowrap}.mcta .btn.sq{width:46px}}
+/* With the sample box there are four buttons: a long quote label (Italian, Spanish) wraps onto two lines. */
+@media (max-width:820px){.mcta .btn{min-width:0}.mcta .btn-primary{white-space:normal;line-height:1.35}}
+/* Narrow phones: they only fit without the arrow and with less space around them. */
+@media (max-width:360px){.mcta{gap:6px;padding:10px}.mcta .btn{padding:0 6px;letter-spacing:.02em;justify-content:center}.mcta .btn.sq{width:42px}.mcta .btn-primary{text-align:center}.mcta .btn-primary .ico{display:none}}
 
 /* language dropdown (6-language site; es/it/fr show English until translated) */
 .langdd{position:relative}

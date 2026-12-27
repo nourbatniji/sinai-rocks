@@ -15,6 +15,8 @@ import {
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { sendQuoteRequest } from "@/app/[locale]/quote/actions";
+import { BoxFromAddress } from "@/components/samples/BoxFromAddress";
+import { useSampleBox } from "@/components/samples/SampleBoxProvider";
 import {
   ArrowIcon,
   ArrowLeftIcon,
@@ -104,6 +106,7 @@ export function QuoteForm({
   const tStone = useTranslations("Stone");
   const tFormat = useTranslations("StonePage.formats");
   const locale = useLocale();
+  const { clear: emptyBox } = useSampleBox();
   const form = useRef<HTMLFormElement>(null);
 
   const [step, setStep] = useState(0);
@@ -136,6 +139,20 @@ export function QuoteForm({
       );
     },
     [stones],
+  );
+
+  // "Request these samples" in the sample box starts the form with those stones.
+  const fillFromBox = useCallback((slugs: string[]) => {
+    setData((current) => ({ ...current, stones: slugs, samples: true }));
+    setErrors([]);
+    setProblem(null);
+    setSent(false);
+    setStep(0);
+  }, []);
+  const boxFromAddress = (
+    <Suspense fallback={null}>
+      <BoxFromAddress onRead={fillFromBox} />
+    </Suspense>
   );
 
   // Scrolls only after the new screen is drawn. Safari ends up at the footer when a smooth
@@ -190,6 +207,8 @@ export function QuoteForm({
         if (result.status === "sent") {
           scrollTarget.current = 0;
           setSent(true);
+          // The samples are on their way, so the box starts again empty.
+          if (data.samples) emptyBox();
         } else if (result.status === "invalid") {
           showErrors(stepOfField(result.fields[0]), result.fields);
         } else {
@@ -216,6 +235,7 @@ export function QuoteForm({
           </div>
         </div>
         <div className="patband" />
+        {boxFromAddress}
       </>
     );
   }
@@ -250,6 +270,7 @@ export function QuoteForm({
       <Suspense fallback={null}>
         <StoneFromAddress onRead={preselect} />
       </Suspense>
+      {boxFromAddress}
       {crumbs}
 
       <div className="q">

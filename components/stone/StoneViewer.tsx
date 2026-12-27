@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type MouseEvent } from "react";
 import { useTranslations } from "next-intl";
+import { SampleButton } from "@/components/samples/buttons";
 import { ArrowIcon, ArrowLeftIcon, ArrowRightIcon, BoxIcon } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 
@@ -154,6 +155,7 @@ export function StoneViewer({ stone, morePhotos }: Props) {
           <Link className="btn btn-primary" href={`/quote?stone=${stone.slug}`}>
             {t("quote")} <ArrowIcon />
           </Link>
+          <SampleButton slug={stone.slug} />
         </div>
         {!stone.hasPhoto && <p className="infonote">{t("photosOnWay")}</p>}
         <p className="note">

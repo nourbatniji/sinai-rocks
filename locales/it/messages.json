@@ -380,5 +380,25 @@
       "title": "Avete un progetto in mente?",
       "action": "Richiedi un preventivo"
     }
+  },
+  "SampleBox": {
+    "title": "La vostra scatola campioni",
+    "short": "Campioni",
+    "open": "Scatola campioni ({count})",
+    "close": "Chiudi",
+    "intro": "Scegliete fino a cinque pietre. Tagliamo campioni 10 × 10 cm nella finitura che preferite e li spediamo gratis ad architetti e designer.",
+    "size": "10 × 10 cm",
+    "remove": "Rimuovi",
+    "removeStone": "Rimuovi {name}",
+    "empty": "La scatola è vuota. Aggiungete fino a {max} pietre dalla collezione.",
+    "request": "Richiedi questi campioni",
+    "note": "I campioni vengono di norma spediti entro 5 giorni lavorativi.",
+    "add": "Aggiungi",
+    "addOne": "Aggiungi un campione",
+    "inBox": "Nella scatola",
+    "added": "{name} è nella vostra scatola campioni",
+    "removed": "Rimosso dalla vostra scatola campioni",
+    "full": "La scatola campioni contiene al massimo {max} pietre",
+    "view": "Vedi la scatola"
   }
 }

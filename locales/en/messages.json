@@ -380,5 +380,25 @@
       "title": "Have a project in mind?",
       "action": "Request a quote"
     }
+  },
+  "SampleBox": {
+    "title": "Your sample box",
+    "short": "Samples",
+    "open": "Sample box ({count})",
+    "close": "Close",
+    "intro": "Pick up to five stones. We cut 10 × 10 cm samples in the finish you choose and ship them free to architects and designers.",
+    "size": "10 × 10 cm",
+    "remove": "Remove",
+    "removeStone": "Remove {name}",
+    "empty": "Your box is empty. Add up to {max} stones from the collection.",
+    "request": "Request these samples",
+    "note": "Samples usually ship within 5 working days.",
+    "add": "Add sample",
+    "addOne": "Add a sample",
+    "inBox": "In sample box",
+    "added": "{name} added to your sample box",
+    "removed": "Removed from your sample box",
+    "full": "Your sample box holds {max} stones",
+    "view": "View box"
   }
 }

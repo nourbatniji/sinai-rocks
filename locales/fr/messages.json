@@ -380,5 +380,25 @@
       "title": "Un projet en tête ?",
       "action": "Demander un devis"
     }
+  },
+  "SampleBox": {
+    "title": "Votre boîte d’échantillons",
+    "short": "Échantillons",
+    "open": "Boîte d’échantillons ({count})",
+    "close": "Fermer",
+    "intro": "Choisissez jusqu’à cinq pierres. Nous découpons des échantillons de 10 × 10 cm dans la finition de votre choix et les expédions gratuitement aux architectes et aux designers.",
+    "size": "10 × 10 cm",
+    "remove": "Retirer",
+    "removeStone": "Retirer {name}",
+    "empty": "Votre boîte est vide. Ajoutez jusqu’à {max} pierres depuis la collection.",
+    "request": "Demander ces échantillons",
+    "note": "Les échantillons partent généralement sous 5 jours ouvrés.",
+    "add": "Ajouter",
+    "addOne": "Ajouter un échantillon",
+    "inBox": "Dans la boîte",
+    "added": "{name} ajouté à votre boîte d’échantillons",
+    "removed": "Retiré de votre boîte d’échantillons",
+    "full": "Votre boîte d’échantillons contient au maximum {max} pierres",
+    "view": "Voir la boîte"
   }
 }
