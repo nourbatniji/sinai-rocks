@@ -6,10 +6,11 @@ import { ArrowIcon } from "@/components/ui/icons";
 import type { StoneCardData } from "@/lib/stones";
 
 // One stone in a grid: photo, name and type. With showFinishes, the first finishes appear on hover.
+// "sizes" is wider than the square box, because the photo is wide and its sides are cropped.
 export async function StoneCard({
   stone,
   showFinishes = false,
-  sizes = "(max-width: 820px) 100vw, 33vw",
+  sizes = "(max-width: 820px) 100vw, 44vw",
 }: {
   stone: StoneCardData;
   showFinishes?: boolean;

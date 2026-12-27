@@ -17,7 +17,8 @@ export function ProjectCard({
     <article className="card">
       <Link href={href} className="ph">
         {project.cover && (
-          <Image src={project.cover} alt="" fill sizes="(max-width: 820px) 100vw, 58vw" />
+          // The box has a fixed height, so the photo's width does not follow the screen's.
+          <Image src={project.cover} alt="" fill sizes="(max-width: 820px) 640px, 960px" />
         )}
         {project.stoneName && <span className="tag">{project.stoneName}</span>}
       </Link>

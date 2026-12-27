@@ -52,6 +52,9 @@ export function HeroSlider({
   const reduceMotion = usePrefersReducedMotion();
   const total = slides.length;
 
+  // The other photos wait until the first one is on screen, so they never slow it down.
+  const [firstReady, setFirstReady] = useState(false);
+
   const go = (n: number) => setIndex((n + total) % total);
 
   // Move to the next slide after a pause. Any change of slide (also a click) restarts the pause.
@@ -72,14 +75,18 @@ export function HeroSlider({
             aria-hidden={!active}
           >
             <div className="media">
-              <Image
-                src={slide.image}
-                alt=""
-                fill
-                sizes="(max-width: 1024px) 100vw, 76vw"
-                loading={i === 0 ? "eager" : "lazy"}
-                fetchPriority={i === 0 ? "high" : "auto"}
-              />
+              {(i === 0 || active || firstReady) && (
+                <Image
+                  src={slide.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 820px) 640px, 1920px"
+                  loading="eager"
+                  fetchPriority={i === 0 ? "high" : "low"}
+                  onLoad={() => setFirstReady(true)}
+                  onError={() => setFirstReady(true)}
+                />
+              )}
             </div>
             <div className="copy">
               <span className="eyebrow ruled">{slide.eyebrow}</span>

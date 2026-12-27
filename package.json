@@ -10,7 +10,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "import:prototype": "tsx scripts/import-prototype.ts"
+    "import:prototype": "tsx scripts/import-prototype.ts",
+    "check:images": "node scripts/check-images.mjs"
   },
   "dependencies": {
     "@prisma/adapter-neon": "^7.10.1",
@@ -29,6 +30,7 @@
     "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "playwright": "^1.66.1",
     "prisma": "^7.10.1",
     "tsx": "^4.23.16",
     "typescript": "^5",
