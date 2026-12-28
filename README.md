@@ -47,6 +47,17 @@ This asks for a password and writes `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SEC
 site afterwards. Run it again to change the password. The online site needs the same two values in its own
 environment settings.
 
+### Private link
+
+```bash
+npm run admin:link
+```
+
+This writes `ADMIN_LINK_KEY` to `.env` and prints the private link, `/admin?key=…`. Restart the site, then
+open the link once in each browser that uses the dashboard; after that `/admin` works there for a year.
+Everyone else gets a "not found" page. Run it again to replace a link that leaked. The online site needs
+`ADMIN_LINK_KEY` in its own environment settings, and without it `/admin` shows the login page to everyone.
+
 ### Photos
 
 Photos uploaded in the dashboard are kept in a private Vercel Blob store and shown at `/photos/…`. To

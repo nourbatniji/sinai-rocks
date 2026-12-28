@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "admin:password": "tsx scripts/admin-password.ts",
+    "admin:link": "tsx scripts/admin-link.ts",
     "storage:check": "tsx scripts/storage-check.ts",
     "postinstall": "prisma generate",
     "lint": "eslint",
