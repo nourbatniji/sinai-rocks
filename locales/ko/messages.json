@@ -252,6 +252,11 @@
       "notesPlaceholder": "치수, 원하는 마감 또는 납품 일정…",
       "select": "선택"
     },
+    "units": {
+      "m2": "m²",
+      "m3": "m³",
+      "pcs": "개"
+    },
     "countries": {
       "eg": "이집트",
       "sa": "사우디아라비아",

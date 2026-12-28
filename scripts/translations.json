@@ -1,0 +1,122 @@
+{
+  "Quarry": { "es": "Cantera", "it": "Cava", "fr": "Carrière", "ko": "채석장", "ru": "Карьер" },
+  "Blocks are cut from our own benches in Galala, Sinai and Aswan, and graded for colour, grain and size before they leave the mountain.": {
+    "es": "Extraemos los bloques de nuestros propios bancos en Galala, el Sinaí y Asuán, y los clasificamos por color, grano y tamaño antes de que salgan de la montaña.",
+    "it": "Estraiamo i blocchi dai nostri fronti di cava a Galala, nel Sinai e ad Assuan, e li classifichiamo per colore, grana e dimensione prima che lascino la montagna.",
+    "fr": "Nous extrayons les blocs de nos propres gradins à Galala, dans le Sinaï et à Assouan, puis les classons selon leur couleur, leur grain et leur taille avant qu’ils ne quittent la montagne.",
+    "ko": "갈랄라, 시나이, 아스완의 자사 채석장에서 블록을 채석하고, 산을 떠나기 전에 색상, 결, 크기에 따라 등급을 매깁니다.",
+    "ru": "Мы добываем блоки на собственных уступах в Галале, на Синае и в Асуане и сортируем их по цвету, зерну и размеру до отправки с горы."
+  },
+  "Galala · Sinai · Aswan": { "es": "Galala · Sinaí · Asuán", "it": "Galala · Sinai · Assuan", "fr": "Galala · Sinaï · Assouan", "ko": "갈랄라 · 시나이 · 아스완", "ru": "Галала · Синай · Асуан" },
+  "Block grading": { "es": "Clasificación de bloques", "it": "Selezione dei blocchi", "fr": "Sélection des blocs", "ko": "블록 선별", "ru": "Сортировка блоков" },
+
+  "Block": { "es": "Bloque", "it": "Blocco", "fr": "Bloc", "ko": "블록", "ru": "Блок" },
+  "Each block is numbered and photographed so you can reserve the exact material for your project.": {
+    "es": "Numeramos y fotografiamos cada bloque para que pueda reservar el material exacto de su proyecto.",
+    "it": "Numeriamo e fotografiamo ogni blocco, così potete riservare il materiale esatto per il vostro progetto.",
+    "fr": "Nous numérotons et photographions chaque bloc afin que vous puissiez réserver le matériau exact de votre projet.",
+    "ko": "모든 블록에 번호를 매기고 사진을 남겨, 프로젝트에 쓸 바로 그 석재를 예약하실 수 있습니다.",
+    "ru": "Мы нумеруем и фотографируем каждый блок, чтобы вы могли зарезервировать именно тот камень, который нужен вашему проекту."
+  },
+  "Up to 12 m³": { "es": "Hasta 12 m³", "it": "Fino a 12 m³", "fr": "Jusqu’à 12 m³", "ko": "최대 12 m³", "ru": "До 12 м³" },
+  "Numbered & reserved": { "es": "Numerado y reservado", "it": "Numerato e riservato", "fr": "Numéroté et réservé", "ko": "번호 부여 및 예약", "ru": "Нумерация и резерв" },
+
+  "Slab": { "es": "Losa", "it": "Lastra", "fr": "Dalle", "ko": "슬랩", "ru": "Плита" },
+  "Gang saws cut slabs in sequence, so veins flow from one slab to the next across a wall or floor.": {
+    "es": "Los telares cortan las losas en secuencia, de modo que las vetas continúan de una losa a otra en la pared o el suelo.",
+    "it": "I telai tagliano le lastre in sequenza, così le venature proseguono da una lastra all’altra su parete o pavimento.",
+    "fr": "Les châssis scient les dalles dans l’ordre du bloc : les veines se prolongent ainsi d’une dalle à l’autre, au mur comme au sol.",
+    "ko": "갱쏘로 슬랩을 순서대로 절단해, 벽이나 바닥에서 무늬가 한 슬랩에서 다음 슬랩으로 자연스럽게 이어집니다.",
+    "ru": "Штрипсовые станки режут плиты последовательно, поэтому прожилки переходят с одной плиты на другую на стене или полу."
+  },
+  "2 cm · 3 cm · custom": { "es": "2 cm · 3 cm · a medida", "it": "2 cm · 3 cm · su misura", "fr": "2 cm · 3 cm · sur mesure", "ko": "2 cm · 3 cm · 맞춤", "ru": "2 см · 3 см · на заказ" },
+  "Book-matched": { "es": "A libro abierto", "it": "A macchia aperta", "fr": "À livre ouvert", "ko": "북매치", "ru": "Раскладка «бабочка»" },
+
+  "Finish": { "es": "Acabado", "it": "Finitura", "fr": "Finition", "ko": "마감", "ru": "Отделка" },
+  "Honed, polished, brushed or flamed. We finish to suit how the light falls in the space.": {
+    "es": "Apomazado, pulido, cepillado o flameado. Elegimos el acabado según cómo cae la luz en el espacio.",
+    "it": "Levigata, lucidata, spazzolata o fiammata. Scegliamo la finitura in base a come la luce cade nell’ambiente.",
+    "fr": "Adoucie, polie, brossée ou flammée. Nous choisissons la finition selon la façon dont la lumière tombe dans l’espace.",
+    "ko": "혼드, 폴리시드, 브러시, 버너. 공간에 빛이 드는 방식에 맞춰 마감합니다.",
+    "ru": "Шлифовка, полировка, браширование или термообработка. Мы подбираем отделку под то, как свет падает в пространстве."
+  },
+  "12 finishes": { "es": "12 acabados", "it": "12 finiture", "fr": "12 finitions", "ko": "12가지 마감", "ru": "12 видов отделки" },
+  "Cut-to-size": { "es": "Corte a medida", "it": "Taglio su misura", "fr": "Découpe sur mesure", "ko": "맞춤 절단", "ru": "Резка в размер" },
+
+  "Delivery": { "es": "Entrega", "it": "Consegna", "fr": "Livraison", "ko": "납품", "ru": "Доставка" },
+  "Pieces are crated by order and shipped to your port, with a packing list that matches your drawings.": {
+    "es": "Embalamos las piezas en cajas por pedido y las enviamos a su puerto, con una lista de empaque que coincide con sus planos.",
+    "it": "Imballiamo i pezzi in casse per ordine e li spediamo al vostro porto, con una packing list che corrisponde ai vostri disegni.",
+    "fr": "Nous mettons les pièces en caisse par commande et les expédions jusqu’à votre port, avec une liste de colisage conforme à vos plans.",
+    "ko": "주문별로 부재를 상자에 포장해 도면과 일치하는 포장 명세서와 함께 고객의 항구까지 운송합니다.",
+    "ru": "Мы упаковываем детали в ящики по заказам и отправляем в ваш порт с упаковочным листом, который соответствует вашим чертежам."
+  },
+  "32 countries": { "es": "32 países", "it": "32 Paesi", "fr": "32 pays", "ko": "32개국", "ru": "32 страны" },
+  "FOB · CIF": { "es": "FOB · CIF", "it": "FOB · CIF", "fr": "FOB · CIF", "ko": "FOB · CIF", "ru": "FOB · CIF" },
+
+  "Arab Saed Industrial Zone, Giza, Egypt": {
+    "es": "Zona industrial de Arab Saed, Guiza, Egipto",
+    "it": "Zona industriale di Arab Saed, Giza, Egitto",
+    "fr": "Zone industrielle d’Arab Saed, Gizeh, Égypte",
+    "ko": "이집트 기자, 아랍 사에드 산업단지",
+    "ru": "Промышленная зона Араб-Саед, Гиза, Египет"
+  },
+
+  "Polished": { "es": "Pulido", "it": "Lucidato", "fr": "Poli", "ko": "폴리시드", "ru": "Полированная" },
+  "Honed": { "es": "Apomazado", "it": "Levigato", "fr": "Adouci", "ko": "혼드", "ru": "Шлифованная" },
+  "Brushed": { "es": "Cepillado", "it": "Spazzolato", "fr": "Brossé", "ko": "브러시", "ru": "Брашированная" },
+  "Flamed": { "es": "Flameado", "it": "Fiammato", "fr": "Flammé", "ko": "버너", "ru": "Термообработанная" },
+  "Sandblasted": { "es": "Arenado", "it": "Sabbiato", "fr": "Sablé", "ko": "샌드블라스트", "ru": "Пескоструйная" },
+  "Bush hammered": { "es": "Abujardado", "it": "Bocciardato", "fr": "Bouchardé", "ko": "부시해머", "ru": "Бучардированная" },
+  "Tumbled": { "es": "Envejecido en tambor", "it": "Burattato", "fr": "Tambouriné", "ko": "텀블드", "ru": "Галтованная" },
+  "Acid washed": { "es": "Lavado al ácido", "it": "Acidato", "fr": "Lavé à l’acide", "ko": "산 세척", "ru": "Кислотная обработка" },
+  "Saw cut": { "es": "Corte de sierra", "it": "Piano sega", "fr": "Brut de sciage", "ko": "톱 절단면", "ru": "Пиленая" },
+  "Split face": { "es": "Cara partida", "it": "A spacco", "fr": "Éclaté", "ko": "스플릿 페이스", "ru": "Колотая" },
+  "Chiselled": { "es": "Cincelado", "it": "Scalpellato", "fr": "Ciselé", "ko": "정다듬", "ru": "Обработанная долотом" },
+  "Antique": { "es": "Envejecido", "it": "Anticato", "fr": "Vieilli", "ko": "앤티크", "ru": "Состаренная" },
+
+  "Acid + brushed": { "es": "Ácido + cepillado", "it": "Acidato + spazzolato", "fr": "Acide + brossé", "ko": "산 세척 + 브러시", "ru": "Кислотная + брашированная" },
+  "Acid + tumbled": { "es": "Ácido + envejecido en tambor", "it": "Acidato + burattato", "fr": "Acide + tambouriné", "ko": "산 세척 + 텀블드", "ru": "Кислотная + галтованная" },
+  "Brushed + tumbled": { "es": "Cepillado + envejecido en tambor", "it": "Spazzolato + burattato", "fr": "Brossé + tambouriné", "ko": "브러시 + 텀블드", "ru": "Брашированная + галтованная" },
+  "Bush hammered + brushed": { "es": "Abujardado + cepillado", "it": "Bocciardato + spazzolato", "fr": "Bouchardé + brossé", "ko": "부시해머 + 브러시", "ru": "Бучардированная + брашированная" },
+  "Sandblasted + brushed": { "es": "Arenado + cepillado", "it": "Sabbiato + spazzolato", "fr": "Sablé + brossé", "ko": "샌드블라스트 + 브러시", "ru": "Пескоструйная + брашированная" },
+  "Sandblasted + tumbled": { "es": "Arenado + envejecido en tambor", "it": "Sabbiato + burattato", "fr": "Sablé + tambouriné", "ko": "샌드블라스트 + 텀블드", "ru": "Пескоструйная + галтованная" },
+
+  "Polished finish depends on thickness and size.": {
+    "es": "El acabado pulido depende del espesor y del tamaño.",
+    "it": "La finitura lucida dipende dallo spessore e dal formato.",
+    "fr": "La finition polie dépend de l’épaisseur et des dimensions.",
+    "ko": "폴리시드 마감은 두께와 크기에 따라 달라집니다.",
+    "ru": "Возможность полировки зависит от толщины и размера."
+  },
+  "Some finishes on request.": {
+    "es": "Algunos acabados, bajo pedido.",
+    "it": "Alcune finiture su richiesta.",
+    "fr": "Certaines finitions sur demande.",
+    "ko": "일부 마감은 요청 시 제공합니다.",
+    "ru": "Некоторые виды отделки — по запросу."
+  },
+  "Fine honey-coloured veins cross a warm ivory base. A honed finish softens the contrast between the two, while a polish brings out the gold.": {
+    "es": "Finas vetas color miel recorren un fondo marfil cálido. El apomazado suaviza el contraste entre ambos y el pulido resalta el dorado.",
+    "it": "Sottili venature color miele attraversano un fondo avorio caldo. La levigatura attenua il contrasto tra i due, mentre la lucidatura fa emergere l’oro.",
+    "fr": "De fines veines couleur miel traversent un fond ivoire chaleureux. L’adoucissage atténue le contraste entre les deux, tandis que le polissage fait ressortir l’or.",
+    "ko": "따뜻한 아이보리 바탕에 가느다란 꿀빛 무늬가 흐릅니다. 혼드 마감은 둘의 대비를 부드럽게 하고, 폴리시드 마감은 금빛을 살려 줍니다.",
+    "ru": "Тонкие медовые прожилки пересекают тёплый фон цвета слоновой кости. Шлифовка смягчает контраст между ними, а полировка раскрывает золото."
+  },
+  "The granite of the obelisks. A dense red-pink grain with black flecks that holds up to heavy foot traffic and full sun.": {
+    "es": "El granito de los obeliscos. Un grano denso rojo rosado con motas negras que resiste el tránsito intenso y el sol directo.",
+    "it": "Il granito degli obelischi. Una grana fitta rosso-rosata con punti neri, che resiste al calpestio intenso e al sole diretto.",
+    "fr": "Le granit des obélisques. Un grain dense rouge rosé moucheté de noir, qui résiste au passage intense et au plein soleil.",
+    "ko": "오벨리스크에 쓰인 화강암. 검은 반점이 섞인 촘촘한 붉은 분홍빛 입자로, 많은 보행량과 강한 햇볕에도 잘 견딥니다.",
+    "ru": "Гранит обелисков. Плотное красно-розовое зерно с чёрными вкраплениями выдерживает интенсивную проходимость и прямое солнце."
+  },
+
+  "Courtyard House": { "es": "Casa patio", "it": "Casa a corte", "fr": "Maison à patio", "ko": "중정 주택", "ru": "Дом с внутренним двором" },
+  "Stone Pavilion": { "es": "Pabellón de piedra", "it": "Padiglione di pietra", "fr": "Pavillon de pierre", "ko": "석조 파빌리온", "ru": "Каменный павильон" },
+  "El Gouna, Egypt": { "es": "El Gouna, Egipto", "it": "El Gouna, Egitto", "fr": "El Gouna, Égypte", "ko": "이집트 엘구나", "ru": "Эль-Гуна, Египет" },
+  "New Cairo, Egypt": { "es": "Nuevo Cairo, Egipto", "it": "Nuovo Cairo, Egitto", "fr": "Nouveau Caire, Égypte", "ko": "이집트 뉴카이로", "ru": "Новый Каир, Египет" },
+  "Residential": { "es": "Residencial", "it": "Residenziale", "fr": "Résidentiel", "ko": "주거", "ru": "Жилой объект" },
+  "Cultural": { "es": "Cultural", "it": "Culturale", "fr": "Culturel", "ko": "문화", "ru": "Культурный объект" },
+  "680 m² of Galala Beige": { "es": "680 m² de Galala Beige", "it": "680 m² di Galala Beige", "fr": "680 m² de Galala Beige", "ko": "Galala Beige 680 m²", "ru": "680 м² Galala Beige" },
+  "1,240 m² of Galala Beige": { "es": "1.240 m² de Galala Beige", "it": "1.240 m² di Galala Beige", "fr": "1 240 m² de Galala Beige", "ko": "Galala Beige 1,240 m²", "ru": "1240 м² Galala Beige" }
+}

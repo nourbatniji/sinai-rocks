@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { UNIT_LABELS, type ContactData } from "@/lib/contact/fields";
+import type { ContactData } from "@/lib/contact/fields";
 import type { SampleStone } from "@/lib/stones";
 
 export type Contact = {
@@ -59,7 +59,7 @@ export function ContactSummary({
         <dt>{t("fields.finish")}</dt>
         <dd>{finishName ?? "—"}</dd>
         <dt>{t("summary.quantity")}</dt>
-        <dd>{data.quantity ? `${data.quantity} ${UNIT_LABELS[data.unit]}` : "—"}</dd>
+        <dd>{data.quantity ? `${data.quantity} ${t(`units.${data.unit}`)}` : "—"}</dd>
         <dt>{t("summary.destination")}</dt>
         <dd>{data.destination || "—"}</dd>
       </dl>

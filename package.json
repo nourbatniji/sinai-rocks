@@ -10,6 +10,7 @@
     "admin:link": "tsx scripts/admin-link.ts",
     "storage:check": "tsx scripts/storage-check.ts",
     "email:check": "tsx scripts/email-check.ts",
+    "translations:fill": "tsx scripts/fill-translations.ts",
     "postinstall": "prisma generate",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

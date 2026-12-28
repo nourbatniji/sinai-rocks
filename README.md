@@ -88,7 +88,7 @@ environment settings of the online site:
 
 - `RESEND_API_KEY`: an API key with "Sending access". Without it no email is sent.
 - `EMAIL_FROM`: the sender, on a domain that is verified in Resend, such as
-  `"Sinai Rock website <website@sinairock.com>"` (with the quotes in `.env`, without them on Vercel). Without it Resend's test sender is used, which only delivers to
+  `"Sinai Rock website <website@sinairock.org>"` (with the quotes in `.env`, without them on Vercel). Without it Resend's test sender is used, which only delivers to
   the address the Resend account belongs to.
 - `EMAIL_TO`: optional. Without it the emails go to the contact email in the dashboard (Content, Contact details).
 
@@ -97,6 +97,12 @@ npm run email:check -- you@example.com
 ```
 
 A request whose email failed says so in the dashboard, with a button to send it again.
+
+### Translations
+
+The fixed texts are in `locales/`. The texts edited in the dashboard are in the database, and a language that is
+left empty there shows the English text. `npm run translations:fill` lists the empty ones, and with `-- --apply`
+it fills those that `scripts/translations.json` knows. It never changes a text that is already written.
 
 ### Good to know
 
