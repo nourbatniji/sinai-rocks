@@ -85,21 +85,6 @@ export const MailIcon = () => (
   </Icon>
 );
 
-export const InstagramIcon = () => (
-  <Icon viewBox="0 0 16 16">
-    <rect x="2" y="2" width="12" height="12" rx="3.5" />
-    <circle cx="8" cy="8" r="2.8" />
-    <path d="M11.6 4.4h.01" strokeLinecap="round" />
-  </Icon>
-);
-
-export const LinkedInIcon = () => (
-  <Icon viewBox="0 0 16 16">
-    <path d="M3.5 6.5v7M7 13.5v-7M7 9.5c0-1.7 1.2-3 2.8-3s2.7 1 2.7 3v4" />
-    <path d="M3.5 3.2v.01" strokeLinecap="round" />
-  </Icon>
-);
-
 export const UpIcon = () => (
   <Icon viewBox="0 0 16 16">
     <path d="M8 14V2M3 7l5-5 5 5" />
