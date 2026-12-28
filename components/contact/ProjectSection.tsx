@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { FORMATS, UNITS, UNIT_LABELS } from "@/lib/contact/fields";
+import { FORMATS, UNITS } from "@/lib/contact/fields";
 import { Field, type FieldTools } from "./Field";
 
 // The format, finish, quantity and destination. All of it is optional.
@@ -47,7 +47,7 @@ export function ProjectSection({
             <select {...control("unit")} id="q-unit" aria-label={t("fields.unit")}>
               {UNITS.map((unit) => (
                 <option key={unit} value={unit}>
-                  {UNIT_LABELS[unit]}
+                  {t(`units.${unit}`)}
                 </option>
               ))}
             </select>

@@ -252,6 +252,11 @@
       "notesPlaceholder": "Dimensiones, acabado preferido o fechas de entrega…",
       "select": "Seleccionar"
     },
+    "units": {
+      "m2": "m²",
+      "m3": "m³",
+      "pcs": "uds."
+    },
     "countries": {
       "eg": "Egipto",
       "sa": "Arabia Saudí",
