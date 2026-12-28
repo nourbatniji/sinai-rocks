@@ -109,7 +109,6 @@
     "factory": "Factory",
     "requestCatalog": "Request a premium catalog",
     "call": "Call us",
-    "follow": "Follow us",
     "rights": "All rights reserved.",
     "privacy": "Privacy policy",
     "toTop": "Back to top"
@@ -242,7 +241,7 @@
       "neededByPlaceholder": "e.g. June 2027",
       "name": "Full name",
       "namePlaceholder": "Your name",
-      "email": "Work email",
+      "email": "Email",
       "phone": "Phone number",
       "phoneCode": "Country code",
       "company": "Company",

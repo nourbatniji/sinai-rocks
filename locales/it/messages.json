@@ -109,7 +109,6 @@
     "factory": "Stabilimento",
     "requestCatalog": "Richiedi il catalogo premium",
     "call": "Chiamateci",
-    "follow": "Seguiteci",
     "rights": "Tutti i diritti riservati.",
     "privacy": "Informativa sulla privacy",
     "toTop": "Torna su"
@@ -242,7 +241,7 @@
       "neededByPlaceholder": "es. giugno 2027",
       "name": "Nome e cognome",
       "namePlaceholder": "Il vostro nome",
-      "email": "E-mail di lavoro",
+      "email": "E-mail",
       "phone": "Numero di telefono",
       "phoneCode": "Prefisso internazionale",
       "company": "Azienda",

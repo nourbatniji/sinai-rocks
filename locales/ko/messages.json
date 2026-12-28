@@ -109,7 +109,6 @@
     "factory": "공장",
     "requestCatalog": "프리미엄 카탈로그 신청",
     "call": "전화하기",
-    "follow": "팔로우",
     "rights": "모든 권리 보유.",
     "privacy": "개인정보 처리방침",
     "toTop": "맨 위로"
@@ -242,7 +241,7 @@
       "neededByPlaceholder": "예: 2027년 6월",
       "name": "성명",
       "namePlaceholder": "이름",
-      "email": "업무용 이메일",
+      "email": "이메일",
       "phone": "전화번호",
       "phoneCode": "국가 번호",
       "company": "회사",

@@ -37,7 +37,7 @@
     "es": "Apomazado, pulido, cepillado o flameado. Elegimos el acabado según cómo cae la luz en el espacio.",
     "it": "Levigata, lucidata, spazzolata o fiammata. Scegliamo la finitura in base a come la luce cade nell’ambiente.",
     "fr": "Adoucie, polie, brossée ou flammée. Nous choisissons la finition selon la façon dont la lumière tombe dans l’espace.",
-    "ko": "혼드, 폴리시드, 브러시, 버너. 공간에 빛이 드는 방식에 맞춰 마감합니다.",
+    "ko": "혼드, 광택, 브러시, 플레임. 공간에 빛이 드는 방식에 맞춰 마감합니다.",
     "ru": "Шлифовка, полировка, браширование или термообработка. Мы подбираем отделку под то, как свет падает в пространстве."
   },
   "12 finishes": { "es": "12 acabados", "it": "12 finiture", "fr": "12 finitions", "ko": "12가지 마감", "ru": "12 видов отделки" },
@@ -62,10 +62,10 @@
     "ru": "Промышленная зона Араб-Саед, Гиза, Египет"
   },
 
-  "Polished": { "es": "Pulido", "it": "Lucidato", "fr": "Poli", "ko": "폴리시드", "ru": "Полированная" },
+  "Polished": { "es": "Pulido", "it": "Lucidato", "fr": "Poli", "ko": "광택", "ru": "Полированная" },
   "Honed": { "es": "Apomazado", "it": "Levigato", "fr": "Adouci", "ko": "혼드", "ru": "Шлифованная" },
   "Brushed": { "es": "Cepillado", "it": "Spazzolato", "fr": "Brossé", "ko": "브러시", "ru": "Брашированная" },
-  "Flamed": { "es": "Flameado", "it": "Fiammato", "fr": "Flammé", "ko": "버너", "ru": "Термообработанная" },
+  "Flamed": { "es": "Flameado", "it": "Fiammato", "fr": "Flammé", "ko": "플레임", "ru": "Термообработанная" },
   "Sandblasted": { "es": "Arenado", "it": "Sabbiato", "fr": "Sablé", "ko": "샌드블라스트", "ru": "Пескоструйная" },
   "Bush hammered": { "es": "Abujardado", "it": "Bocciardato", "fr": "Bouchardé", "ko": "부시해머", "ru": "Бучардированная" },
   "Tumbled": { "es": "Envejecido en tambor", "it": "Burattato", "fr": "Tambouriné", "ko": "텀블드", "ru": "Галтованная" },
@@ -86,7 +86,7 @@
     "es": "El acabado pulido depende del espesor y del tamaño.",
     "it": "La finitura lucida dipende dallo spessore e dal formato.",
     "fr": "La finition polie dépend de l’épaisseur et des dimensions.",
-    "ko": "폴리시드 마감은 두께와 크기에 따라 달라집니다.",
+    "ko": "광택 마감은 두께와 크기에 따라 달라집니다.",
     "ru": "Возможность полировки зависит от толщины и размера."
   },
   "Some finishes on request.": {
@@ -100,7 +100,7 @@
     "es": "Finas vetas color miel recorren un fondo marfil cálido. El apomazado suaviza el contraste entre ambos y el pulido resalta el dorado.",
     "it": "Sottili venature color miele attraversano un fondo avorio caldo. La levigatura attenua il contrasto tra i due, mentre la lucidatura fa emergere l’oro.",
     "fr": "De fines veines couleur miel traversent un fond ivoire chaleureux. L’adoucissage atténue le contraste entre les deux, tandis que le polissage fait ressortir l’or.",
-    "ko": "따뜻한 아이보리 바탕에 가느다란 꿀빛 무늬가 흐릅니다. 혼드 마감은 둘의 대비를 부드럽게 하고, 폴리시드 마감은 금빛을 살려 줍니다.",
+    "ko": "따뜻한 아이보리 바탕에 가느다란 꿀빛 무늬가 흐릅니다. 혼드 마감은 둘의 대비를 부드럽게 하고, 광택 마감은 금빛을 살려 줍니다.",
     "ru": "Тонкие медовые прожилки пересекают тёплый фон цвета слоновой кости. Шлифовка смягчает контраст между ними, а полировка раскрывает золото."
   },
   "The granite of the obelisks. A dense red-pink grain with black flecks that holds up to heavy foot traffic and full sun.": {

@@ -4,8 +4,6 @@ import { Link } from "@/i18n/navigation";
 import { getContactInfo } from "@/lib/content";
 import {
   ArrowIcon,
-  InstagramIcon,
-  LinkedInIcon,
   MailIcon,
   PhoneIcon,
   PinIcon,
@@ -19,12 +17,6 @@ const EXPLORE_LINKS = [
   { key: "projects", href: "/projects" },
   { key: "about", href: "/about" },
 ] as const;
-
-// Placeholder links, as in the prototype: the real profile addresses are still to be provided.
-const SOCIAL_LINKS = [
-  { name: "Instagram", href: "#", Icon: InstagramIcon },
-  { name: "LinkedIn", href: "#", Icon: LinkedInIcon },
-];
 
 export async function Footer() {
   const locale = await getLocale();
@@ -79,33 +71,11 @@ export async function Footer() {
               </li>
             </ul>
           </div>
-
-          <div>
-            <h6>{t("follow")}</h6>
-            <ul>
-              {SOCIAL_LINKS.map(({ name, href }) => (
-                <li key={name}>
-                  <a href={href}>
-                    {name} <ArrowIcon />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         {/* Phones get their own order, contact buttons first. CSS shows either this or ".cols". */}
         <div className="ftr-m">
-          <div className="top">
-            <Image src="/img/logo-light.webp" alt={t("logoAlt")} width={890} height={338} sizes="130px" />
-            <div className="social">
-              {SOCIAL_LINKS.map(({ name, href, Icon }) => (
-                <a key={name} href={href} aria-label={name}>
-                  <Icon />
-                </a>
-              ))}
-            </div>
-          </div>
+          <Image src="/img/logo-light.webp" alt={t("logoAlt")} width={890} height={338} sizes="130px" />
           <p className="tagline">{t("tagline")}</p>
 
           <Link className="btn btn-primary catalog" href="/contact?catalog=1">
