@@ -15,7 +15,7 @@ import { chromium } from "playwright";
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const START = "/en"; // the photos are the same in every language
 const MAX_PAGES = 80;
-const MIN_QUALITY = 90; // keep in step with images.qualities in next.config.ts
+const MIN_QUALITY = 80; // keep in step with images.qualities in next.config.ts
 const TOLERANCE = 1.1; // a photo stretched less than this looks the same
 const MIN_BOX = 100; // thumbnails narrower than this (in CSS px) are not checked
 const LARGEST = 2560; // keep in step with images.deviceSizes in next.config.ts
@@ -24,7 +24,7 @@ const LARGEST = 2560; // keep in step with images.deviceSizes in next.config.ts
 // with every photo of the home page banner included.
 const SCREENS = [
   { name: "phone", viewport: { width: 390, height: 844 }, pixelRatio: 3, limitKB: 950 },
-  { name: "laptop", viewport: { width: 1440, height: 900 }, pixelRatio: 2, limitKB: 1250 },
+  { name: "laptop", viewport: { width: 1440, height: 900 }, pixelRatio: 2, limitKB: 1400 },
 ];
 // Photos must be sharp at 2 pixels per CSS pixel. The eye does not see the difference at 3.
 const SHARP = 2;

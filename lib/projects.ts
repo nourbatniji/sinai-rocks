@@ -38,7 +38,7 @@ export async function getProjectCards(locale: string): Promise<ProjectCardData[]
     sector: pickText(sector, locale),
     year,
     stoneName: stone ? pickText(stone.name, locale) : "",
-    cover: getProjectPhotos(slug, gallery, locale).cover,
+    cover: getProjectPhotos(slug, gallery, locale).card,
   }));
 }
 
