@@ -89,8 +89,8 @@ export default async function AboutPage({ params }: Props) {
             <Image
               src={photo("about.story.image")}
               alt=""
-              width={624}
-              height={582}
+              width={600}
+              height={562}
               sizes="(max-width: 820px) 100vw, 50vw"
               style={{ height: "auto" }}
             />
@@ -162,8 +162,8 @@ export default async function AboutPage({ params }: Props) {
             <Image
               src={photo("about.clients.image")}
               alt=""
-              width={624}
-              height={568}
+              width={625}
+              height={600}
               sizes="(max-width: 820px) 100vw, 50vw"
               style={{ height: "auto" }}
             />

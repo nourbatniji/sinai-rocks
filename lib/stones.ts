@@ -234,6 +234,7 @@ export const getStone = cache(async (slug: string, locale: string) => {
           location: pickText(project.location, locale),
           quantity: pickText(project.quantity, locale),
           cover: photos.cover,
+          inUse: photos.inUse,
           photos: photos.figures.map((figure) => figure.src),
         }
       : null,

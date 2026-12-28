@@ -15,11 +15,11 @@ export const SITE_PHOTO_GROUPS: { title: string; photos: SitePhoto[] }[] = [
   {
     title: "Home page: banner",
     photos: [
-      { key: "home.hero.quarry.image", file: "/img/hero-quarry.webp", label: "Slide 1", width: 2560 },
-      { key: "home.hero.team.image", file: "/img/hero-team.webp", label: "Slide 2", width: 2560 },
+      { key: "home.hero.quarry.image", file: "/img/home/banner-quarry.jpg", label: "Slide 1", width: 2560 },
+      { key: "home.hero.team.image", file: "/img/home/banner-team.jpg", label: "Slide 2", width: 2560 },
       {
         key: "home.hero.courtyard.image",
-        file: "/img/hero-courtyard.webp",
+        file: "/img/home/banner-interior.jpg",
         label: "Slide 3",
         width: 2560,
       },
@@ -28,23 +28,23 @@ export const SITE_PHOTO_GROUPS: { title: string; photos: SitePhoto[] }[] = [
   {
     title: "Home page: story and process",
     photos: [
-      { key: "home.story.image", file: "/img/story-blocks.webp", label: "Our story", width: 1600 },
-      { key: "process.quarry.image", file: "/img/wwd-quarry.webp", label: "Process: quarry", width: 1600 },
-      { key: "process.block.image", file: "/img/story-blocks.webp", label: "Process: block", width: 1600 },
-      { key: "process.slab.image", file: "/img/wwd-cutting.webp", label: "Process: slab", width: 1600 },
-      { key: "process.finish.image", file: "/img/hand.webp", label: "Process: finish", width: 1600 },
-      { key: "process.delivery.image", file: "/img/wwd-export.webp", label: "Process: delivery", width: 1600 },
+      { key: "home.story.image", file: "/img/home/story.jpg", label: "Our story", width: 1600 },
+      { key: "process.quarry.image", file: "/img/home/process-quarry.jpg", label: "Process: quarry", width: 1600 },
+      { key: "process.block.image", file: "/img/home/process-block.jpg", label: "Process: block", width: 1600 },
+      { key: "process.slab.image", file: "/img/home/process-slab.jpg", label: "Process: slab", width: 1600 },
+      { key: "process.finish.image", file: "/img/home/process-finish.jpg", label: "Process: finish", width: 1600 },
+      { key: "process.delivery.image", file: "/img/home/process-delivery.jpg", label: "Process: delivery", width: 1600 },
     ],
   },
   {
     title: "About page",
     photos: [
-      { key: "about.cover.image", file: "/img/hero-team.webp", label: "Cover", width: 2560 },
-      { key: "about.story.image", file: "/img/hand.webp", label: "Our story", width: 1600 },
-      { key: "about.quarrying.image", file: "/img/wwd-quarry.webp", label: "What we do: quarrying", width: 1600 },
-      { key: "about.cutting.image", file: "/img/wwd-cutting.webp", label: "What we do: cutting", width: 1600 },
-      { key: "about.export.image", file: "/img/wwd-export.webp", label: "What we do: export", width: 1600 },
-      { key: "about.clients.image", file: "/img/interior-hall.webp", label: "Who we work with", width: 1600 },
+      { key: "about.cover.image", file: "/img/about/cover.jpg", label: "Cover", width: 2560 },
+      { key: "about.story.image", file: "/img/about/team.jpg", label: "Our story", width: 1600 },
+      { key: "about.quarrying.image", file: "/img/about/quarrying.jpg", label: "What we do: quarrying", width: 1600 },
+      { key: "about.cutting.image", file: "/img/about/cutting.jpg", label: "What we do: cutting", width: 1600 },
+      { key: "about.export.image", file: "/img/about/export.jpg", label: "What we do: export", width: 1600 },
+      { key: "about.clients.image", file: "/img/about/clients.jpg", label: "Who we work with", width: 1600 },
     ],
   },
 ];

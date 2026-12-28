@@ -114,12 +114,12 @@ export default async function StonePage({ params }: Props) {
         <>
           <section className="sec">
             <Reveal className="wrap inuse">
-              {project.photos[0] && (
+              {project.inUse && (
                 <Image
-                  src={project.photos[0]}
+                  src={project.inUse}
                   alt=""
-                  width={624}
-                  height={568}
+                  width={625}
+                  height={483}
                   sizes="(max-width: 820px) 100vw, 50vw"
                   style={{ height: "auto" }}
                 />
