@@ -11,13 +11,15 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 html[lang=ar]{
-  --f-head:"Noto Kufi Arabic","Montserrat",sans-serif;
-  --f-body:"IBM Plex Sans Arabic","DM Sans",sans-serif;
+  --f-head:"Tajarib","Montserrat",sans-serif;
+  --f-body:"Tajarib","DM Sans",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
 html{scroll-behavior:smooth}
 html,body{overflow-x:clip}
 body{background:var(--marble);color:var(--basalt);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+/* The Arabic font is thin, so macOS may draw it at its full weight. */
+html[lang=ar] body{-webkit-font-smoothing:auto}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit;background:none;border:0}
