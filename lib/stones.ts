@@ -2,7 +2,8 @@ import { cache } from "react";
 import type { CollectionStone } from "@/lib/collection/filters";
 import { db } from "@/lib/db";
 import { toStoneType, type StoneType } from "@/lib/domain";
-import { getProjectCover, getProjectGallery } from "@/lib/project-images";
+import { PHOTO_KEY, photoUrl } from "@/lib/photos";
+import { getProjectPhotos, PROJECT_GALLERY } from "@/lib/project-images";
 import { getStoneImage, hasStonePhoto } from "@/lib/stone-images";
 import { pickText } from "@/lib/translations";
 
@@ -19,16 +20,27 @@ export type StoneCardData = SampleStone & {
   finishes: string[];
 };
 
-type StoneRow = { slug: string; name: unknown; type: string };
+type StoneRow = { slug: string; name: unknown; type: string; image: { key: string } | null };
 
-export function toStone({ slug, name, type: savedType }: StoneRow, locale: string): SampleStone {
-  const type = toStoneType(savedType);
-  return { slug, name: pickText(name, locale), type, image: getStoneImage(slug, type) };
+// The columns that toStone needs.
+export const STONE_CARD = { slug: true, name: true, type: true, image: PHOTO_KEY } as const;
+
+export function toStone(row: StoneRow, locale: string): SampleStone {
+  const type = toStoneType(row.type);
+  return {
+    slug: row.slug,
+    name: pickText(row.name, locale),
+    type,
+    image: row.image ? photoUrl(row.image.key) : getStoneImage(row.slug, type),
+  };
 }
+
+// Whether it shows its own photo, not the standard picture of its type.
+const hasPhoto = (row: StoneRow) => row.image !== null || hasStonePhoto(row.slug);
 
 const toStoneCard = (row: StoneRow, locale: string, finishes: string[] = []): StoneCardData => ({
   ...toStone(row, locale),
-  hasPhoto: hasStonePhoto(row.slug),
+  hasPhoto: hasPhoto(row),
   finishes,
 });
 
@@ -57,7 +69,7 @@ export async function getStoneMenu(locale: string): Promise<StoneMenu> {
   const rows = await db.stone.findMany({
     where: { status: "PUBLISHED" },
     orderBy: { position: "asc" },
-    select: { slug: true, name: true, type: true, featuredRank: true },
+    select: { ...STONE_CARD, featuredRank: true },
   });
 
   const stones = rows.map((row) => toStone(row, locale));
@@ -81,9 +93,7 @@ export async function getFeaturedStones(locale: string): Promise<StoneCardData[]
     where: { status: "PUBLISHED", featuredRank: { not: null } },
     orderBy: { featuredRank: "asc" },
     select: {
-      slug: true,
-      name: true,
-      type: true,
+      ...STONE_CARD,
       finishes: {
         orderBy: { position: "asc" },
         take: CARD_FINISHES,
@@ -107,7 +117,7 @@ export async function getCollection(locale: string) {
     db.stone.findMany({
       where: { status: "PUBLISHED" },
       orderBy: { position: "asc" },
-      select: { slug: true, name: true, type: true, featuredRank: true },
+      select: { ...STONE_CARD, featuredRank: true },
     }),
     getFinishes(locale),
   ]);
@@ -134,7 +144,7 @@ export const getSampleStones = cache(async (locale: string): Promise<SampleStone
   const rows = await db.stone.findMany({
     where: { status: "PUBLISHED" },
     orderBy: { position: "asc" },
-    select: { slug: true, name: true, type: true },
+    select: STONE_CARD,
   });
 
   return rows.map((row) => toStone(row, locale));
@@ -170,8 +180,7 @@ export const getStone = cache(async (slug: string, locale: string) => {
   const row = await db.stone.findFirst({
     where: { slug, status: "PUBLISHED" },
     select: {
-      name: true,
-      type: true,
+      ...STONE_CARD,
       description: true,
       finishNote: true,
       finishCombos: true,
@@ -180,7 +189,13 @@ export const getStone = cache(async (slug: string, locale: string) => {
         where: { status: "PUBLISHED" },
         orderBy: { position: "asc" },
         take: 1,
-        select: { slug: true, title: true, location: true, quantity: true },
+        select: {
+          slug: true,
+          title: true,
+          location: true,
+          quantity: true,
+          gallery: PROJECT_GALLERY,
+        },
       },
     },
   });
@@ -189,11 +204,11 @@ export const getStone = cache(async (slug: string, locale: string) => {
   const others = await db.stone.findMany({
     where: { status: "PUBLISHED", type: row.type, slug: { not: slug } },
     orderBy: { position: "asc" },
-    select: { slug: true, name: true, type: true },
+    select: STONE_CARD,
   });
   // Stones with a photo first; otherwise the collection's order.
   const related: StoneCardData[] = others
-    .sort((a, b) => Number(hasStonePhoto(b.slug)) - Number(hasStonePhoto(a.slug)))
+    .sort((a, b) => Number(hasPhoto(b)) - Number(hasPhoto(a)))
     .slice(0, RELATED_STONES)
     .map((other) => toStoneCard(other, locale));
 
@@ -203,10 +218,11 @@ export const getStone = cache(async (slug: string, locale: string) => {
     .map((finish) => ({ slug: finish.slug, name: pickText(finish.name, locale) }));
 
   const project = row.projects[0];
+  const photos = project && getProjectPhotos(project.slug, project.gallery, locale);
 
   return {
-    ...toStone({ slug, name: row.name, type: row.type }, locale),
-    hasPhoto: hasStonePhoto(slug),
+    ...toStone(row, locale),
+    hasPhoto: hasPhoto(row),
     description: pickText(row.description, locale),
     finishNote: pickText(row.finishNote, locale),
     combos: ((row.finishCombos ?? []) as unknown[]).map((combo) => pickText(combo, locale)),
@@ -217,8 +233,8 @@ export const getStone = cache(async (slug: string, locale: string) => {
           title: pickText(project.title, locale),
           location: pickText(project.location, locale),
           quantity: pickText(project.quantity, locale),
-          cover: getProjectCover(project.slug),
-          photos: getProjectGallery(project.slug),
+          cover: photos.cover,
+          photos: photos.figures.map((figure) => figure.src),
         }
       : null,
     related,

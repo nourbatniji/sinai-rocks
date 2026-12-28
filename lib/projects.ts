@@ -1,8 +1,8 @@
 import { cache } from "react";
 import { db } from "@/lib/db";
-import { getProjectCover, getProjectFigures } from "@/lib/project-images";
+import { getProjectPhotos, PROJECT_GALLERY } from "@/lib/project-images";
 import { getProjectStory } from "@/lib/project-stories";
-import { toStone } from "@/lib/stones";
+import { STONE_CARD, toStone } from "@/lib/stones";
 import { pickText } from "@/lib/translations";
 
 export type ProjectCardData = {
@@ -27,17 +27,18 @@ export async function getProjectCards(locale: string): Promise<ProjectCardData[]
       sector: true,
       year: true,
       stone: { select: { name: true } },
+      gallery: PROJECT_GALLERY,
     },
   });
 
-  return rows.map(({ slug, title, location, sector, year, stone }) => ({
+  return rows.map(({ slug, title, location, sector, year, stone, gallery }) => ({
     slug,
     title: pickText(title, locale),
     location: pickText(location, locale),
     sector: pickText(sector, locale),
     year,
     stoneName: stone ? pickText(stone.name, locale) : "",
-    cover: getProjectCover(slug),
+    cover: getProjectPhotos(slug, gallery, locale).cover,
   }));
 }
 
@@ -55,7 +56,8 @@ export const getProject = cache(async (slug: string, locale: string) => {
       year: true,
       quantity: true,
       description: true,
-      stone: { select: { slug: true, name: true, type: true, status: true } },
+      stone: { select: { ...STONE_CARD, status: true } },
+      gallery: PROJECT_GALLERY,
     },
   });
 
@@ -76,11 +78,7 @@ export const getProject = cache(async (slug: string, locale: string) => {
     year: row.year,
     quantity: pickText(row.quantity, locale),
     description: pickText(row.description, locale),
-    cover: getProjectCover(slug),
-    figures: getProjectFigures(slug).map(({ src, caption }) => ({
-      src,
-      caption: pickText(caption, locale),
-    })),
+    ...getProjectPhotos(slug, row.gallery, locale),
     story: story && {
       finishes: pickText(story.finishes, locale),
       brief: {
@@ -96,7 +94,7 @@ export const getProject = cache(async (slug: string, locale: string) => {
     next: next && {
       slug: next.slug,
       title: pickText(next.title, locale),
-      cover: getProjectCover(next.slug),
+      cover: getProjectPhotos(next.slug, next.gallery, locale).cover,
     },
   };
 });

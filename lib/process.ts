@@ -1,17 +1,11 @@
 import { getTexts } from "@/lib/content";
+import { getSitePhotos } from "@/lib/site-photos";
 
-// The five production stages, in order. The pictures are temporary (public/img)
-// until the real ones are uploaded to R2. The texts come from the ContentBlock table.
-const STAGES = [
-  { key: "quarry", image: "/img/wwd-quarry.webp" },
-  { key: "block", image: "/img/story-blocks.webp" },
-  { key: "slab", image: "/img/wwd-cutting.webp" },
-  { key: "finish", image: "/img/hand.webp" },
-  { key: "delivery", image: "/img/wwd-export.webp" },
-] as const;
+// The five production stages, in order. The texts and pictures come from the ContentBlock table.
+const STAGES = ["quarry", "block", "slab", "finish", "delivery"] as const;
 
 export type ProcessStage = {
-  key: (typeof STAGES)[number]["key"];
+  key: (typeof STAGES)[number];
   image: string;
   title: string;
   description: string;
@@ -20,11 +14,11 @@ export type ProcessStage = {
 };
 
 export async function getProcessStages(locale: string): Promise<ProcessStage[]> {
-  const text = await getTexts(locale);
+  const [text, photo] = await Promise.all([getTexts(locale), getSitePhotos()]);
 
-  return STAGES.map(({ key, image }) => ({
+  return STAGES.map((key) => ({
     key,
-    image,
+    image: photo(`process.${key}.image`),
     title: text(`process.${key}.title`),
     description: text(`process.${key}.description`),
     detail: text(`process.${key}.detail`),

@@ -1,8 +1,8 @@
 import type { StoneType } from "@/lib/domain";
 
-// TEMPORARY. Stone photos live in public/img/stones until they are uploaded to R2
-// and linked in the database (Stone.imageId). Then this file is replaced by that link.
-// Stones without a photo use the placeholder of their type (marble or granite).
+// The stone photos that came with the site, in public/img/stones. A photo uploaded in the
+// dashboard (Stone.imageId) is used before these. A stone with neither shows the standard
+// picture of its type (marble or granite).
 const PHOTOS: Record<string, string> = {
   "galala-beige": "galala-beige",
   "sunny-menia": "sunny-gold",

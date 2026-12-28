@@ -3,10 +3,11 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ArrowIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
+import { getSitePhotos } from "@/lib/site-photos";
 
 // Section 01 of the home page: the short company story.
 export async function Story() {
-  const t = await getTranslations("Home.story");
+  const [t, photo] = await Promise.all([getTranslations("Home.story"), getSitePhotos()]);
 
   return (
     <>
@@ -23,7 +24,7 @@ export async function Story() {
             </Link>
           </div>
           <Image
-            src="/img/story-blocks.webp"
+            src={photo("home.story.image")}
             alt=""
             width={404}
             height={222}

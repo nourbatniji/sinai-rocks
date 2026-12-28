@@ -34,3 +34,43 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Admin dashboard
+
+`/admin` manages the quote requests, stones, finishes, projects and website texts. It has one password.
+
+```bash
+npm run admin:password
+```
+
+This asks for a password and writes `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` to `.env`. Restart the
+site afterwards. Run it again to change the password. The online site needs the same two values in its own
+environment settings.
+
+### Photos
+
+Photos uploaded in the dashboard are kept in a private Vercel Blob store and shown at `/photos/…`. To
+connect it, once:
+
+```bash
+npx vercel link
+npx vercel blob create-store sinai-rock-photos --access private --region fra1 --yes
+```
+
+On every computer that runs the site:
+
+```bash
+npx vercel link
+npx vercel env pull .env.local
+npm run storage:check
+```
+
+Then restart the site. On Vercel the store's settings are already there; another host needs
+`BLOB_READ_WRITE_TOKEN` in its environment settings. A photo that is still in use is never deleted, and a
+stone, project or page without its own photo shows the one in `public/img`.
+
+### Good to know
+
+- Every function that reads or changes data for the dashboard starts with `requireAdmin()` (`lib/admin/session.ts`).
+- After each change `refreshWebsite()` clears the website's saved pages, so visitors see it on their next visit.
+- Do not run `npm run import:prototype -- --apply` any more: it would put the prototype's texts back.
