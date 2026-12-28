@@ -556,7 +556,8 @@ html[dir=rtl] .drawer{transform:translateX(-100%)}
   .ftr-m .social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(244,241,236,.26)}
   .ftr-m .social .ico{width:18px;height:18px}
   .ftr-m .tagline{margin-top:14px;max-width:none}
-  .ftr-m .quote{width:100%;min-height:52px;margin-top:20px;justify-content:center;gap:10px}
+  .ftr-m .quote{width:100%;min-height:52px;margin-top:20px;justify-content:center;gap:10px;background:var(--taupe);border-color:var(--taupe);color:var(--basalt)}
+  .ftr-m .quote:hover{background:var(--sand);border-color:var(--sand)}
   .ftr-m .direct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
   .ftr-m .direct a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:10px 12px;border:1px solid rgba(244,241,236,.3)}
   .ftr-m .direct b{display:flex;align-items:center;gap:8px;font-weight:500}
