@@ -30,7 +30,7 @@ export function DetailsSection({
             autoComplete="email"
             maxLength={200}
             dir="ltr"
-            placeholder="name@company.com"
+            placeholder="name@example.com"
           />
         </Field>
         <Field name="company" label={t("fields.company")}>
