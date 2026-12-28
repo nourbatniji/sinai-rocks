@@ -13,7 +13,7 @@ import "../fonts.css";
 import "../globals.css";
 
 export const metadata: Metadata = {
-  title: "Sinai Rock — Egyptian Marble & Granite",
+  title: "Sinai Rock",
 };
 
 export const viewport: Viewport = {
