@@ -4,6 +4,7 @@ import { db } from "@/lib/db";
 import { toStoneType, type StoneType } from "@/lib/domain";
 import { PHOTO_KEY, photoUrl } from "@/lib/photos";
 import { getProjectPhotos, PROJECT_GALLERY } from "@/lib/project-images";
+import { getSitePhotos } from "@/lib/site-photos";
 import { getStoneImage, hasStonePhoto } from "@/lib/stone-images";
 import { pickText } from "@/lib/translations";
 
@@ -219,6 +220,7 @@ export const getStone = cache(async (slug: string, locale: string) => {
 
   const project = row.projects[0];
   const photos = project && getProjectPhotos(project.slug, project.gallery, locale);
+  const sitePhoto = await getSitePhotos();
 
   return {
     ...toStone(row, locale),
@@ -234,7 +236,8 @@ export const getStone = cache(async (slug: string, locale: string) => {
           location: pickText(project.location, locale),
           quantity: pickText(project.quantity, locale),
           cover: photos.cover,
-          inUse: photos.inUse,
+          // Its own photo, or else the first one of the project's gallery.
+          inUse: sitePhoto(`project.${project.slug}.in-use.image`) || photos.figures[0]?.src,
           photos: photos.figures.map((figure) => figure.src),
         }
       : null,
