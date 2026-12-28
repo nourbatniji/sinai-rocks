@@ -18,6 +18,8 @@ export type RequestRow = {
   country: string;
   stones: string[];
   samples: boolean;
+  catalog: boolean;
+  emailFailed: boolean;
   done: boolean;
 };
 
@@ -47,16 +49,19 @@ export async function getRequests({
         country: true,
         stones: true,
         samples: true,
+        catalog: true,
+        emailStatus: true,
         status: true,
       },
     }),
     db.request.count({ where: where(status) }),
   ]);
 
-  const requests: RequestRow[] = rows.map(({ status: saved, ...row }) => ({
+  const requests: RequestRow[] = rows.map(({ status: saved, emailStatus, ...row }) => ({
     ...row,
     country: countryName(row.country),
     stones: stoneNames(row.stones),
+    emailFailed: emailStatus === "FAILED",
     done: saved === "DONE",
   }));
   return { requests, total, pages: Math.max(1, Math.ceil(total / perPage)) };
@@ -99,6 +104,7 @@ export async function getRequestTable() {
       "Country",
       "Stones",
       "Samples",
+      "Catalog",
       "Format",
       "Finish",
       "Quantity",
@@ -119,6 +125,7 @@ export async function getRequestTable() {
       countryName(row.country),
       stoneNames(row.stones).join("; "),
       row.samples ? "Yes" : "No",
+      row.catalog ? "Yes" : "No",
       formatName(row.format),
       row.finish,
       row.quantity,

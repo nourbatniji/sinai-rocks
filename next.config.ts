@@ -6,6 +6,10 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   // Lets the dev server (hot reload) work when the site is opened from another device on the same network.
   allowedDevOrigins: ["192.168.*.*"],
+  // The contact form used to be the "Request a quote" page.
+  async redirects() {
+    return [{ source: "/:locale/quote", destination: "/:locale/contact", permanent: true }];
+  },
   images: {
     // With one allowed value, every <Image> is served at this quality. On these large photos
     // 80 looks the same as 90, and the files are about 40% lighter.

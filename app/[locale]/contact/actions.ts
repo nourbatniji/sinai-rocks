@@ -4,7 +4,6 @@ import { createHmac } from "node:crypto";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { routing } from "@/i18n/routing";
-import { db } from "@/lib/db";
 import {
   CHECKED_FIELDS,
   COUNTRIES,
@@ -12,13 +11,15 @@ import {
   UNITS,
   toPhone,
   toQuantity,
-  type QuoteField,
-} from "@/lib/quote/fields";
+  type ContactField,
+} from "@/lib/contact/fields";
+import { notifyTeam } from "@/lib/contact/notify";
+import { db } from "@/lib/db";
 import { pickText } from "@/lib/translations";
 
-export type QuoteResult =
+export type ContactResult =
   | { status: "sent" }
-  | { status: "invalid"; fields: QuoteField[] }
+  | { status: "invalid"; fields: ContactField[] }
   | { status: "limit" }
   | { status: "failed" };
 
@@ -32,11 +33,17 @@ const schema = z.object({
   locale: z.enum(routing.locales),
   stones: z.array(z.string().max(100)).max(100),
   samples: z.boolean(),
-  format: z.enum(FORMATS),
+  catalog: z.boolean(),
+  format: z.enum(FORMATS).or(z.literal("")).transform((value) => value || null),
   finish: optionalText(100),
-  quantity: z.string().max(30).transform(toQuantity).pipe(z.number().positive()),
+  quantity: z
+    .string()
+    .trim()
+    .max(30)
+    .transform((value) => (value ? toQuantity(value) : null))
+    .pipe(z.number().positive().nullable()),
   unit: z.enum(UNITS),
-  destination: z.string().trim().min(1).max(200),
+  destination: optionalText(200),
   neededBy: optionalText(100),
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().max(200).pipe(z.email()),
@@ -55,25 +62,26 @@ async function hashVisitorIp() {
   return ip && key ? createHmac("sha256", key).update(ip).digest("hex") : null;
 }
 
-// Saves a quote request. Anyone can call this, so nothing from the browser is trusted.
-export async function sendQuoteRequest(input: unknown): Promise<QuoteResult> {
+// Saves a request from the contact form. Anyone can call this, so nothing from the browser is trusted.
+export async function sendContactRequest(input: unknown): Promise<ContactResult> {
   // A bot filled in the hidden field: answer "sent" and keep nothing.
   if ((input as { website?: unknown } | null)?.website) return { status: "sent" };
 
   const parsed = schema.safeParse(input);
   if (!parsed.success) {
-    const checked: readonly string[] = CHECKED_FIELDS.flat();
+    const checked: readonly string[] = CHECKED_FIELDS;
     const fields = parsed.error.issues
       .map((issue) => String(issue.path[0]))
-      .filter((field) => checked.includes(field)) as QuoteField[];
+      .filter((field) => checked.includes(field)) as ContactField[];
     return fields.length ? { status: "invalid", fields } : { status: "failed" };
   }
-  const { stones: slugs, finish, phone, phoneCode, ...request } = parsed.data;
+  const { stones: slugs, finish, phone, phoneCode, unit, ...request } = parsed.data;
 
   // The number is saved with its country code, ready to dial.
   const fullPhone = phone ? toPhone(phone, phoneCode) : null;
   if (phone && !fullPhone) return { status: "invalid", fields: ["phone"] };
 
+  let id: number;
   try {
     const ipHash = await hashVisitorIp();
     if (ipHash) {
@@ -94,18 +102,24 @@ export async function sendQuoteRequest(input: unknown): Promise<QuoteResult> {
       finish ? db.finish.findUnique({ where: { slug: finish }, select: { slug: true } }) : null,
     ]);
 
-    await db.request.create({
+    const saved = await db.request.create({
       data: {
         ...request,
         phone: fullPhone,
+        unit: request.quantity === null ? null : unit,
         finish: chosenFinish?.slug ?? null,
         stones: stones.map(({ slug, name }) => ({ slug, name: pickText(name, "en") })),
         ipHash,
       },
+      select: { id: true },
     });
-    return { status: "sent" };
+    id = saved.id;
   } catch (error) {
-    console.error("Quote request not saved:", error);
+    console.error("Contact request not saved:", error);
     return { status: "failed" };
   }
+
+  // The request is saved, so the visitor's part is done even if this email fails.
+  await notifyTeam(id);
+  return { status: "sent" };
 }

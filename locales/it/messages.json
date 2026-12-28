@@ -5,8 +5,8 @@
     "lead": "Dalle nostre cave in Egitto al vostro progetto.",
     "cta": {
       "title": "Avete un progetto in mente?",
-      "text": "Inviateci i vostri disegni: vi proporremo pietre, prezzi e tempi di consegna.",
-      "action": "Richiedi un preventivo"
+      "text": "Richiedete il nostro catalogo premium, oppure inviateci i vostri disegni: vi proporremo le pietre giuste.",
+      "action": "Richiedi il catalogo premium"
     },
     "story": {
       "eyebrow": "La nostra storia",
@@ -35,7 +35,7 @@
     },
     "cta": {
       "explore": "Esplora la collezione",
-      "quote": "Richiedi un preventivo"
+      "catalog": "Richiedi il catalogo premium"
     },
     "slides": {
       "quarry": {
@@ -68,7 +68,6 @@
     "menu": "Menu",
     "language": "Lingua",
     "contact": "Contatti",
-    "requestQuote": "Richiedi un preventivo",
     "nav": {
       "collection": "Collezione",
       "process": "Il processo",
@@ -108,7 +107,7 @@
     },
     "contact": "Contattateci",
     "factory": "Stabilimento",
-    "requestQuote": "Richiedi un preventivo",
+    "requestCatalog": "Richiedi il catalogo premium",
     "call": "Chiamateci",
     "follow": "Seguiteci",
     "rights": "Tutti i diritti riservati.",
@@ -174,12 +173,12 @@
       "blocks": "Blocchi",
       "cut": "Su misura"
     },
-    "quote": "Richiedi un preventivo",
+    "catalog": "Richiedi il catalogo premium",
     "photosOnWay": "Le foto di questa pietra sono in arrivo. Chiedeteci un campione o foto recenti delle lastre.",
     "freeSamples": "Campioni gratuiti 10 × 10 cm per architetti e designer.",
     "specs": {
       "title": "Specifiche",
-      "text": "I valori delle prove di laboratorio vengono inviati con il preventivo.",
+      "text": "I valori delle prove di laboratorio sono disponibili su richiesta.",
       "general": "Generali",
       "technical": "Dati tecnici",
       "type": "Tipo di pietra",
@@ -207,27 +206,29 @@
       "link": "Tutte le pietre"
     }
   },
-  "QuotePage": {
-    "metaTitle": "Richiedi un preventivo — Sinai Rock",
-    "breadcrumb": "Richiedi un preventivo",
-    "title": "Richiedi un preventivo",
-    "steps": {
-      "stones": "Pietre",
-      "project": "Progetto",
-      "details": "I vostri dati"
-    },
-    "stones": {
-      "title": "Quali pietre state valutando?",
-      "text": "Sceglietene una o più. Non avete ancora deciso? Saltate questo passaggio e parlateci dello spazio.",
-      "samples": "Inviatemi anche campioni 10 × 10 cm di queste pietre"
-    },
-    "project": {
-      "title": "Parlateci del progetto",
-      "text": "Bastano cifre indicative: le verificheremo sui vostri disegni."
+  "ContactPage": {
+    "metaTitle": "Contatti — Sinai Rock",
+    "breadcrumb": "Contatti",
+    "title": "Contatti",
+    "lead": "Compilate ciò che sapete. Sono obbligatori solo i campi contrassegnati con *.",
+    "catalog": {
+      "label": "Inviatemi il catalogo premium",
+      "text": "Facoltativo. Lo invieremo con la nostra risposta."
     },
     "details": {
-      "title": "Dove inviamo il preventivo?",
+      "title": "I vostri dati",
       "text": "Il nostro team export risponde entro un giorno lavorativo."
+    },
+    "project": {
+      "title": "Il vostro progetto",
+      "text": "Bastano cifre indicative: le verificheremo sui vostri disegni."
+    },
+    "stones": {
+      "title": "Le pietre che vi piacciono",
+      "text": "Sceglietene una o più, oppure lasciate vuoto e parlateci dello spazio.",
+      "choose": "Scegliete tra {count} pietre",
+      "chosen": "Scelte: {count}",
+      "samples": "Inviatemi anche campioni 10 × 10 cm di queste pietre"
     },
     "fields": {
       "format": "Formato",
@@ -271,15 +272,14 @@
       "phone": "Inserite un numero di telefono valido",
       "phoneOther": "Iniziate con + e il prefisso internazionale"
     },
-    "back": "Indietro",
-    "step": "Passo {current} / {total}",
-    "continue": "Continua",
-    "send": "Invia la richiesta",
+    "send": "Invia",
     "sending": "Invio…",
     "failed": "Non è stato possibile inviare la richiesta. Riprovate o contattateci via WhatsApp o e-mail.",
     "limit": "Avete già inviato diverse richieste. Riprovate tra un’ora o contattateci via WhatsApp o e-mail.",
     "summary": {
       "title": "La vostra richiesta",
+      "catalog": "Catalogo premium",
+      "yes": "Sì",
       "empty": "Nessuna pietra selezionata.",
       "sample": "+ campione",
       "quantity": "Quantità",
@@ -288,7 +288,7 @@
     },
     "done": {
       "title": "Richiesta inviata",
-      "text": "Grazie, {name}. Il nostro team export risponderà a {email} entro un giorno lavorativo con prezzi e tempi di consegna.",
+      "text": "Grazie, {name}. Il nostro team export risponderà a {email} entro un giorno lavorativo.",
       "back": "Torna alla collezione"
     }
   },
@@ -298,7 +298,7 @@
     "text": "Case, hotel ed edifici pubblici rifiniti in pietra egiziana.",
     "cta": {
       "title": "Avete un progetto in mente?",
-      "action": "Richiedi un preventivo"
+      "action": "Richiedi il catalogo premium"
     }
   },
   "ProjectPage": {
@@ -317,7 +317,7 @@
     "stone": {
       "eyebrow": "La pietra del progetto",
       "view": "Vedi la pietra",
-      "quote": "Richiedi un preventivo"
+      "catalog": "Richiedi il catalogo premium"
     },
     "next": "Progetto successivo"
   },
@@ -378,12 +378,11 @@
     },
     "cta": {
       "title": "Avete un progetto in mente?",
-      "action": "Richiedi un preventivo"
+      "action": "Richiedi il catalogo premium"
     }
   },
   "SampleBox": {
     "title": "La vostra scatola campioni",
-    "short": "Campioni",
     "open": "Scatola campioni ({count})",
     "close": "Chiudi",
     "intro": "Scegliete fino a cinque pietre. Tagliamo campioni 10 × 10 cm nella finitura che preferite e li spediamo gratis ad architetti e designer.",

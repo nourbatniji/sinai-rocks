@@ -1,5 +1,6 @@
 import type { Translated } from "@/lib/domain";
 import { PHOTO_KEY, photoUrl } from "@/lib/photos";
+import { isStorageReady } from "@/lib/storage";
 import { pickText } from "@/lib/translations";
 
 // The photos that came with the site, in public/img. A project shows them until photos are
@@ -81,7 +82,7 @@ export const PROJECT_GALLERY = {
 type Gallery = { caption: unknown; image: { key: string } }[];
 
 export function getProjectPhotos(slug: string, gallery: Gallery, locale: string) {
-  if (gallery.length > 0) {
+  if (gallery.length > 0 && isStorageReady()) {
     const [first, ...others] = gallery;
     const cover = photoUrl(first.image.key);
     return {

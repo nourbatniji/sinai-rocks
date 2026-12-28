@@ -4,7 +4,6 @@ import { Link } from "@/i18n/navigation";
 import { getStoneMenu, type MenuStone } from "@/lib/stones";
 import { ArrowIcon, ChevronDownIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { getContactInfo } from "@/lib/content";
-import { HeaderBoxButton } from "@/components/samples/buttons";
 import { LanguageMenu } from "./LanguageSwitcher";
 import { MobileMenu } from "./MobileMenu";
 import { NavLink } from "./NavLink";
@@ -104,9 +103,7 @@ export async function Header() {
         <div className="tools">
           <LanguageMenu label={t("language")} />
           <span className="sep" />
-          <HeaderBoxButton />
-          <span className="sep" />
-          <NavLink className="contact-a" href="/quote">
+          <NavLink className="contact-a" href="/contact">
             {t("contact")} <ArrowIcon />
           </NavLink>
 
@@ -117,8 +114,8 @@ export async function Header() {
                 <ArrowIcon />
               </Link>
             ))}
-            <Link className="big" href="/quote">
-              {t("requestQuote")}
+            <Link className="big" href="/contact">
+              {t("contact")}
               <ArrowIcon />
             </Link>
             <div className="foot">

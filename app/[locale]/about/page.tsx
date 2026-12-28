@@ -191,7 +191,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <CtaBand title={t("cta.title")} action={t("cta.action")} href="/quote" />
+      <CtaBand title={t("cta.title")} action={t("cta.action")} href="/contact?catalog=1" />
     </div>
   );
 }

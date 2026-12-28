@@ -4,28 +4,6 @@ import { useTranslations } from "next-intl";
 import { BoxIcon, CheckIcon, PlusIcon } from "@/components/ui/icons";
 import { useSampleBox } from "./SampleBoxProvider";
 
-// The box in the header, with the number of samples in it.
-export function HeaderBoxButton() {
-  const t = useTranslations("SampleBox");
-  const { box, added, openBox } = useSampleBox();
-
-  return (
-    <button
-      type="button"
-      className={added ? "boxbtn bump" : "boxbtn"}
-      aria-label={t("open", { count: box.length })}
-      onClick={openBox}
-    >
-      <BoxIcon />
-      <span className="l">{t("short")}</span>
-      {/* A new key restarts the bump animation. */}
-      <b key={added} className={box.length ? "has" : undefined}>
-        {box.length}
-      </b>
-    </button>
-  );
-}
-
 // The box in the bar at the bottom of the screen on phones.
 export function BarBoxButton() {
   const t = useTranslations("SampleBox");

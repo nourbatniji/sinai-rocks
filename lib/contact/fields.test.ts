@@ -1,12 +1,11 @@
 import { describe, expect, it, test } from "vitest";
 import {
   COUNTRIES,
-  EMPTY_QUOTE,
+  EMPTY_CONTACT,
   PHONE_CODES,
   invalidFields,
   latinDigits,
   phoneCodeOf,
-  stepOfField,
   toPhone,
   toQuantity,
 } from "./fields";
@@ -82,35 +81,19 @@ test("phoneCodeOf uses the picked code, then the country, then the language", ()
 });
 
 describe("invalidFields", () => {
-  const filled = {
-    ...EMPTY_QUOTE,
-    format: "slabs",
-    quantity: "650",
-    destination: "Jeddah",
-    name: "Sara",
-    email: "sara@example.com",
-    country: "sa",
-  };
+  const filled = { ...EMPTY_CONTACT, name: "Sara", email: "sara@example.com", country: "sa" };
 
-  it("lists the empty required fields of a step", () => {
-    expect(invalidFields(EMPTY_QUOTE, 0, "en")).toEqual([]);
-    expect(invalidFields(EMPTY_QUOTE, 1, "en")).toEqual(["format", "quantity", "destination"]);
-    expect(invalidFields(EMPTY_QUOTE, 2, "en")).toEqual(["name", "email", "country"]);
+  it("asks only for the name, the email and the country", () => {
+    expect(invalidFields(EMPTY_CONTACT, "en")).toEqual(["name", "email", "country"]);
+    expect(invalidFields(filled, "en")).toEqual([]);
   });
 
-  it("accepts a filled form, with or without a phone number", () => {
-    expect(invalidFields(filled, 1, "en")).toEqual([]);
-    expect(invalidFields(filled, 2, "en")).toEqual([]);
-    expect(invalidFields({ ...filled, phone: "0501234567" }, 2, "en")).toEqual([]);
+  it("accepts a phone number and a quantity that look right", () => {
+    expect(invalidFields({ ...filled, phone: "0501234567", quantity: "1,200" }, "en")).toEqual([]);
   });
 
-  it("refuses a zero quantity, a bad email and a bad phone number", () => {
-    expect(invalidFields({ ...filled, quantity: "0" }, 1, "en")).toEqual(["quantity"]);
-    expect(invalidFields({ ...filled, email: "sara@", phone: "12" }, 2, "en")).toEqual(["email", "phone"]);
+  it("refuses a bad email, a bad phone number and a zero quantity", () => {
+    const wrong = { ...filled, email: "sara@", phone: "12", quantity: "0" };
+    expect(invalidFields(wrong, "en")).toEqual(["email", "phone", "quantity"]);
   });
-});
-
-test("stepOfField finds the step a field is on", () => {
-  expect(stepOfField("quantity")).toBe(1);
-  expect(stepOfField("phone")).toBe(2);
 });

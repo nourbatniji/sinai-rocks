@@ -73,8 +73,8 @@ export async function Footer() {
                 </span>
               </li>
               <li>
-                <Link href="/quote">
-                  {t("requestQuote")} <ArrowIcon />
+                <Link href="/contact?catalog=1">
+                  {t("requestCatalog")} <ArrowIcon />
                 </Link>
               </li>
             </ul>
@@ -108,8 +108,8 @@ export async function Footer() {
           </div>
           <p className="tagline">{t("tagline")}</p>
 
-          <Link className="btn btn-primary quote" href="/quote">
-            {t("requestQuote")} <ArrowIcon />
+          <Link className="btn btn-primary catalog" href="/contact?catalog=1">
+            {t("requestCatalog")} <ArrowIcon />
           </Link>
 
           <div className="direct">

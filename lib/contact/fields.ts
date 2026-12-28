@@ -1,5 +1,5 @@
-// The quote form's fields and their checks, shared by the form (components/quote)
-// and the server, which checks everything again (app/[locale]/quote/actions.ts).
+// The contact form's fields and their checks, shared by the form (components/contact)
+// and the server, which checks everything again (app/[locale]/contact/actions.ts).
 
 export const FORMATS = ["slabs", "tiles", "blocks", "cut"] as const;
 export const UNITS = ["m2", "m3", "pcs"] as const;
@@ -17,7 +17,8 @@ export const LANGUAGE_PHONE_CODES: Record<string, (typeof COUNTRIES)[number]> = 
   ru: "ru",
 };
 
-export type QuoteData = {
+export type ContactData = {
+  catalog: boolean; // "send me the premium catalog"
   stones: string[]; // stone slugs
   samples: boolean;
   format: string;
@@ -36,7 +37,8 @@ export type QuoteData = {
   website: string; // hidden field that only bots fill in
 };
 
-export const EMPTY_QUOTE: QuoteData = {
+export const EMPTY_CONTACT: ContactData = {
+  catalog: false,
   stones: [],
   samples: false,
   format: "",
@@ -55,18 +57,11 @@ export const EMPTY_QUOTE: QuoteData = {
   website: "",
 };
 
-// The fields each of the three steps checks before moving on.
-// All of them are required except the phone number, which only has to look right if given.
-export const CHECKED_FIELDS = [
-  [],
-  ["format", "quantity", "destination"],
-  ["name", "email", "phone", "country"],
-] as const;
+// The fields that are checked before sending, in the order they have on the page.
+// The name, the email and the country are required. The others only have to look right if given.
+export const CHECKED_FIELDS = ["name", "email", "country", "phone", "quantity"] as const;
 
-export type QuoteField = (typeof CHECKED_FIELDS)[number][number];
-
-export const stepOfField = (field: QuoteField) =>
-  CHECKED_FIELDS.findIndex((fields) => (fields as readonly string[]).includes(field));
+export type ContactField = (typeof CHECKED_FIELDS)[number];
 
 // Turns Arabic and Persian digits into 0-9.
 export const latinDigits = (text: string) =>
@@ -132,13 +127,13 @@ export function toQuantity(text: string): number {
   return /^\d+(\.\d+)?$/.test(plain) ? Number(plain) : NaN;
 }
 
-function isValid(field: QuoteField, data: QuoteData, locale: string) {
+function isValid(field: ContactField, data: ContactData, locale: string) {
   const value = data[field].trim();
-  if (field === "quantity") return toQuantity(value) > 0;
+  if (field === "quantity") return value === "" || toQuantity(value) > 0;
   if (field === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
   if (field === "phone") return value === "" || toPhone(value, phoneCodeOf(data, locale)) !== null;
   return value !== "";
 }
 
-export const invalidFields = (data: QuoteData, step: number, locale: string): QuoteField[] =>
-  CHECKED_FIELDS[step].filter((field) => !isValid(field, data, locale));
+export const invalidFields = (data: ContactData, locale: string): ContactField[] =>
+  CHECKED_FIELDS.filter((field) => !isValid(field, data, locale));

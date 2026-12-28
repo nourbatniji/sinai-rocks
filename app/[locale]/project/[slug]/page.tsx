@@ -139,8 +139,8 @@ export default async function ProjectPage({ params }: Props) {
                 {t("stone.view")} <ArrowIcon />
               </Link>
               <SampleButton slug={stone.slug} />
-              <Link className="btn btn-primary" href={`/quote?stone=${stone.slug}`}>
-                {t("stone.quote")} <ArrowIcon />
+              <Link className="btn btn-primary" href={`/contact?catalog=1&stone=${stone.slug}`}>
+                {t("stone.catalog")} <ArrowIcon />
               </Link>
             </div>
           </Reveal>

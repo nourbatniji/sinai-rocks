@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import type { QuoteData, QuoteField } from "@/lib/quote/fields";
+import type { ContactData, ContactField } from "@/lib/contact/fields";
 
-type TextField = Exclude<keyof QuoteData, "stones" | "samples">;
+type TextField = Exclude<keyof ContactData, "stones" | "samples" | "catalog">;
 
-// What the form hands to its steps, so each field shows and changes the form's data.
+// What the form hands to its sections, so each field shows and changes the form's data.
 export type FieldTools = {
   // The attributes every text box, list and text area shares.
   control: (name: TextField) => {
@@ -15,7 +15,7 @@ export type FieldTools = {
     onChange: (event: { target: { value: string } }) => void;
   };
   // The message under a field that has to be corrected.
-  errorFor: (field: QuoteField) => string | undefined;
+  errorFor: (field: ContactField) => string | undefined;
 };
 
 // A label, its field and the message when something is wrong.
@@ -27,7 +27,7 @@ export function Field({
   full,
   children,
 }: {
-  name: keyof QuoteData;
+  name: keyof ContactData;
   label: string;
   required?: boolean;
   error?: string;

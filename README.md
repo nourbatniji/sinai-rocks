@@ -37,7 +37,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Admin dashboard
 
-`/admin` manages the quote requests, stones, finishes, projects and website texts. It has one password.
+`/admin` manages the requests from the contact form, stones, finishes, projects and website texts. It has one password.
 
 ```bash
 npm run admin:password
@@ -79,6 +79,24 @@ npm run storage:check
 Then restart the site. On Vercel the store's settings are already there; another host needs
 `BLOB_READ_WRITE_TOKEN` in its environment settings. A photo that is still in use is never deleted, and a
 stone, project or page without its own photo shows the one in `public/img`.
+
+### Email
+
+Each request from the contact form is saved in the dashboard and emailed to the team with
+[Resend](https://resend.com). Answering that email writes to the visitor. The settings, in `.env` here and in the
+environment settings of the online site:
+
+- `RESEND_API_KEY`: an API key with "Sending access". Without it no email is sent.
+- `EMAIL_FROM`: the sender, on a domain that is verified in Resend, such as
+  `"Sinai Rock website <website@sinairock.com>"` (with the quotes in `.env`, without them on Vercel). Without it Resend's test sender is used, which only delivers to
+  the address the Resend account belongs to.
+- `EMAIL_TO`: optional. Without it the emails go to the contact email in the dashboard (Content, Contact details).
+
+```bash
+npm run email:check -- you@example.com
+```
+
+A request whose email failed says so in the dashboard, with a button to send it again.
 
 ### Good to know
 

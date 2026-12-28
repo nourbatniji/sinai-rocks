@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { ActionButton } from "@/components/admin/ActionButton";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { PageHead } from "@/components/admin/PageHead";
 import { toId } from "@/lib/admin/forms";
 import { dateText, languageName } from "@/lib/admin/labels";
 import { getRequest } from "@/lib/admin/requests";
-import { deleteRequest, setRequestStatus } from "../actions";
+import { deleteRequest, resendRequestEmail, setRequestStatus } from "../actions";
 
-export const metadata: Metadata = { title: "Quote request" };
+export const metadata: Metadata = { title: "Request" };
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -17,8 +18,9 @@ export default async function RequestPage({ params }: Props) {
   const request = id && (await getRequest(id));
   if (!request) notFound();
 
-  const subject = encodeURIComponent(`Your quote request no. ${request.id} – Sinai Rock`);
+  const subject = encodeURIComponent(`Your request no. ${request.id} – Sinai Rock`);
   const facts: [string, ReactNode][] = [
+    ["Premium catalog", request.catalog ? "Yes, please send it" : "No"],
     ["Stones", request.stones.join(", ")],
     ["Samples", request.samples ? "Yes, 10 × 10 cm samples" : "No"],
     ["Format", request.format],
@@ -65,9 +67,20 @@ export default async function RequestPage({ params }: Props) {
         </span>{" "}
         Sent on {dateText(request.createdAt)}, Cairo time
       </p>
+      {request.emailStatus === "FAILED" && (
+        <div className="admin-notice warn">
+          <p>The email about this request was not sent to your inbox.</p>
+          <ActionButton
+            action={resendRequestEmail.bind(null, request.id)}
+            about="Send the email about this request again"
+          >
+            Send it again
+          </ActionButton>
+        </div>
+      )}
 
       <div className="admin-panels">
-        <Facts title="Project" facts={facts} />
+        <Facts title="Request" facts={facts} />
         <div>
           <Facts title="Contact" facts={person} />
           <div className="admin-form-end">

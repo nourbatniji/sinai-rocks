@@ -27,7 +27,7 @@ export const CONTENT_GROUPS: ContentGroup[] = [
   {
     slug: "contact",
     title: "Contact details",
-    where: "Footer, contact buttons and quote page",
+    where: "Footer, contact buttons and contact page",
     fields: [
       { key: "contact.email", label: "Email", kind: "email" },
       { key: "contact.phone", label: "Phone", hint: "With the country code: +20 …", kind: "phone" },

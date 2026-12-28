@@ -1,9 +1,9 @@
 import { languageNames } from "@/i18n/languages";
 import type { Locale } from "@/lib/domain";
-import { UNIT_LABELS } from "@/lib/quote/fields";
+import { UNIT_LABELS } from "@/lib/contact/fields";
 import en from "@/locales/en/messages.json";
 
-// The codes saved with a quote request, in words.
+// The codes saved with a request, in words.
 
 const lookUp = (labels: Record<string, string>, code: string | null) =>
   code ? (labels[code] ?? code) : "";
