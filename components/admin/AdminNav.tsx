@@ -14,6 +14,9 @@ const LINKS = [
 
 export function AdminNav() {
   const pathname = usePathname();
+  // /admin/stones/12 also belongs to "Stones". Every address starts with /admin, so that one must match exactly.
+  const isCurrent = (href: string) =>
+    pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
 
   return (
     <nav className="admin-nav" aria-label="Admin">
@@ -21,7 +24,8 @@ export function AdminNav() {
         <Link
           key={link.href}
           href={link.href}
-          aria-current={pathname === link.href ? "page" : undefined} >
+          aria-current={isCurrent(link.href) ? "page" : undefined}
+        >
           {link.label}
         </Link>
       ))}

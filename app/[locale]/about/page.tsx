@@ -8,16 +8,12 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Link } from "@/i18n/navigation";
+import { getSitePhotos } from "@/lib/site-photos";
 import { getSiteStats } from "@/lib/stats";
 
 type Props = { params: Promise<{ locale: string }> };
 
 const WORK = ["quarrying", "cutting", "export"] as const;
-const WORK_IMAGES = {
-  quarrying: "/img/wwd-quarry.webp",
-  cutting: "/img/wwd-cutting.webp",
-  export: "/img/wwd-export.webp",
-};
 const CLIENTS = ["architects", "contractors", "importers"] as const;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -31,7 +27,11 @@ export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [t, stats] = await Promise.all([getTranslations("AboutPage"), getSiteStats(locale)]);
+  const [t, stats, photo] = await Promise.all([
+    getTranslations("AboutPage"),
+    getSiteStats(locale),
+    getSitePhotos(),
+  ]);
 
   // The same numbers as the strip above, so the two can never disagree.
   const milestones = [
@@ -59,7 +59,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
         <div className="ab-hero">
           <Image
-            src="/img/hero-team.webp"
+            src={photo("about.cover.image")}
             alt=""
             fill
             sizes="(max-width: 820px) 1280px, max(100vw, 1440px)"
@@ -87,7 +87,7 @@ export default async function AboutPage({ params }: Props) {
           </Reveal>
           <Reveal className="ab-photo">
             <Image
-              src="/img/hand.webp"
+              src={photo("about.story.image")}
               alt=""
               width={624}
               height={582}
@@ -116,7 +116,7 @@ export default async function AboutPage({ params }: Props) {
                 <article className="card" key={key}>
                   <div className="ph">
                     <Image
-                      src={WORK_IMAGES[key]}
+                      src={photo(`about.${key}.image`)}
                       alt=""
                       fill
                       sizes="(max-width: 820px) 80vw, 33vw"
@@ -160,7 +160,7 @@ export default async function AboutPage({ params }: Props) {
         <div className="wrap who">
           <Reveal className="ab-photo">
             <Image
-              src="/img/interior-hall.webp"
+              src={photo("about.clients.image")}
               alt=""
               width={624}
               height={568}

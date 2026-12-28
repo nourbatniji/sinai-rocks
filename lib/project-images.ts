@@ -1,15 +1,13 @@
 import type { Translated } from "@/lib/domain";
+import { PHOTO_KEY, photoUrl } from "@/lib/photos";
+import { pickText } from "@/lib/translations";
 
-// TEMPORARY. Project photos live in public/img until they are uploaded to R2
-// and linked in the database (ProjectImage). Then this file is replaced by that link.
+// The photos that came with the site, in public/img. A project shows them until photos are
+// uploaded for it in the dashboard (ProjectImage); then only the uploaded ones show.
 const COVERS: Record<string, string> = {
   "courtyard-house": "/img/hero-courtyard.webp",
   "stone-pavilion": "/img/pavilion.webp",
 };
-
-export function getProjectCover(slug: string): string | null {
-  return COVERS[slug] ?? null;
-}
 
 type Figure = { src: string; caption: Translated };
 
@@ -68,10 +66,30 @@ const GALLERIES: Record<string, Figure[]> = {
   ],
 };
 
-export function getProjectFigures(slug: string): Figure[] {
-  return GALLERIES[slug] ?? [];
-}
+// The uploaded photos to load with a project. The first one is the cover.
+export const PROJECT_GALLERY = {
+  orderBy: { position: "asc" },
+  select: { caption: true, image: PHOTO_KEY },
+} as const;
 
-export function getProjectGallery(slug: string): string[] {
-  return getProjectFigures(slug).map((figure) => figure.src);
+type Gallery = { caption: unknown; image: { key: string } }[];
+
+export function getProjectPhotos(slug: string, gallery: Gallery, locale: string) {
+  if (gallery.length > 0) {
+    const [cover, ...others] = gallery;
+    return {
+      cover: photoUrl(cover.image.key),
+      figures: others.map(({ image, caption }) => ({
+        src: photoUrl(image.key),
+        caption: pickText(caption, locale),
+      })),
+    };
+  }
+  return {
+    cover: COVERS[slug] ?? null,
+    figures: (GALLERIES[slug] ?? []).map(({ src, caption }) => ({
+      src,
+      caption: pickText(caption, locale),
+    })),
+  };
 }

@@ -1,19 +1,16 @@
 import { getTranslations } from "next-intl/server";
+import { getSitePhotos } from "@/lib/site-photos";
 import { HeroSlider } from "./HeroSlider";
 
-// The three cover slides: only the picture is fixed here, all text comes from locales/*/messages.json.
-const SLIDES = [
-  { key: "quarry", image: "/img/hero-quarry.webp" },
-  { key: "team", image: "/img/hero-team.webp" },
-  { key: "courtyard", image: "/img/hero-courtyard.webp" },
-] as const;
+// The three cover slides. Their text comes from locales/*/messages.json, their photos from the dashboard.
+const SLIDES = ["quarry", "team", "courtyard"] as const;
 
 export async function Hero() {
-  const t = await getTranslations("Hero");
+  const [t, photo] = await Promise.all([getTranslations("Hero"), getSitePhotos()]);
 
-  const slides = SLIDES.map(({ key, image }) => ({
+  const slides = SLIDES.map((key) => ({
     key,
-    image,
+    image: photo(`home.hero.${key}.image`),
     eyebrow: t(`slides.${key}.eyebrow`),
     title: t(`slides.${key}.title`),
     text: t(`slides.${key}.text`),

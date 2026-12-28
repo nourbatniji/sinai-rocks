@@ -99,7 +99,7 @@ export default async function ProjectPage({ params }: Props) {
                   sizes="(max-width: 820px) 100vw, 50vw"
                   style={{ height: "auto" }}
                 />
-                <figcaption>{figure.caption}</figcaption>
+                {figure.caption && <figcaption>{figure.caption}</figcaption>}
               </figure>
             ))}
           </Reveal>

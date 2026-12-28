@@ -17,7 +17,7 @@
 // the text fields to the prototype's, so do not re-run it once people edit content in
 // the dashboard.
 //
-// Not imported yet (needs the R2 image upload first, or is decided when the page is built):
+// Not imported yet (needs the image upload first, or is decided when the page is built):
 //   - stone photos, project gallery images and their captions, process images
 //   - home page and about page copy
 //   - the "brief" / "installation" text on the project page (the prototype shows the
@@ -320,7 +320,7 @@ async function main() {
   for (const s of plan.stoneRows.filter((x) => x.featuredRank).sort((a, b) => a.featuredRank! - b.featuredRank!)) {
     console.log(`  ${s.featuredRank}. ${s.slug}`);
   }
-  console.log("\nLeft for later (needs the R2 image upload):");
+  console.log("\nLeft for later (needs the image upload):");
   console.log(`  stone photos:        ${plan.skipped.realStonePhotos} real, ${plan.skipped.placeholderStones} placeholders`);
   console.log(`  gallery images:      ${plan.skipped.galleryImages} (with their captions)`);
   console.log(`  process images:      ${plan.skipped.processImages}`);

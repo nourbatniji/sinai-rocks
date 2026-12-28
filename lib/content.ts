@@ -1,12 +1,15 @@
 import { cache } from "react";
 import { db } from "@/lib/db";
+import { PHOTO_KEY } from "@/lib/photos";
 import { pickText } from "@/lib/translations";
 
 const digitsOf = (value: string) => value.replace(/\D/g, "");
 
-// All editable texts (the ContentBlock table is small). cache() makes it one database
+// All editable texts and page photos (the ContentBlock table is small). cache() makes it one database
 // query per page render, however many sections ask for their texts.
-const getContentBlocks = cache(() => db.contentBlock.findMany());
+export const getContentBlocks = cache(() =>
+  db.contentBlock.findMany({ include: { image: PHOTO_KEY } }),
+);
 
 // A function that gives an editable text by its key, such as "contact.email".
 export async function getTexts(locale: string) {

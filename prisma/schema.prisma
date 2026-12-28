@@ -36,10 +36,10 @@ enum EmailStatus {
   FAILED
 }
 
-// One row per uploaded file. The file itself lives in Cloudflare R2.
+// One row per uploaded file. The file itself lives in the photo storage (lib/storage.ts).
 model Image {
   id        Int      @id @default(autoincrement())
-  key       String   @unique // object key in R2
+  key       String   @unique // file name in the photo storage
   mimeType  String // image/jpeg, image/png or image/webp
   size      Int // bytes
   width     Int
