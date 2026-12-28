@@ -47,6 +47,17 @@ export const SITE_PHOTO_GROUPS: { title: string; photos: SitePhoto[] }[] = [
       { key: "about.clients.image", file: "/img/about/clients.jpg", label: "Who we work with", width: 1600 },
     ],
   },
+  {
+    title: "Stone pages",
+    photos: [
+      {
+        key: "project.courtyard-house.in-use.image",
+        file: "/img/projects/courtyard-house-in-use.jpg",
+        label: "Stone in use: Courtyard House",
+        width: 1250,
+      },
+    ],
+  },
 ];
 
 const SITE_PHOTOS = SITE_PHOTO_GROUPS.flatMap((group) => group.photos);

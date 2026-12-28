@@ -15,11 +15,6 @@ const CARDS: Record<string, string> = {
   "stone-pavilion": "/img/projects/stone-pavilion-card.jpg",
 };
 
-// "In use" on the page of the project's stone. Without one, the first gallery photo shows there.
-const IN_USE: Record<string, string> = {
-  "courtyard-house": "/img/projects/courtyard-house-in-use.jpg",
-};
-
 type Figure = { src: string; caption: Translated };
 
 const GALLERIES: Record<string, Figure[]> = {
@@ -92,7 +87,6 @@ export function getProjectPhotos(slug: string, gallery: Gallery, locale: string)
     return {
       cover,
       card: cover,
-      inUse: others.length > 0 ? photoUrl(others[0].image.key) : null,
       figures: others.map(({ image, caption }) => ({
         src: photoUrl(image.key),
         caption: pickText(caption, locale),
@@ -103,7 +97,6 @@ export function getProjectPhotos(slug: string, gallery: Gallery, locale: string)
   return {
     cover: COVERS[slug] ?? null,
     card: CARDS[slug] ?? COVERS[slug] ?? null,
-    inUse: IN_USE[slug] ?? figures[0]?.src ?? null,
     figures: figures.map(({ src, caption }) => ({ src, caption: pickText(caption, locale) })),
   };
 }
