@@ -1,17 +1,17 @@
 import { useTranslations } from "next-intl";
-import { COUNTRIES, PHONE_CODES } from "@/lib/quote/fields";
+import { COUNTRIES, PHONE_CODES } from "@/lib/contact/fields";
 import { Field, type FieldTools } from "./Field";
 
-// Step 3: who is asking and how to reach them.
-export function DetailsStep({
+// Who is asking and how to reach them.
+export function DetailsSection({
   phoneCode,
   control,
   errorFor,
 }: FieldTools & { phoneCode: string }) {
-  const t = useTranslations("QuotePage");
+  const t = useTranslations("ContactPage");
 
   return (
-    <div className="qpane on">
+    <section className="qpart">
       <h2 className="h3">{t("details.title")}</h2>
       <p>{t("details.text")}</p>
       <div className="fgrid">
@@ -79,14 +79,7 @@ export function DetailsStep({
             />
           </div>
         </Field>
-        <Field name="notes" label={t("fields.notes")} full>
-          <textarea
-            {...control("notes")}
-            maxLength={3000}
-            placeholder={t("fields.notesPlaceholder")}
-          />
-        </Field>
       </div>
-    </div>
+    </section>
   );
 }

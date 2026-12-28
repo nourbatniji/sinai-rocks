@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { UNIT_LABELS, type QuoteData } from "@/lib/quote/fields";
+import { UNIT_LABELS, type ContactData } from "@/lib/contact/fields";
 import type { SampleStone } from "@/lib/stones";
 
 export type Contact = {
@@ -13,18 +13,18 @@ export type Contact = {
 };
 
 // The box beside the form: what was chosen so far, and how to talk to us instead.
-export function QuoteSummary({
+export function ContactSummary({
   data,
   stones,
   finishes,
   contact,
 }: {
-  data: QuoteData;
+  data: ContactData;
   stones: SampleStone[];
   finishes: { slug: string; name: string }[];
   contact: Contact;
 }) {
-  const t = useTranslations("QuotePage");
+  const t = useTranslations("ContactPage");
   const tStone = useTranslations("Stone");
   const tFormat = useTranslations("StonePage.formats");
   const chosen = stones.filter((stone) => data.stones.includes(stone.slug));
@@ -52,6 +52,8 @@ export function QuoteSummary({
         <p className="empty-s">{t("summary.empty")}</p>
       )}
       <dl>
+        <dt>{t("summary.catalog")}</dt>
+        <dd>{data.catalog ? t("summary.yes") : "—"}</dd>
         <dt>{t("fields.format")}</dt>
         <dd>{data.format ? tFormat(data.format) : "—"}</dd>
         <dt>{t("fields.finish")}</dt>

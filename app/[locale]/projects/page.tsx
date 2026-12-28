@@ -37,7 +37,7 @@ export default async function ProjectsPage({ params }: Props) {
           ))}
         </Reveal>
       </div>
-      <CtaBand title={t("cta.title")} action={t("cta.action")} href="/quote" />
+      <CtaBand title={t("cta.title")} action={t("cta.action")} href="/contact?catalog=1" />
     </>
   );
 }

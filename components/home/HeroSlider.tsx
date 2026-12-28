@@ -23,7 +23,7 @@ type Slide = {
 
 type Labels = {
   explore: string;
-  quote: string;
+  catalog: string;
   previous: string;
   next: string;
 };
@@ -102,10 +102,10 @@ export function HeroSlider({
                 </Link>
                 <Link
                   className="btn btn-ghost-light"
-                  href="/quote"
+                  href="/contact?catalog=1"
                   tabIndex={active ? undefined : -1}
                 >
-                  {labels.quote} <ArrowIcon />
+                  {labels.catalog} <ArrowIcon />
                 </Link>
               </div>
             </div>

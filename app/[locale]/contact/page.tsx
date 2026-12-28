@@ -1,32 +1,32 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { QuoteForm } from "@/components/quote/QuoteForm";
+import { ContactForm } from "@/components/contact/ContactForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { getContactInfo } from "@/lib/content";
-import { getQuoteOptions } from "@/lib/stones";
+import { getContactOptions } from "@/lib/stones";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "QuotePage" });
+  const t = await getTranslations({ locale, namespace: "ContactPage" });
   return { title: t("metaTitle") };
 }
 
-export default async function QuotePage({ params }: Props) {
+export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   const [t, { stones, finishes }, contact] = await Promise.all([
-    getTranslations("QuotePage"),
-    getQuoteOptions(locale),
+    getTranslations("ContactPage"),
+    getContactOptions(locale),
     getContactInfo(locale),
   ]);
 
   return (
-    // "on-quote" hides the phone action bar: this page is already the quote form.
-    <div className="on-quote">
-      <QuoteForm
+    // "on-contact" hides the phone action bar: this page is already the contact form.
+    <div className="on-contact">
+      <ContactForm
         crumbs={<Breadcrumbs items={[{ label: t("breadcrumb") }]} />}
         stones={stones}
         finishes={finishes}

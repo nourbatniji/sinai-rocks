@@ -22,10 +22,12 @@ export function RequestTable({ requests, empty }: { requests: RequestRow[]; empt
             <td>
               <Link href={`/admin/requests/${request.id}`}>{request.name}</Link>
               {request.company && <small>{request.company}</small>}
+              {request.emailFailed && <small className="admin-error">Email not sent</small>}
             </td>
             <td>
               {request.stones.slice(0, 2).join(", ") || "No stone chosen"}
               {request.stones.length > 2 && ` and ${request.stones.length - 2} more`}
+              {request.catalog && <small>Wants the catalog</small>}
               {request.samples && <small>Wants samples</small>}
             </td>
             <td className="wide">{request.country}</td>

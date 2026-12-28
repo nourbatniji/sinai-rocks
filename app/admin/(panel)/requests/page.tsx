@@ -6,6 +6,7 @@ import { PageHead } from "@/components/admin/PageHead";
 import { RequestTable } from "@/components/admin/RequestTable";
 import { toId } from "@/lib/admin/forms";
 import { getRequests } from "@/lib/admin/requests";
+import { isEmailReady } from "@/lib/email";
 
 export const metadata: Metadata = { title: "Requests" };
 
@@ -30,7 +31,7 @@ export default async function RequestsPage({ searchParams }: Props) {
 
   return (
     <>
-      <PageHead title="Quote requests">
+      <PageHead title="Requests">
         {/* A file, not a page, so a plain link. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="admin-btn" href="/admin/requests/export">
@@ -38,6 +39,11 @@ export default async function RequestsPage({ searchParams }: Props) {
         </a>
       </PageHead>
       <Notice done={query.done} />
+      {!isEmailReady() && (
+        <p className="admin-hint">
+          Email alerts are off, so look here for new requests. See “Email” in README.md.
+        </p>
+      )}
 
       <nav className="admin-tabs" aria-label="Which requests">
         {TABS.map((tab) => (

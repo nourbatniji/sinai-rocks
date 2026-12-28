@@ -25,8 +25,6 @@ type SampleBox = {
   // False until the saved box has been read in the browser.
   ready: boolean;
   open: boolean;
-  // Goes up each time a stone is added, to replay the "bump" on the header count.
-  added: number;
   openBox: () => void;
   toggle: (slug: string) => void;
   clear: () => void;
@@ -66,7 +64,6 @@ export function SampleBoxProvider({
   const box = useMemo(() => chosen.map((stone) => stone.slug), [chosen]);
 
   const [open, setOpen] = useState(false);
-  const [added, setAdded] = useState(0);
   const [toast, setToast] = useState({ message: "", withView: false, visible: false });
   const toastTimer = useRef<number>(undefined);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -125,7 +122,6 @@ export function SampleBoxProvider({
       showToast(t("full", { max: SAMPLE_BOX_MAX }), true);
     } else {
       writeBox([...box, slug]);
-      setAdded((count) => count + 1);
       showToast(t("added", { name: stone.name }), true);
     }
   }
@@ -134,7 +130,6 @@ export function SampleBoxProvider({
     box,
     ready: saved !== null,
     open,
-    added,
     openBox,
     toggle,
     clear: () => writeBox([]),
@@ -212,10 +207,10 @@ export function SampleBoxProvider({
 
           <footer>
             {chosen.length ? (
-              // The quote form reads "from=box" and starts with these stones.
+              // The contact form reads "from=box" and starts with these stones.
               <Link
                 className="btn btn-primary"
-                href="/quote?from=box"
+                href="/contact?from=box"
                 onClick={() => setOpen(false)}
               >
                 {request}

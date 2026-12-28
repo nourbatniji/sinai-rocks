@@ -23,7 +23,7 @@ export async function Hero() {
       slides={slides}
       labels={{
         explore: t("cta.explore"),
-        quote: t("cta.quote"),
+        catalog: t("cta.catalog"),
         previous: t("controls.previous"),
         next: t("controls.next"),
       }}

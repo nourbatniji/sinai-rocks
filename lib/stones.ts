@@ -2,7 +2,7 @@ import { cache } from "react";
 import type { CollectionStone } from "@/lib/collection/filters";
 import { db } from "@/lib/db";
 import { toStoneType, type StoneType } from "@/lib/domain";
-import { PHOTO_KEY, photoUrl } from "@/lib/photos";
+import { PHOTO_KEY, uploadedPhoto } from "@/lib/photos";
 import { getProjectPhotos, PROJECT_GALLERY } from "@/lib/project-images";
 import { getSitePhotos } from "@/lib/site-photos";
 import { getStoneImage, hasStonePhoto } from "@/lib/stone-images";
@@ -32,12 +32,12 @@ export function toStone(row: StoneRow, locale: string): SampleStone {
     slug: row.slug,
     name: pickText(row.name, locale),
     type,
-    image: row.image ? photoUrl(row.image.key) : getStoneImage(row.slug, type),
+    image: uploadedPhoto(row.image) ?? getStoneImage(row.slug, type),
   };
 }
 
 // Whether it shows its own photo, not the standard picture of its type.
-const hasPhoto = (row: StoneRow) => row.image !== null || hasStonePhoto(row.slug);
+const hasPhoto = (row: StoneRow) => uploadedPhoto(row.image) !== null || hasStonePhoto(row.slug);
 
 const toStoneCard = (row: StoneRow, locale: string, finishes: string[] = []): StoneCardData => ({
   ...toStone(row, locale),
@@ -140,7 +140,7 @@ export async function getCollection(locale: string) {
 }
 
 // Every published stone with its name and picture, in the collection's order.
-// Used by the quote form and the sample box.
+// Used by the contact form and the sample box.
 export const getSampleStones = cache(async (locale: string): Promise<SampleStone[]> => {
   const rows = await db.stone.findMany({
     where: { status: "PUBLISHED" },
@@ -151,8 +151,8 @@ export const getSampleStones = cache(async (locale: string): Promise<SampleStone
   return rows.map((row) => toStone(row, locale));
 });
 
-// Every published stone and the list of finishes we offer, for the quote form.
-export async function getQuoteOptions(locale: string) {
+// Every published stone and the list of finishes we offer, for the contact form.
+export async function getContactOptions(locale: string) {
   const [stones, finishes] = await Promise.all([
     getSampleStones(locale),
     getFinishes(locale),

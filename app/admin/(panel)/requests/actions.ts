@@ -6,6 +6,7 @@ import { saveError } from "@/lib/admin/errors";
 import type { FormState } from "@/lib/admin/forms";
 import type { RequestStatus } from "@/lib/admin/requests";
 import { requireAdmin } from "@/lib/admin/session";
+import { notifyTeam } from "@/lib/contact/notify";
 import { db } from "@/lib/db";
 
 // Requests are not on the website, so only the dashboard is refreshed.
@@ -17,6 +18,13 @@ export async function setRequestStatus(id: number, status: RequestStatus) {
     data: { status: status === "DONE" ? "DONE" : "NEW" },
   });
   revalidatePath("/admin", "layout");
+}
+
+export async function resendRequestEmail(id: number): Promise<FormState> {
+  await requireAdmin();
+  const sent = await notifyTeam(id);
+  revalidatePath("/admin", "layout");
+  return sent ? {} : { message: "The email was not sent. Check the Resend settings, then try again." };
 }
 
 export async function deleteRequest(id: number): Promise<FormState> {

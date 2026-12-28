@@ -137,7 +137,7 @@ model ContentBlock {
   image   Image? @relation(fields: [imageId], references: [id], onDelete: Restrict)
 }
 
-// Every quote or sample request from the website.
+// Every request from the contact form.
 // Nothing here points to other tables: the chosen stones are copied in as text,
 // so the request stays readable after a stone is renamed or deleted.
 model Request {
@@ -146,6 +146,7 @@ model Request {
   locale          String // language of the page the visitor used
   stones          Json // [{"slug": "galala-beige", "name": "Galala Beige"}]
   samples         Boolean       @default(false) // "also send me 10 x 10 cm samples"
+  catalog         Boolean       @default(false) // "send me the premium catalog"
   format          String? // slabs, tiles, blocks or cut
   finish          String? // finish slug the visitor chose
   quantity        Float?

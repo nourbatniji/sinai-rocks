@@ -5,8 +5,8 @@
     "lead": "De nos carrières d’Égypte jusqu’à votre projet.",
     "cta": {
       "title": "Un projet en tête ?",
-      "text": "Envoyez-nous vos plans : nous vous proposerons des pierres, des prix et des délais.",
-      "action": "Demander un devis"
+      "text": "Demandez notre catalogue premium, ou envoyez-nous vos plans : nous vous proposerons les pierres adaptées.",
+      "action": "Demander le catalogue premium"
     },
     "story": {
       "eyebrow": "Notre histoire",
@@ -35,7 +35,7 @@
     },
     "cta": {
       "explore": "Explorer la collection",
-      "quote": "Demander un devis"
+      "catalog": "Demander le catalogue premium"
     },
     "slides": {
       "quarry": {
@@ -68,7 +68,6 @@
     "menu": "Menu",
     "language": "Langue",
     "contact": "Contact",
-    "requestQuote": "Demander un devis",
     "nav": {
       "collection": "Collection",
       "process": "Notre processus",
@@ -108,7 +107,7 @@
     },
     "contact": "Nous contacter",
     "factory": "Usine",
-    "requestQuote": "Demander un devis",
+    "requestCatalog": "Demander le catalogue premium",
     "call": "Appelez-nous",
     "follow": "Suivez-nous",
     "rights": "Tous droits réservés.",
@@ -174,12 +173,12 @@
       "blocks": "Blocs",
       "cut": "Sur mesure"
     },
-    "quote": "Demander un devis",
+    "catalog": "Demander le catalogue premium",
     "photosOnWay": "Les photos de cette pierre arrivent bientôt. Demandez-nous un échantillon ou des photos récentes de dalles.",
     "freeSamples": "Échantillons de 10 × 10 cm offerts aux architectes et aux designers.",
     "specs": {
       "title": "Caractéristiques",
-      "text": "Les résultats des essais en laboratoire sont envoyés avec votre devis.",
+      "text": "Les résultats des essais en laboratoire sont disponibles sur demande.",
       "general": "Général",
       "technical": "Technique",
       "type": "Type de pierre",
@@ -207,27 +206,29 @@
       "link": "Toutes les pierres"
     }
   },
-  "QuotePage": {
-    "metaTitle": "Demander un devis — Sinai Rock",
-    "breadcrumb": "Demander un devis",
-    "title": "Demander un devis",
-    "steps": {
-      "stones": "Pierres",
-      "project": "Projet",
-      "details": "Vos coordonnées"
-    },
-    "stones": {
-      "title": "Quelles pierres envisagez-vous ?",
-      "text": "Choisissez-en une ou plusieurs. Vous hésitez encore ? Passez cette étape et décrivez-nous l’espace.",
-      "samples": "Envoyez-moi aussi des échantillons de 10 × 10 cm de ces pierres"
-    },
-    "project": {
-      "title": "Parlez-nous de votre projet",
-      "text": "Des chiffres approximatifs suffisent : nous les vérifierons sur vos plans."
+  "ContactPage": {
+    "metaTitle": "Contact — Sinai Rock",
+    "breadcrumb": "Contact",
+    "title": "Contactez-nous",
+    "lead": "Remplissez ce que vous savez. Seuls les champs marqués d’un * sont obligatoires.",
+    "catalog": {
+      "label": "Envoyez-moi le catalogue premium",
+      "text": "Facultatif. Nous l’enverrons avec notre réponse."
     },
     "details": {
-      "title": "Où devons-nous envoyer le devis ?",
+      "title": "Vos coordonnées",
       "text": "Notre équipe export répond sous un jour ouvré."
+    },
+    "project": {
+      "title": "Votre projet",
+      "text": "Des chiffres approximatifs suffisent : nous les vérifierons sur vos plans."
+    },
+    "stones": {
+      "title": "Les pierres qui vous plaisent",
+      "text": "Choisissez-en une ou plusieurs, ou laissez vide et décrivez-nous l’espace.",
+      "choose": "Choisir parmi {count} pierres",
+      "chosen": "Sélection : {count}",
+      "samples": "Envoyez-moi aussi des échantillons de 10 × 10 cm de ces pierres"
     },
     "fields": {
       "format": "Format",
@@ -271,15 +272,14 @@
       "phone": "Saisissez un numéro de téléphone valide",
       "phoneOther": "Commencez par + et l’indicatif du pays"
     },
-    "back": "Retour",
-    "step": "Étape {current} / {total}",
-    "continue": "Continuer",
-    "send": "Envoyer la demande de devis",
+    "send": "Envoyer",
     "sending": "Envoi…",
     "failed": "Votre demande n’a pas pu être envoyée. Réessayez ou contactez-nous par WhatsApp ou par e-mail.",
     "limit": "Vous avez déjà envoyé plusieurs demandes. Réessayez dans une heure ou contactez-nous par WhatsApp ou par e-mail.",
     "summary": {
       "title": "Votre demande",
+      "catalog": "Catalogue premium",
+      "yes": "Oui",
       "empty": "Aucune pierre sélectionnée pour l’instant.",
       "sample": "+ échantillon",
       "quantity": "Quantité",
@@ -288,7 +288,7 @@
     },
     "done": {
       "title": "Demande envoyée",
-      "text": "Merci, {name}. Notre équipe export vous répondra à {email} sous un jour ouvré, avec les prix et les délais.",
+      "text": "Merci, {name}. Notre équipe export vous répondra à {email} sous un jour ouvré.",
       "back": "Retour à la collection"
     }
   },
@@ -298,7 +298,7 @@
     "text": "Maisons, hôtels et bâtiments publics habillés de pierre égyptienne.",
     "cta": {
       "title": "Un projet en tête ?",
-      "action": "Demander un devis"
+      "action": "Demander le catalogue premium"
     }
   },
   "ProjectPage": {
@@ -317,7 +317,7 @@
     "stone": {
       "eyebrow": "La pierre du projet",
       "view": "Voir la pierre",
-      "quote": "Demander un devis"
+      "catalog": "Demander le catalogue premium"
     },
     "next": "Projet suivant"
   },
@@ -378,12 +378,11 @@
     },
     "cta": {
       "title": "Un projet en tête ?",
-      "action": "Demander un devis"
+      "action": "Demander le catalogue premium"
     }
   },
   "SampleBox": {
     "title": "Votre boîte d’échantillons",
-    "short": "Échantillons",
     "open": "Boîte d’échantillons ({count})",
     "close": "Fermer",
     "intro": "Choisissez jusqu’à cinq pierres. Nous découpons des échantillons de 10 × 10 cm dans la finition de votre choix et les expédions gratuitement aux architectes et aux designers.",

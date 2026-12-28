@@ -1,5 +1,5 @@
 import { getContentBlocks } from "@/lib/content";
-import { photoUrl } from "@/lib/photos";
+import { uploadedPhoto } from "@/lib/photos";
 
 // The photos of the website's own pages. Each has a file in public/img. One that is uploaded in
 // the dashboard takes its place (ContentBlock.imageId, under the same key).
@@ -69,6 +69,6 @@ export async function getSitePhotos() {
   const blocks = await getContentBlocks();
   return (key: string): string => {
     const uploaded = blocks.find((block) => block.key === key)?.image;
-    return uploaded ? photoUrl(uploaded.key) : (findSitePhoto(key)?.file ?? "");
+    return uploadedPhoto(uploaded) ?? findSitePhoto(key)?.file ?? "";
   };
 }

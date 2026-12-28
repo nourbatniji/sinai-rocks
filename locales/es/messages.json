@@ -5,8 +5,8 @@
     "lead": "De nuestras canteras en Egipto a su proyecto.",
     "cta": {
       "title": "¿Tiene un proyecto en mente?",
-      "text": "Envíenos sus planos y le responderemos con opciones de piedra, precios y plazos.",
-      "action": "Solicitar presupuesto"
+      "text": "Solicite nuestro catálogo premium o envíenos sus planos y le propondremos las piedras adecuadas.",
+      "action": "Solicitar el catálogo premium"
     },
     "story": {
       "eyebrow": "Nuestra historia",
@@ -35,7 +35,7 @@
     },
     "cta": {
       "explore": "Explorar la colección",
-      "quote": "Solicitar presupuesto"
+      "catalog": "Solicitar el catálogo premium"
     },
     "slides": {
       "quarry": {
@@ -68,7 +68,6 @@
     "menu": "Menú",
     "language": "Idioma",
     "contact": "Contacto",
-    "requestQuote": "Solicitar presupuesto",
     "nav": {
       "collection": "Colección",
       "process": "Nuestro proceso",
@@ -108,7 +107,7 @@
     },
     "contact": "Contáctenos",
     "factory": "Fábrica",
-    "requestQuote": "Solicitar presupuesto",
+    "requestCatalog": "Solicitar el catálogo premium",
     "call": "Llámenos",
     "follow": "Síganos",
     "rights": "Todos los derechos reservados.",
@@ -174,12 +173,12 @@
       "blocks": "Bloques",
       "cut": "A medida"
     },
-    "quote": "Solicitar presupuesto",
+    "catalog": "Solicitar el catálogo premium",
     "photosOnWay": "Las fotos de esta piedra están en camino. Pídanos una muestra o fotos recientes de las losas.",
     "freeSamples": "Muestras gratuitas de 10 × 10 cm para arquitectos y diseñadores.",
     "specs": {
       "title": "Especificaciones",
-      "text": "Los valores de los ensayos de laboratorio se envían con su presupuesto.",
+      "text": "Los valores de los ensayos de laboratorio están disponibles bajo petición.",
       "general": "General",
       "technical": "Datos técnicos",
       "type": "Tipo de piedra",
@@ -207,27 +206,29 @@
       "link": "Todas las piedras"
     }
   },
-  "QuotePage": {
-    "metaTitle": "Solicitar presupuesto — Sinai Rock",
-    "breadcrumb": "Solicitar presupuesto",
-    "title": "Solicitar presupuesto",
-    "steps": {
-      "stones": "Piedras",
-      "project": "Proyecto",
-      "details": "Sus datos"
-    },
-    "stones": {
-      "title": "¿Qué piedras está considerando?",
-      "text": "Elija una o varias. ¿Aún no lo tiene claro? Omita este paso y háblenos del espacio.",
-      "samples": "Envíenme también muestras de 10 × 10 cm de estas piedras"
-    },
-    "project": {
-      "title": "Cuéntenos sobre el proyecto",
-      "text": "Bastan cifras aproximadas: las confirmaremos con sus planos."
+  "ContactPage": {
+    "metaTitle": "Contacto — Sinai Rock",
+    "breadcrumb": "Contacto",
+    "title": "Contacto",
+    "lead": "Complete lo que sepa. Solo son obligatorios los campos marcados con *.",
+    "catalog": {
+      "label": "Envíenme el catálogo premium",
+      "text": "Opcional. Se lo enviaremos con nuestra respuesta."
     },
     "details": {
-      "title": "¿A dónde enviamos el presupuesto?",
+      "title": "Sus datos",
       "text": "Nuestro equipo de exportación responde en un día laborable."
+    },
+    "project": {
+      "title": "Sobre su proyecto",
+      "text": "Bastan cifras aproximadas: las confirmaremos con sus planos."
+    },
+    "stones": {
+      "title": "Piedras que le gustan",
+      "text": "Elija una o varias, o déjelo vacío y háblenos del espacio.",
+      "choose": "Elegir entre {count} piedras",
+      "chosen": "Elegidas: {count}",
+      "samples": "Envíenme también muestras de 10 × 10 cm de estas piedras"
     },
     "fields": {
       "format": "Formato",
@@ -271,15 +272,14 @@
       "phone": "Introduzca un número de teléfono válido",
       "phoneOther": "Empiece con + y el prefijo del país"
     },
-    "back": "Atrás",
-    "step": "Paso {current} / {total}",
-    "continue": "Continuar",
-    "send": "Enviar solicitud",
+    "send": "Enviar",
     "sending": "Enviando…",
     "failed": "No hemos podido enviar su solicitud. Inténtelo de nuevo o contáctenos por WhatsApp o correo.",
     "limit": "Ya ha enviado varias solicitudes. Inténtelo dentro de una hora o contáctenos por WhatsApp o correo.",
     "summary": {
       "title": "Su solicitud",
+      "catalog": "Catálogo premium",
+      "yes": "Sí",
       "empty": "Aún no ha seleccionado piedras.",
       "sample": "+ muestra",
       "quantity": "Cantidad",
@@ -288,7 +288,7 @@
     },
     "done": {
       "title": "Solicitud enviada",
-      "text": "Gracias, {name}. Nuestro equipo de exportación responderá a {email} en un día laborable con precios y plazos.",
+      "text": "Gracias, {name}. Nuestro equipo de exportación responderá a {email} en un día laborable.",
       "back": "Volver a la colección"
     }
   },
@@ -298,7 +298,7 @@
     "text": "Viviendas, hoteles y edificios públicos acabados en piedra egipcia.",
     "cta": {
       "title": "¿Tiene un proyecto en mente?",
-      "action": "Solicitar presupuesto"
+      "action": "Solicitar el catálogo premium"
     }
   },
   "ProjectPage": {
@@ -317,7 +317,7 @@
     "stone": {
       "eyebrow": "Piedra del proyecto",
       "view": "Ver piedra",
-      "quote": "Solicitar presupuesto"
+      "catalog": "Solicitar el catálogo premium"
     },
     "next": "Siguiente proyecto"
   },
@@ -378,12 +378,11 @@
     },
     "cta": {
       "title": "¿Tiene un proyecto en mente?",
-      "action": "Solicitar presupuesto"
+      "action": "Solicitar el catálogo premium"
     }
   },
   "SampleBox": {
     "title": "Su caja de muestras",
-    "short": "Muestras",
     "open": "Caja de muestras ({count})",
     "close": "Cerrar",
     "intro": "Elija hasta cinco piedras. Cortamos muestras de 10 × 10 cm con el acabado que elija y las enviamos gratis a arquitectos y diseñadores.",

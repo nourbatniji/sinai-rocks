@@ -117,6 +117,7 @@ fieldset { min-width: 0; border: 0; }
 .admin-box h2 { font-size: 16px; }
 .admin-box .admin-notice { margin: 0; }
 .admin-notice.warn { color: var(--error); border-color: var(--error); }
+.admin-notice .admin-btn { margin-top: 10px; }
 .admin-ok { color: var(--good); font-weight: 600; }
 .admin-photo { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start; }
 .admin-photo > div:last-child { display: grid; gap: 12px; }

@@ -153,8 +153,8 @@ export function StoneViewer({ stone, morePhotos }: Props) {
         />
 
         <div className="acts">
-          <Link className="btn btn-primary" href={`/quote?stone=${stone.slug}`}>
-            {t("quote")} <ArrowIcon />
+          <Link className="btn btn-primary" href={`/contact?catalog=1&stone=${stone.slug}`}>
+            {t("catalog")} <ArrowIcon />
           </Link>
           <SampleButton slug={stone.slug} />
         </div>

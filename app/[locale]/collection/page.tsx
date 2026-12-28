@@ -44,7 +44,7 @@ export default async function CollectionPage({ params }: Props) {
         title={t("cta.title")}
         text={t("cta.text")}
         action={t("cta.action")}
-        href="/quote"
+        href="/contact"
       />
     </>
   );
